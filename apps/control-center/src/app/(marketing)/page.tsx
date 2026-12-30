@@ -1,20 +1,21 @@
 import { auth } from "@/auth";
 import { absoluteMarketingUrl, buildMarketingMetadata } from "@/lib/seo";
-import { Smartphone } from "lucide-react";
+import { MarginCalculator } from "@/components/marketing/margin-calculator";
+import { Plus, Smartphone, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export function generateMetadata() {
     return buildMarketingMetadata({
-        title: "SnipAlert, les bonnes affaires Vinted avant les autres",
+        title: "SnipAlert, repère les annonces Vinted sous-cotées avant les autres",
         description:
-            "Reçois une alerte sur ton téléphone dès qu'une nouvelle annonce Vinted correspond à tes critères. iPhone, consoles, sneakers et plus.",
+            "Surveille Vinted jour et nuit, compare les prix au marché et reçois une alerte sur ton téléphone. iPhone, consoles, sneakers et plus.",
         path: "/",
     });
 }
 
 const alerts = [
-    { name: "iPhone 13", limit: "moins de 200 €" },
+    { name: "iPhone 13", limit: "moins de 250 €" },
     { name: "Switch OLED", limit: "moins de 170 €" },
     { name: "AirPods Pro", limit: "moins de 90 €" },
 ];
@@ -25,22 +26,85 @@ const listings = [
         condition: "Très bon état",
         price: "180 €",
         time: "à l'instant",
+        badge: "32 % sous le marché",
+        tone: "bg-emerald-600/12 text-emerald-800 dark:text-emerald-300",
     },
     {
         title: "iPhone 13, 128 Go, bleu",
         condition: "Bon état",
-        price: "165 €",
+        price: "235 €",
         time: "il y a 2 min",
+        badge: "Similaires : 220 à 290 €",
+        tone: "bg-muted text-muted-foreground",
     },
     {
         title: "iPhone 13, 256 Go, rose",
-        condition: "Bon état",
-        price: "195 €",
+        condition: "Neuf avec étiquette",
+        price: "60 €",
         time: "il y a 6 min",
+        badge: "À vérifier",
+        tone: "bg-amber-500/18 text-amber-900 dark:text-amber-300",
+    },
+];
+
+const steps = [
+    {
+        title: "Dis ce que tu cherches",
+        copy: "Un modèle, un prix maximum, un état. Tu peux même coller le lien d'une recherche Vinted.",
+    },
+    {
+        title: "Laisse tourner",
+        copy: "SnipAlert vérifie les nouvelles annonces jour et nuit, même quand ton téléphone est verrouillé.",
+    },
+    {
+        title: "Achète le premier",
+        copy: "L'alerte arrive avec le prix et l'état. Tu la touches, l'annonce s'ouvre, tu décides.",
+    },
+];
+
+const comparison = [
+    ["Quand ça cherche", "Quand tu y penses", "Jour et nuit"],
+    ["Prix du marché", "À comparer toi-même", "Estimé pour toi"],
+    ["Annonces douteuses", "À repérer toi-même", "Signalées"],
+    ["Coques et pièces détachées", "Mélangées aux résultats", "Exclues"],
+    ["Tes marges", "Dans un tableur", "Calculées pour toi"],
+] as const;
+
+const questions = [
+    {
+        question: "Dois-je connecter mon compte Vinted ?",
+        answer: "Non. Les alertes fonctionnent sans accès à ton compte, et on ne te demande jamais ton mot de passe Vinted.",
+    },
+    {
+        question: "Est-ce que SnipAlert achète à ma place ?",
+        answer: "Non. Tu reçois l'alerte, tu regardes l'annonce et tu achètes toi-même sur Vinted. Tu ne te retrouves jamais avec un article que tu n'as pas choisi.",
+    },
+    {
+        question: "Comment est calculé le prix du marché ?",
+        answer: "On compare l'annonce au prix médian demandé pour le même produit, en tenant compte de l'état. S'il n'y a pas assez d'annonces comparables, on ne donne pas de pourcentage plutôt que d'en inventer un.",
+    },
+    {
+        question: "Les faux et les arnaques sont-ils tous détectés ?",
+        answer: "Non, personne ne peut le promettre. SnipAlert signale les cas suspects, par exemple un prix anormalement bas ou un vendeur tout neuf. Regarde toujours les photos et les avis avant de payer.",
+    },
+    {
+        question: "Ça marche sur iPhone et Android ?",
+        answer: "Oui, et aussi sur ordinateur. Tu ajoutes SnipAlert à ton écran d'accueil en une minute, sans passer par l'App Store.",
+    },
+    {
+        question: "C'est réservé à l'électronique ?",
+        answer: "Non. Téléphones, consoles, sneakers, vêtements, livres : tu peux surveiller tout ce qui se vend sur Vinted.",
+    },
+    {
+        question: "SnipAlert est-il lié à Vinted ?",
+        answer: "Non. C'est un service indépendant, ni affilié à Vinted ni approuvé par Vinted, dont les conditions d'utilisation limitent les outils automatisés.",
     },
 ];
 
 const heading = "font-brand font-extrabold tracking-[-0.04em] text-balance";
+const sectionTitle = `${heading} max-w-3xl text-4xl leading-[1.05] sm:text-5xl`;
+const cta =
+    "bg-primary text-primary-foreground hover:bg-primary/90 inline-flex min-h-14 items-center rounded-full px-9 text-lg font-bold transition-colors sm:text-xl";
 
 function DashboardExample() {
     return (
@@ -86,7 +150,7 @@ function DashboardExample() {
                             key={listing.title}
                             className="flex items-center gap-3 rounded-2xl border p-3 sm:gap-4 sm:p-4"
                         >
-                            <div className="bg-sidebar-accent flex size-12 shrink-0 items-center justify-center rounded-xl sm:size-14">
+                            <div className="bg-sidebar-accent flex size-14 shrink-0 items-center justify-center rounded-xl max-sm:hidden">
                                 <Smartphone
                                     aria-hidden="true"
                                     className="size-7"
@@ -96,6 +160,11 @@ function DashboardExample() {
                                 <p className="font-semibold">{listing.title}</p>
                                 <p className="text-muted-foreground text-sm">
                                     {listing.condition}
+                                </p>
+                                <p
+                                    className={`${listing.tone} mt-2 inline-block rounded-full px-2.5 py-1 text-[13px] leading-none font-semibold`}
+                                >
+                                    {listing.badge}
                                 </p>
                             </div>
                             <div className="shrink-0 text-right leading-snug">
@@ -114,6 +183,41 @@ function DashboardExample() {
     );
 }
 
+function PriceScale() {
+    return (
+        <div className="bg-card rounded-3xl border p-7 sm:p-9">
+            <p className="text-lg font-semibold">
+                iPhone 13, 128 Go, très bon état
+            </p>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
+                <p className="font-brand text-6xl leading-none font-extrabold tracking-[-0.04em]">
+                    180 €
+                </p>
+                <p className="rounded-full bg-emerald-600/12 px-4 py-2 font-bold text-emerald-800 dark:text-emerald-300">
+                    32 % sous le marché
+                </p>
+            </div>
+            <div className="relative mt-14 mb-9" aria-hidden="true">
+                <div className="bg-muted h-3 rounded-full" />
+                <div className="absolute inset-y-0 left-[45%] w-[45%] rounded-full bg-[#ffb08c]" />
+                <div className="border-card absolute top-1/2 left-[20%] size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 bg-emerald-600" />
+                <div className="bg-foreground absolute top-1/2 left-[70%] h-8 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full" />
+                <p className="absolute -top-9 left-[20%] -translate-x-1/2 text-[15px] font-semibold whitespace-nowrap">
+                    Cette annonce
+                </p>
+                <p className="text-muted-foreground absolute top-7 left-[70%] -translate-x-1/2 text-[15px] whitespace-nowrap">
+                    Prix médian : 265 €
+                </p>
+            </div>
+            <p className="text-muted-foreground pt-3 text-[15px] leading-relaxed">
+                Exemple. L&apos;estimation compare les prix demandés pour le
+                même produit et s&apos;affiche quand il y a assez
+                d&apos;annonces semblables.
+            </p>
+        </div>
+    );
+}
+
 function Feature({
     title,
     children,
@@ -125,7 +229,7 @@ function Feature({
 }) {
     return (
         <div className={`${className} rounded-3xl p-7 sm:p-8`}>
-            <h3 className="font-brand text-2xl leading-tight font-extrabold tracking-[-0.03em]">
+            <h3 className="font-brand text-2xl leading-tight font-extrabold tracking-[-0.03em] text-balance">
                 {title}
             </h3>
             <p className="mt-3 text-[17px] leading-relaxed">{children}</p>
@@ -163,19 +267,20 @@ export default async function Home() {
                 <h1
                     className={`${heading} mx-auto max-w-4xl text-[2.65rem] leading-none sm:text-6xl lg:text-7xl`}
                 >
-                    Les bonnes affaires Vinted, avant les autres revendeurs.
+                    Repère les annonces Vinted sous-cotées avant les autres.
                 </h1>
                 <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
-                    SnipAlert surveille les nouvelles annonces à ta place. Dès
-                    qu&apos;un iPhone, une console ou une paire correspond à tes
-                    critères, tu reçois une alerte sur ton téléphone.
+                    SnipAlert surveille Vinted jour et nuit, compare les prix au
+                    marché et prévient ton téléphone quand une annonce mérite le
+                    détour.
                 </p>
-                <Link
-                    href="/login"
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 mt-8 inline-flex min-h-14 items-center rounded-full px-9 text-lg font-bold transition-colors sm:text-xl"
-                >
+                <Link href="/login" className={`${cta} mt-8`}>
                     Créer mon alerte
                 </Link>
+                <p className="text-muted-foreground mt-4 text-[15px]">
+                    Sans connecter ton compte Vinted. iPhone, Android et
+                    ordinateur.
+                </p>
                 <DashboardExample />
             </section>
 
@@ -183,61 +288,233 @@ export default async function Home() {
                 id="fonctions"
                 className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28"
             >
-                <h2
-                    className={`${heading} max-w-3xl text-4xl leading-[1.05] sm:text-5xl`}
-                >
-                    Tu règles une fois. SnipAlert cherche en continu.
+                <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+                    <div>
+                        <h2 className={sectionTitle}>
+                            Sache tout de suite si le prix est bon.
+                        </h2>
+                        <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
+                            Recevoir cent annonces ne sert à rien si tu dois
+                            vérifier chaque prix. SnipAlert compare
+                            l&apos;annonce au même produit, dans le même état,
+                            et te donne l&apos;écart.
+                        </p>
+                        <p className="mt-4 text-lg leading-relaxed font-semibold">
+                            Tu peux même ne recevoir que les annonces nettement
+                            moins chères que le marché.
+                        </p>
+                    </div>
+                    <PriceScale />
+                </div>
+            </section>
+
+            <section className="bg-[#14161f] text-white">
+                <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16">
+                    <div>
+                        <h2 className={sectionTitle}>
+                            Un iPhone à 60 € ? On te dit de te méfier.
+                        </h2>
+                        <p className="mt-5 text-lg leading-relaxed text-[#d3d6e0]">
+                            Une mauvaise affaire peut effacer la marge de
+                            plusieurs bonnes. SnipAlert affiche «&nbsp;À
+                            vérifier&nbsp;» quand quelque chose cloche.
+                        </p>
+                    </div>
+                    <ul className="divide-y divide-white/15 text-lg">
+                        {[
+                            "Prix anormalement bas pour ce modèle",
+                            "Mots qui trahissent une copie dans le titre",
+                            "Vendeur tout neuf avec un prix trop beau",
+                            "Produit souvent contrefait ou utilisé pour des arnaques",
+                        ].map((hint) => (
+                            <li
+                                key={hint}
+                                className="flex items-start gap-4 py-5 first:pt-0 last:pb-0"
+                            >
+                                <TriangleAlert
+                                    aria-hidden="true"
+                                    className="mt-0.5 size-6 shrink-0 text-[#ff6a2b]"
+                                />
+                                {hint}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+
+            <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+                <h2 className={sectionTitle}>
+                    Prêt en quelques minutes. Ensuite, tu attends l&apos;alerte.
+                </h2>
+                <ol className="mt-12 grid gap-10 md:grid-cols-3">
+                    {steps.map((step, index) => (
+                        <li key={step.title}>
+                            <span className="font-brand text-primary text-5xl font-extrabold tracking-[-0.04em]">
+                                {index + 1}
+                            </span>
+                            <h3 className="font-brand mt-3 text-2xl font-extrabold tracking-[-0.03em]">
+                                {step.title}
+                            </h3>
+                            <p className="text-muted-foreground mt-2 text-[17px] leading-relaxed">
+                                {step.copy}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            <section className="bg-muted">
+                <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+                    <h2 className={sectionTitle}>
+                        Pendant que tu actualises, un autre achète.
+                    </h2>
+                    <div className="bg-card mt-10 overflow-hidden rounded-3xl border">
+                        <table className="w-full text-left text-[15px] sm:text-[17px]">
+                            <thead>
+                                <tr className="border-b">
+                                    <td className="p-4 max-sm:hidden sm:px-6" />
+                                    <th
+                                        scope="col"
+                                        className="text-muted-foreground p-4 font-semibold sm:px-6"
+                                    >
+                                        À la main
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="bg-[#ff6a2b] p-4 font-bold text-[#14161f] sm:px-6"
+                                    >
+                                        Avec SnipAlert
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {comparison.map(
+                                    ([label, manual, automatic]) => (
+                                        <tr
+                                            key={label}
+                                            className="border-b last:border-0"
+                                        >
+                                            <th
+                                                scope="row"
+                                                className="p-4 font-semibold max-sm:hidden sm:px-6"
+                                            >
+                                                {label}
+                                            </th>
+                                            <td className="text-muted-foreground p-4 align-top sm:px-6">
+                                                <span className="text-foreground block font-semibold sm:hidden">
+                                                    {label}
+                                                </span>
+                                                {manual}
+                                            </td>
+                                            <td className="bg-sidebar-accent p-4 align-bottom font-semibold sm:px-6 sm:align-top">
+                                                {automatic}
+                                            </td>
+                                        </tr>
+                                    ),
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+                <h2 className={sectionTitle}>
+                    Tout ce qu&apos;il faut pour acheter mieux et revendre.
                 </h2>
                 <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     <div className="flex flex-col rounded-3xl bg-[#14161f] p-7 text-white sm:p-8 md:row-span-2">
-                        <h3 className="font-brand text-3xl leading-tight font-extrabold tracking-[-0.03em]">
-                            Une alerte sur ton téléphone
+                        <h3 className="font-brand text-3xl leading-tight font-extrabold tracking-[-0.03em] text-balance">
+                            L&apos;alerte arrive là où tu es
                         </h3>
                         <p className="mt-3 text-[17px] leading-relaxed text-[#d3d6e0]">
-                            Ajoute SnipAlert à ton écran d&apos;accueil et
-                            reçois chaque nouvelle annonce avec son prix. Touche
-                            l&apos;alerte, tu arrives dessus.
+                            Notification sur ton téléphone ou ton ordinateur, ou
+                            message dans ton salon Discord. Touche-la,
+                            l&apos;annonce s&apos;ouvre.
                         </p>
                         <div className="mt-auto space-y-3 pt-8 text-[15px] leading-snug text-[#14161f]">
                             <p className="rounded-2xl bg-white px-4 py-3">
                                 <strong className="block">
-                                    Nouvelle annonce : 180 €
+                                    180 €, 32 % sous le marché
                                 </strong>
                                 iPhone 13, 128 Go, très bon état
                             </p>
                             <p className="rounded-2xl bg-white px-4 py-3">
                                 <strong className="block">
-                                    Nouvelle annonce : 145 €
+                                    145 €, nouvelle annonce
                                 </strong>
                                 Switch OLED blanche, bon état
                             </p>
                         </div>
                     </div>
                     <Feature
-                        title="Des filtres précis"
+                        title="Zéro coque dans tes résultats"
                         className="bg-sidebar-accent"
                     >
-                        Mots-clés, prix, marque, état, pays du vendeur. Et des
-                        mots à exclure, comme «&nbsp;coque&nbsp;» ou
-                        «&nbsp;pour&nbsp;pièces&nbsp;».
+                        Exclus des mots comme «&nbsp;coque&nbsp;» ou
+                        «&nbsp;pièces&nbsp;». Filtre aussi par prix, marque,
+                        état, pays et note du vendeur.
                     </Feature>
-                    <Feature title="Tes marges au clair">
-                        Note tes achats, ton stock et tes ventes. Tu vois ce que
-                        chaque revente te rapporte vraiment.
+                    <Feature title="Ton stock et tes marges">
+                        Achats, ventes, frais : tu vois ce que chaque article
+                        t&apos;a vraiment rapporté, et ce qui dort en stock.
                     </Feature>
-                    <Feature title="Plusieurs pays">
-                        Surveille la France, la Belgique, l&apos;Allemagne ou
-                        l&apos;Italie, chaque marché avec ses propres annonces.
+                    <Feature title="Une annonce trop chère ?">
+                        Mets-la en suivi. Tu es prévenu quand le vendeur baisse
+                        son prix.
                     </Feature>
                     <Feature
-                        title="Tu gardes la main"
+                        title="Plus loin que la France"
                         className="bg-[#ff6a2b] text-[#14161f]"
                     >
-                        SnipAlert te prévient, c&apos;est toi qui achètes,
-                        directement sur Vinted. Pas besoin de donner ton mot de
-                        passe Vinted.
+                        Surveille aussi la Belgique, l&apos;Allemagne,
+                        l&apos;Italie ou l&apos;Espagne, chaque marché
+                        séparément.
                     </Feature>
                 </div>
+            </section>
+
+            <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
+                <h2 className={`${sectionTitle} mb-10`}>
+                    Quelques bonnes reventes changent un mois.
+                </h2>
+                <MarginCalculator />
+            </section>
+
+            <section className="bg-muted">
+                <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
+                    <h2 className={sectionTitle}>Tes questions</h2>
+                    <div className="mt-8 divide-y border-y">
+                        {questions.map(({ question, answer }) => (
+                            <details key={question} className="group">
+                                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                                    {question}
+                                    <Plus
+                                        aria-hidden="true"
+                                        className="size-5 shrink-0 transition-transform group-open:rotate-45"
+                                    />
+                                </summary>
+                                <p className="text-muted-foreground pb-6 text-[17px] leading-relaxed">
+                                    {answer}
+                                </p>
+                            </details>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section className="bg-[#ff6a2b] px-4 py-20 text-center text-[#14161f] sm:px-6 sm:py-28">
+                <h2
+                    className={`${heading} mx-auto max-w-3xl text-4xl leading-[1.02] sm:text-6xl`}
+                >
+                    La prochaine pépite sort peut-être ce soir.
+                </h2>
+                <Link
+                    href="/login"
+                    className="mt-9 inline-flex min-h-14 items-center rounded-full bg-[#14161f] px-9 text-lg font-bold text-white transition-colors hover:bg-[#262936] sm:text-xl"
+                >
+                    Créer mon alerte
+                </Link>
             </section>
         </main>
     );
