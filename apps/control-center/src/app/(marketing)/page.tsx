@@ -1,7 +1,7 @@
 import { auth } from "@/auth";
 import { absoluteMarketingUrl, buildMarketingMetadata } from "@/lib/seo";
 import { MarginCalculator } from "@/components/marketing/margin-calculator";
-import { Plus, Smartphone, TriangleAlert } from "lucide-react";
+import { Check, Plus, Smartphone, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -69,6 +69,49 @@ const comparison = [
     ["Coques et pièces détachées", "Mélangées aux résultats", "Exclues"],
     ["Tes marges", "Dans un tableur", "Calculées pour toi"],
 ] as const;
+
+const included = [
+    {
+        title: "Alertes",
+        items: [
+            "Notifications sur téléphone et ordinateur",
+            "Messages sur Telegram et Discord",
+            "Photo, prix, état et lien direct",
+            "Alertes sonores sur le tableau de bord",
+            "Pause automatique la nuit, si tu veux",
+        ],
+    },
+    {
+        title: "Recherche",
+        items: [
+            "Mots-clés à inclure et à exclure",
+            "Marque, catégorie, taille, couleur, état",
+            "Prix minimum et maximum",
+            "Import d'une recherche Vinted par son lien",
+            "20 pays européens, Royaume-Uni et États-Unis",
+        ],
+    },
+    {
+        title: "Tri",
+        items: [
+            "Flux en direct de toutes tes recherches",
+            "Recherche dans les annonces trouvées",
+            "Note et nombre d'avis minimum du vendeur",
+            "Vendeurs à masquer",
+            "Suivi des baisses de prix",
+        ],
+    },
+    {
+        title: "Revente",
+        items: [
+            "Achats, stock et ventes au même endroit",
+            "Bénéfice et marge par article",
+            "Lots divisés article par article",
+            "Objectif du mois",
+            "Import et export en CSV",
+        ],
+    },
+];
 
 const questions = [
     {
@@ -429,7 +472,7 @@ export default async function Home() {
                         </h3>
                         <p className="mt-3 text-[17px] leading-relaxed text-[#d3d6e0]">
                             Notification sur ton téléphone ou ton ordinateur, ou
-                            message dans ton salon Discord. Touche-la,
+                            message sur Telegram ou Discord. Touche-la,
                             l&apos;annonce s&apos;ouvre.
                         </p>
                         <div className="mt-auto space-y-3 pt-8 text-[15px] leading-snug text-[#14161f]">
@@ -471,6 +514,35 @@ export default async function Home() {
                         l&apos;Italie ou l&apos;Espagne, chaque marché
                         séparément.
                     </Feature>
+                </div>
+            </section>
+
+            <section
+                id="inclus"
+                className="mx-auto max-w-6xl scroll-mt-16 px-4 pb-20 sm:px-6 sm:pb-28"
+            >
+                <h2 className={sectionTitle}>
+                    Et tous les classiques sont là.
+                </h2>
+                <div className="mt-10 grid gap-x-8 gap-y-10 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4">
+                    {included.map((group) => (
+                        <div key={group.title}>
+                            <h3 className="font-brand text-2xl font-extrabold tracking-[-0.03em]">
+                                {group.title}
+                            </h3>
+                            <ul className="mt-4 space-y-3 text-[16px] leading-snug">
+                                {group.items.map((item) => (
+                                    <li key={item} className="flex gap-2.5">
+                                        <Check
+                                            aria-hidden="true"
+                                            className="text-primary mt-0.5 size-5 shrink-0"
+                                        />
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
             </section>
 
