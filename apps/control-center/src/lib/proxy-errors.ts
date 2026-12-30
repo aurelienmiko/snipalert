@@ -9,7 +9,7 @@ const PROXY_ERROR_DETAILS: Record<string, Omit<ProxyErrorDetails, "code">> = {
     vinted_access_denied: {
         title: "Vinted blocked this proxy",
         description:
-            "Vinted rejected the proxy with HTTP 403. Vintrack is temporarily avoiding this endpoint.",
+            "Vinted rejected the proxy with HTTP 403. SnipAlert is temporarily avoiding this endpoint.",
         action: "Replace or remove the proxy if the problem continues.",
     },
     proxy_auth_failed: {
@@ -21,43 +21,43 @@ const PROXY_ERROR_DETAILS: Record<string, Omit<ProxyErrorDetails, "code">> = {
     vinted_rate_limited: {
         title: "Proxy temporarily rate-limited",
         description:
-            "Vinted returned HTTP 429. Vintrack is cooling down this endpoint before retrying.",
+            "Vinted returned HTTP 429. SnipAlert is cooling down this endpoint before retrying.",
         action: null,
     },
     vinted_session_rejected: {
         title: "Vinted rejected the proxy session",
         description:
-            "The session still returned HTTP 401 after Vintrack refreshed its Vinted cookies.",
+            "The session still returned HTTP 401 after SnipAlert refreshed its Vinted cookies.",
         action: "Replace the proxy if repeated retries do not recover.",
     },
     proxy_timeout: {
         title: "Proxy timed out",
         description:
-            "The request did not finish within Vintrack's configured timeout.",
+            "The request did not finish within SnipAlert's configured timeout.",
         action: "Check the proxy latency if this happens repeatedly.",
     },
     proxy_network_error: {
         title: "Proxy connection failed",
         description:
-            "Vintrack could not complete the network request through this proxy.",
+            "SnipAlert could not complete the network request through this proxy.",
         action: "Check that the proxy is online and reachable from the server.",
     },
     no_valid_proxies: {
         title: "No valid proxy configured",
         description:
-            "Vintrack could not parse any usable endpoint from the selected proxy group.",
+            "SnipAlert could not parse any usable endpoint from the selected proxy group.",
         action: "Check the proxy format and save the group again.",
     },
     proxy_pool_waiting: {
         title: "Waiting for a healthy proxy",
         description:
-            "Every configured proxy is temporarily unavailable. Vintrack will retry automatically.",
+            "Every configured proxy is temporarily unavailable. SnipAlert will retry automatically.",
         action: null,
     },
     invalid_response: {
         title: "Invalid response from Vinted",
         description:
-            "The request succeeded at the network layer but returned data Vintrack could not decode.",
+            "The request succeeded at the network layer but returned data SnipAlert could not decode.",
         action: null,
     },
     vinted_server_error: {

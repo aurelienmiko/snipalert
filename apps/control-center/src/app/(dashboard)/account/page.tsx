@@ -17,11 +17,11 @@ function githubConnectionErrorMessage(reason?: string) {
         case "claim_conflict":
         case "account_conflict":
         case "OAuthAccountNotLinked":
-            return "This GitHub account is already connected to another Vintrack account. Disconnect it there first, then try again.";
+            return "This GitHub account is already connected to another SnipAlert account. Disconnect it there first, then try again.";
         case "session_missing":
-            return "Your Vintrack session could not be verified for this connection. Reload this page, sign in again if needed, and retry.";
+            return "Your SnipAlert session could not be verified for this connection. Reload this page, sign in again if needed, and retry.";
         default:
-            return "GitHub could not complete the connection. Your Vintrack session is still active; please try again.";
+            return "GitHub could not complete the connection. Your SnipAlert session is still active; please try again.";
     }
 }
 

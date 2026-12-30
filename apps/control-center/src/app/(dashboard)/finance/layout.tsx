@@ -7,7 +7,7 @@ import { FinanceProvider } from "@/components/finance/finance-provider";
 import { getFinanceSettings, todayKeyFor } from "@/lib/finance/finance.server";
 
 export const metadata: Metadata = {
-    title: "Finance | Vintrack",
+    title: "Finance | SnipAlert",
     description: "Track purchases, inventory, sales and profit.",
 };
 

@@ -246,7 +246,7 @@ export function FreePoolLimitDialog({
                                         <p className="text-muted-foreground mt-1 text-xs leading-5">
                                             {githubReady
                                                 ? "Star the Vintrack repository, then ask us to check your account again."
-                                                : "Connect your GitHub account first. After starring Vintrack, your limit is verified automatically."}
+                                                : "Connect your GitHub account first. After starring SnipAlert, your limit is verified automatically."}
                                         </p>
                                     </div>
                                 </div>

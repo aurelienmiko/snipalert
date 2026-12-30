@@ -62,7 +62,7 @@ export function PushNotificationsPanel({
             <div className="border-border/80 bg-muted/25 rounded-lg border p-3">
                 <Label className="text-sm">App push</Label>
                 <p className="text-muted-foreground mt-1 text-[12px]">
-                    Push notifications are not set up on this Vintrack instance.
+                    Push notifications are not set up on this SnipAlert instance.
                 </p>
             </div>
         ) : null;
@@ -146,12 +146,12 @@ export function PushNotificationsPanel({
         hint = "On for this device. New listings arrive as notifications.";
     } else if (support === "needs-install") {
         hint =
-            "On iPhone and iPad, add Vintrack to your Home Screen first (Share, then Add to Home Screen) and open it from there.";
+            "On iPhone and iPad, add SnipAlert to your Home Screen first (Share, then Add to Home Screen) and open it from there.";
     } else if (support === "unsupported") {
         hint = "This browser does not support push notifications.";
     } else if (permission === "denied") {
         hint =
-            "Notifications are blocked for Vintrack. Allow them in your browser or system settings, then try again.";
+            "Notifications are blocked for SnipAlert. Allow them in your browser or system settings, then try again.";
     } else {
         hint = "Get new listings as notifications on this phone or computer.";
     }

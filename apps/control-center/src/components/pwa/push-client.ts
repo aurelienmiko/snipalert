@@ -141,7 +141,7 @@ export async function subscribeThisDevice(publicKey: string) {
     if (permission !== "granted") {
         throw new Error(
             permission === "denied"
-                ? "Notifications are blocked. Allow them for Vintrack in your settings."
+                ? "Notifications are blocked. Allow them for SnipAlert in your settings."
                 : "Notifications were not allowed.",
         );
     }

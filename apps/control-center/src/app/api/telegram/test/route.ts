@@ -24,7 +24,7 @@ export async function POST() {
 
     const result = await sendTelegramMessage(
         connection.chat_id,
-        "Vintrack: Telegram notifications are connected. New matching items will appear here.",
+        "SnipAlert: Telegram notifications are connected. New matching items will appear here.",
     );
     if ("error" in result) {
         return NextResponse.json({ error: result.error }, { status: 502 });

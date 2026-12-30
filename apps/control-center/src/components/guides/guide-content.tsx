@@ -65,7 +65,7 @@ function GuideAction({
         return (
             <Button asChild variant="outline">
                 <Link href="/login">
-                    Open Vintrack{" "}
+                    Open SnipAlert{" "}
                     <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
             </Button>
@@ -100,7 +100,7 @@ export function GuideHeader({
                 <div className="max-w-3xl">
                     <p className="text-muted-foreground flex items-center gap-2 text-xs font-medium">
                         <BookOpen aria-hidden="true" className="size-4" />{" "}
-                        Vintrack help center
+                        SnipAlert help center
                     </p>
                     <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
                         {placement === "app"
@@ -305,7 +305,7 @@ export function GuideContent({
                         rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline"
                     >
-                        Ask in the Vintrack community
+                        Ask in the SnipAlert community
                         <ArrowRight aria-hidden="true" className="size-4" />
                     </a>
                 </div>

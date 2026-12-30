@@ -104,7 +104,7 @@ export const FEATURE_DEFINITIONS: readonly FeatureDefinition[] = [
         key: "free_proxy_pool",
         label: "Free Proxy Pool",
         description:
-            "Let members run eligible monitors through Vintrack’s operator-managed shared proxy pool.",
+            "Let members run eligible monitors through SnipAlert’s operator-managed shared proxy pool.",
         disabledEffect:
             "Removes the Free Pool option and pauses only monitors that currently depend on it.",
         group: "Proxy access",

@@ -1,57 +1,32 @@
-import { MarketingNav } from "./marketing-nav";
-import { LogoMark } from "@/components/logo-mark";
+import { BrandName, LogoMark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Github, MessageCircle, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-
-const githubUrl = "https://github.com/JakobAIOdev/Vintrack-Vinted-Monitor";
-const discordUrl = "https://discord.gg/WbEpEjaWjP";
-const sneakerDevReviewUrl =
-    "https://www.sneakerdev.com/services/e9c9ec35-71a2-43b0-b93b-2c1e8bf2f84d-vintrack";
 
 export function MarketingHeader() {
     return (
         <header className="border-border bg-card/85 sticky top-0 z-50 border-b backdrop-blur-xl">
-            <div className="relative mx-auto flex h-16 max-w-7xl items-center px-3 sm:px-6 lg:px-8">
+            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
                 <Link
                     href="/"
-                    className="flex items-center gap-1.5 sm:gap-2.5"
-                    aria-label="Vintrack home"
+                    className="flex items-center gap-2"
+                    aria-label="SnipAlert, accueil"
                 >
-                    <LogoMark className="size-7" />
-                    <span className="text-sm font-semibold tracking-tight">
-                        Vintrack
-                    </span>
+                    <LogoMark className="size-8" />
+                    <BrandName className="text-xl" />
                 </Link>
-
-                <MarketingNav />
-                <div className="ml-auto flex items-center gap-2">
+                <div className="flex items-center gap-3 sm:gap-6">
+                    <Link
+                        href="/#fonctions"
+                        className="hover:text-primary hidden text-[15px] font-semibold transition-colors sm:inline"
+                    >
+                        Fonctionnalités
+                    </Link>
                     <ThemeToggle compact />
-                    <Button
-                        asChild
-                        variant="outline"
-                        size="sm"
-                        className="hidden sm:inline-flex"
-                    >
-                        <a href={githubUrl} target="_blank" rel="noreferrer">
-                            <Github />
-                            GitHub
-                        </a>
-                    </Button>
-                    <Button
-                        asChild
-                        size="sm"
-                        className="px-2.5 sm:px-3 max-[380px]:[&_svg]:hidden"
-                    >
-                        <Link href="/login">
-                            <span className="hidden min-[380px]:inline">
-                                Launch app
-                            </span>
-                            <span className="min-[380px]:hidden">App</span>
-                            <ArrowRight />
-                        </Link>
+                    <Button asChild className="font-semibold">
+                        <Link href="/login">Connexion</Link>
                     </Button>
                 </div>
             </div>
@@ -123,102 +98,14 @@ export function MarketingCta({
 }
 
 export function MarketingFooter() {
-    const appVersion = process.env.NEXT_PUBLIC_APP_VERSION;
-
     return (
-        <footer className="border-border bg-background border-t px-4 py-10 sm:px-6 lg:px-8">
-            <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-                <div>
-                    <Link
-                        href="/"
-                        className="text-foreground inline-flex items-center gap-2.5"
-                    >
-                        <LogoMark className="size-7" />
-                        <span className="font-semibold">Vintrack</span>
-                    </Link>
-                    <p className="text-muted-foreground mt-4 max-w-xl text-sm leading-6">
-                        Open-source monitoring for focused Vinted searches,
-                        price watches, and fast alerts. Vintrack is independent
-                        and is not affiliated with, endorsed by, or operated by
-                        Vinted.
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
-                    <div className="space-y-3">
-                        <p className="text-foreground font-semibold">Product</p>
-                        <Link
-                            className="text-muted-foreground hover:text-foreground block transition-colors"
-                            href="/vinted-alerts"
-                        >
-                            Listing alerts
-                        </Link>
-                        <Link
-                            className="text-muted-foreground hover:text-foreground block transition-colors"
-                            href="/vinted-price-tracker"
-                        >
-                            Price tracker
-                        </Link>
-                        <Link
-                            className="text-muted-foreground hover:text-foreground block transition-colors"
-                            href="/self-hosted-vinted-monitor"
-                        >
-                            Self-hosting
-                        </Link>
-                        <Link
-                            className="text-muted-foreground hover:text-foreground block transition-colors"
-                            href="/guides"
-                        >
-                            Guides
-                        </Link>
-                    </div>
-                    <div className="space-y-3">
-                        <p className="text-foreground font-semibold">
-                            Community
-                        </p>
-                        <a
-                            className="text-muted-foreground hover:text-foreground flex items-center gap-2 transition-colors"
-                            href={githubUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <Github className="size-4" /> GitHub
-                        </a>
-                        <a
-                            className="text-muted-foreground hover:text-foreground flex items-center gap-2 transition-colors"
-                            href={discordUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <MessageCircle className="size-4" /> Discord
-                        </a>
-                        <a
-                            className="text-muted-foreground hover:text-foreground flex items-center gap-2 transition-colors"
-                            href={sneakerDevReviewUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <Star className="size-4" /> SneakerDev
-                        </a>
-                    </div>
-                    <div className="space-y-3">
-                        <p className="text-foreground font-semibold">Access</p>
-                        <Link
-                            className="text-muted-foreground hover:text-foreground block transition-colors"
-                            href="/login"
-                        >
-                            Live demo
-                        </Link>
-                        <span className="text-muted-foreground block">
-                            MIT licensed
-                        </span>
-                        {appVersion ? (
-                            <span className="text-muted-foreground block">
-                                v{appVersion}
-                            </span>
-                        ) : null}
-                    </div>
-                </div>
+        <footer className="bg-[#14161f] py-12 text-[#d3d6e0]">
+            <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <BrandName className="text-2xl text-white" />
+                <p className="max-w-xl text-[15px] leading-relaxed">
+                    Service indépendant, non affilié à Vinted. Vinted est une
+                    marque de son propriétaire.
+                </p>
             </div>
         </footer>
     );

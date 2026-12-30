@@ -34,7 +34,7 @@ async function handle(
 ) {
     const session = await auth();
     if (!session?.user?.id)
-        return json({ error: "Sign in to Vintrack to open checkout." }, 401);
+        return json({ error: "Sign in to SnipAlert to open checkout." }, 401);
     const userId = session.user.id;
     if (
         prepare &&

@@ -56,7 +56,7 @@ export const DEFAULT_GITHUB_REWARDS_POLICY: GithubRewardsPolicy = {
     announcementEnabled: true,
     announcementTitle: "Free Proxy Pool rewards are here",
     announcementMessage:
-        "Free members can run 3 Free Proxy Pool monitors by default, 5 after starring Vintrack on GitHub, or 15 after any GitHub Sponsors donation.",
+        "Free members can run 3 Free Proxy Pool monitors by default, 5 after starring SnipAlert on GitHub, or 15 after any GitHub Sponsors donation.",
     starPromptTitle: "Free Proxy Pool limit reached",
     starPromptMessage:
         "You’re currently running {count} of {limit} Free Proxy Pool monitors. Star Vintrack on GitHub to increase your limit to {nextLimit}.",

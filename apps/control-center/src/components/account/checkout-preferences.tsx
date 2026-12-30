@@ -249,7 +249,7 @@ export function CheckoutPreferencesCard({
                         {transport === "agent"
                             ? "Uses your paired local agent and its network. Your computer must stay on; the agent performs the checkout HTTP requests without an open browser. Missing sessions, security checks and bank authentication still need your attention."
                             : transport === "server"
-                              ? "Runs checkout through your selected proxy without an open Vinted browser or mobile extension. Discord and Telegram buy links use this method too. Sign in to Vintrack on your phone. Sync your Vinted session first; bank authentication or PayPal approval may still be required."
+                              ? "Runs checkout through your selected proxy without an open Vinted browser or mobile extension. Discord and Telegram buy links use this method too. Sign in to SnipAlert on your phone. Sync your Vinted session first; bank authentication or PayPal approval may still be required."
                               : "Uses your connected extension and signed-in Vinted browser for checkout."}
                     </p>
                     {requestMode && (
@@ -630,13 +630,13 @@ export function CheckoutPreferencesCard({
                                                 </strong>{" "}
                                                 Bank authentication (3-D Secure)
                                                 or a CVV request must be
-                                                completed in Vinted. Vintrack
+                                                completed in Vinted. SnipAlert
                                                 never saves your card number or
                                                 CVV.{" "}
                                             </>
                                         )}
                                         Wallet funds can complete a purchase
-                                        without another confirmation. Vintrack
+                                        without another confirmation. SnipAlert
                                         stops when wallet funds are applied,
                                         amounts cannot be verified or the total
                                         exceeds your limit, but an external

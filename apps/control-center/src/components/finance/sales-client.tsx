@@ -76,7 +76,7 @@ export function SalesClient({ sales }: { sales: SaleView[] }) {
                 <ShoppingBag className="text-muted-foreground/45 mb-3 size-9" aria-hidden="true" />
                 <p className="font-medium">No sales yet</p>
                 <p className="text-muted-foreground mt-1 max-w-md text-sm">
-                    Mark an item as sold in Inventory, or record a sale Vintrack spotted on your Vinted listings.
+                    Mark an item as sold in Inventory, or record a sale SnipAlert spotted on your Vinted listings.
                 </p>
             </div>
         );

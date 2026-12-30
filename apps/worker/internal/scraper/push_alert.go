@@ -198,7 +198,7 @@ func pushMessageFor(delivery model.AlertDelivery) pushMessage {
 		target = "/feed"
 	}
 	return boundPushMessage(pushMessage{
-		Title: firstNonEmpty(payload.Title, "Vintrack"),
+		Title: firstNonEmpty(payload.Title, "SnipAlert"),
 		Body:  payload.Message,
 		URL:   target,
 		Tag:   delivery.Kind,

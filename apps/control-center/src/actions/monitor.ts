@@ -115,7 +115,7 @@ async function enableMarketSignalsForRule(
 }
 
 const MONITOR_CREATION_MAINTENANCE_MESSAGE =
-    "Monitor creation is paused while Vintrack is undergoing maintenance.";
+    "Monitor creation is paused while SnipAlert is undergoing maintenance.";
 
 async function isFreeProxyPoolAvailable(region: string) {
     const health = await getFreeProxyPoolHealth();
@@ -1367,13 +1367,13 @@ export async function testDiscordWebhook(url: string) {
 
     try {
         const payload = {
-            username: "Vintrack Monitor",
+            username: "SnipAlert Monitor",
             avatar_url:
                 "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
             embeds: [
                 {
                     author: {
-                        name: "Vintrack notification test",
+                        name: "SnipAlert notification test",
                     },
                     title: "Discord webhook connected",
                     description:
@@ -1392,7 +1392,7 @@ export async function testDiscordWebhook(url: string) {
                         },
                     ],
                     footer: {
-                        text: "Vintrack • Notifications",
+                        text: "SnipAlert • Notifications",
                         icon_url:
                             "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
                     },

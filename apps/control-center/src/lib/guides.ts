@@ -81,7 +81,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                 image: {
                     src: "/guides/monitor-basics.png",
                     darkSrc: "/guides/monitor-basics-dark.png",
-                    alt: "The Vintrack monitor form with an example monitor name, search query, and region controls.",
+                    alt: "The SnipAlert monitor form with an example monitor name, search query, and region controls.",
                     caption:
                         "Example setup using sample data. Choose the marketplace where you want to search.",
                     width: 862,
@@ -133,12 +133,12 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
             },
             {
                 id: "install-app",
-                title: "Install Vintrack on your phone",
+                title: "Install SnipAlert on your phone",
                 summary:
-                    "Add Vintrack to your home screen so it opens full screen like an app, without the browser bar.",
+                    "Add SnipAlert to your home screen so it opens full screen like an app, without the browser bar.",
                 steps: [
                     {
-                        title: "Open Vintrack in your phone's browser",
+                        title: "Open SnipAlert in your phone's browser",
                         detail: "Use Safari on iPhone or iPad and Chrome on Android, and sign in once.",
                     },
                     {
@@ -151,10 +151,10 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Start it from your home screen",
-                        detail: "Tap the Vintrack icon. It opens your dashboard, and you stay signed in.",
+                        detail: "Tap the SnipAlert icon. It opens your dashboard, and you stay signed in.",
                     },
                 ],
-                result: "Vintrack has its own icon on your home screen and opens without the browser interface.",
+                result: "SnipAlert has its own icon on your home screen and opens without the browser interface.",
                 note: "To get alerts as notifications on this phone, turn on app push next.",
                 related: [
                     {
@@ -284,7 +284,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Know what the estimate is based on",
-                        detail: "The estimate uses current asking prices, not sold prices, which Vinted does not publish. It needs a title that names the product: Asics Gel-Kayano 14 can be compared, Adidas trainers cannot. Most listings therefore have no percentage, especially in the first hours of a new monitor. For rare and limited items, Vintrack occasionally searches for the product through the proxies of your monitor, so the badge can appear a little later than the listing. A price limit in your monitor does not distort the estimate.",
+                        detail: "The estimate uses current asking prices, not sold prices, which Vinted does not publish. It needs a title that names the product: Asics Gel-Kayano 14 can be compared, Adidas trainers cannot. Most listings therefore have no percentage, especially in the first hours of a new monitor. For rare and limited items, SnipAlert occasionally searches for the product through the proxies of your monitor, so the badge can appear a little later than the listing. A price limit in your monitor does not distort the estimate.",
                     },
                     {
                         title: "Focus on deals",
@@ -292,7 +292,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Check risk hints before you buy",
-                        detail: "An amber hint appears when the title uses replica terms, when the price is far below the same product or too low for a genuine item of the brand, when a product that is often faked or used for scams is unusually cheap, or when a new seller offers the item well below the market. Such a listing is never shown as a deal. Vintrack does not see the description or check photos. Open the listing, look at the photos and the seller's reviews, and ask for detail photos if you are unsure.",
+                        detail: "An amber hint appears when the title uses replica terms, when the price is far below the same product or too low for a genuine item of the brand, when a product that is often faked or used for scams is unusually cheap, or when a new seller offers the item well below the market. Such a listing is never shown as a deal. SnipAlert does not see the description or check photos. Open the listing, look at the photos and the seller's reviews, and ask for detail photos if you are unsure.",
                     },
                 ],
                 result: "You can see at a glance which matches are priced below the market and which need a closer look.",
@@ -376,7 +376,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     width: 862,
                     height: 314,
                 },
-                note: "A webhook URL grants access to post in its channel. Keep it private. You do not need to append /github to a webhook used by Vintrack.",
+                note: "A webhook URL grants access to post in its channel. Keep it private. You do not need to append /github to a webhook used by SnipAlert.",
                 action: { label: "Open monitors", href: "/dashboard" },
                 related: [
                     {
@@ -390,7 +390,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                 id: "telegram",
                 title: "Connect your Telegram chat",
                 summary:
-                    "Use the connection command generated by Vintrack. You do not need to enter a bot token or numeric chat ID.",
+                    "Use the connection command generated by SnipAlert. You do not need to enter a bot token or numeric chat ID.",
                 steps: [
                     {
                         title: "Open Dashboard settings",
@@ -398,18 +398,18 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Generate a connection code",
-                        detail: "Choose Connect Telegram and copy the command Vintrack displays. Open the linked Telegram bot.",
+                        detail: "Choose Connect Telegram and copy the command SnipAlert displays. Open the linked Telegram bot.",
                     },
                     {
                         title: "Send the generated command",
-                        detail: "Send that command in the Telegram chat you want to connect. Return to Vintrack and wait for the connection status to update.",
+                        detail: "Send that command in the Telegram chat you want to connect. Return to SnipAlert and wait for the connection status to update.",
                     },
                     {
                         title: "Enable Telegram for the monitor",
                         detail: "Open the monitor's Notifications section, enable Telegram, and save. Use the test action to check delivery.",
                     },
                 ],
-                result: "Vintrack shows a connected Telegram chat and the monitor has Telegram delivery enabled.",
+                result: "SnipAlert shows a connected Telegram chat and the monitor has Telegram delivery enabled.",
                 note: "If a connection code expires, generate a new command. On a self-hosted instance, the operator must configure the Telegram bot first.",
                 action: {
                     label: "Open Dashboard settings",
@@ -423,8 +423,8 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     "Receive new listings as notifications on your phone or computer, without Discord or Telegram.",
                 steps: [
                     {
-                        title: "On iPhone or iPad, install Vintrack first",
-                        detail: "iOS only allows push for apps on the Home Screen. In Safari, tap Share, then Add to Home Screen, and open Vintrack from its icon.",
+                        title: "On iPhone or iPad, install SnipAlert first",
+                        detail: "iOS only allows push for apps on the Home Screen. In Safari, tap Share, then Add to Home Screen, and open SnipAlert from its icon.",
                     },
                     {
                         title: "Turn on push for this device",
@@ -432,7 +432,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Send a test",
-                        detail: "Choose Test. The notification should arrive within a few seconds, even if Vintrack is closed.",
+                        detail: "Choose Test. The notification should arrive within a few seconds, even if SnipAlert is closed.",
                     },
                     {
                         title: "Mute push per monitor if needed",
@@ -488,18 +488,18 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                 steps: [
                     {
                         title: "Open Account",
-                        detail: "Use the extension installation links provided by your Vintrack instance. Firefox can use the linked Add-ons listing; Chrome uses the downloadable extension package.",
+                        detail: "Use the extension installation links provided by your SnipAlert instance. Firefox can use the linked Add-ons listing; Chrome uses the downloadable extension package.",
                     },
                     {
                         title: "Install the Chrome package if using Chrome",
                         detail: "Extract the downloaded ZIP. Open chrome://extensions, enable Developer mode, choose Load unpacked, and select the extracted folder that contains manifest.json.",
                     },
                     {
-                        title: "Check the Vintrack address",
+                        title: "Check the SnipAlert address",
                         detail: "For a self-hosted instance, use the extension build configured for that instance's address. The standard hosted build does not automatically trust every private deployment.",
                     },
                 ],
-                result: "The extension is installed in the same browser you will use for both Vinted and Vintrack.",
+                result: "The extension is installed in the same browser you will use for both Vinted and SnipAlert.",
                 action: { label: "Open Account", href: "/account" },
                 related: [
                     {
@@ -520,7 +520,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                         detail: "Open your intended Vinted marketplace in the browser where the extension is installed, and sign in to the account you want to connect.",
                     },
                     {
-                        title: "Open Account in Vintrack",
+                        title: "Open Account in SnipAlert",
                         detail: "Choose Link With Installed Extension and follow the connection prompts.",
                     },
                     {
@@ -529,11 +529,11 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Relink when necessary",
-                        detail: "If the connection expires, sign in to Vinted again and repeat the extension linking flow. Check the browser's extension permissions if Vintrack cannot detect it.",
+                        detail: "If the connection expires, sign in to Vinted again and repeat the extension linking flow. Check the browser's extension permissions if SnipAlert cannot detect it.",
                     },
                 ],
                 result: "Account shows the intended linked Vinted identity and marketplace.",
-                note: "Vintrack does not need your Vinted password in a form or support message. The extension connection supplies the session information needed for linked actions.",
+                note: "SnipAlert does not need your Vinted password in a form or support message. The extension connection supplies the session information needed for linked actions.",
                 action: { label: "Open Account", href: "/account" },
             },
             {
@@ -555,7 +555,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                         detail: "Checkout features can require additional setup and confirmation. Review the item, total price, delivery, and payment details before authorizing a purchase.",
                     },
                 ],
-                result: "You know which account performs the action and can review its result in Vintrack or Vinted.",
+                result: "You know which account performs the action and can review its result in SnipAlert or Vinted.",
                 action: { label: "Open live feed", href: "/feed" },
             },
         ],
@@ -613,7 +613,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
             },
             {
                 id: "vinted-listings",
-                title: "Let Vintrack spot sales on Vinted",
+                title: "Let SnipAlert spot sales on Vinted",
                 summary:
                     "With a linked Vinted account, Finance compares your own listings with your inventory.",
                 steps: [
@@ -627,7 +627,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                 ],
                 result: "Sold listings turn into sales with two clicks, and listed items show their views and favourites.",
-                note: "Vintrack only reads your listings, at most every 15 minutes while you use Finance. You can turn this off in Finance settings.",
+                note: "SnipAlert only reads your listings, at most every 15 minutes while you use Finance. You can turn this off in Finance settings.",
                 related: [
                     {
                         topic: "account",
@@ -655,7 +655,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                         detail: "EU platforms report sellers with 30 or more sales, or 2,000 EUR or more, in a year. The counter uses the sales you recorded per platform.",
                     },
                 ],
-                result: "Your figures are available outside Vintrack whenever you need them.",
+                result: "Your figures are available outside SnipAlert whenever you need them.",
                 note: "Finance helps you keep records. It is not tax advice; ask a tax adviser how your sales are taxed.",
                 action: { label: "Open Reports", href: "/finance/reports" },
             },
@@ -717,7 +717,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Test Discord independently",
-                        detail: "Open the saved webhook and send a test. Check the destination channel; replace the webhook if it was deleted or regenerated in Discord. When a webhook or Telegram chat stays unreachable, Vintrack turns only that channel off and shows a notice on the monitor.",
+                        detail: "Open the saved webhook and send a test. Check the destination channel; replace the webhook if it was deleted or regenerated in Discord. When a webhook or Telegram chat stays unreachable, SnipAlert turns only that channel off and shows a notice on the monitor.",
                     },
                     {
                         title: "Check Telegram's connection",
@@ -725,7 +725,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                     },
                     {
                         title: "Check app push on your device",
-                        detail: "In Dashboard settings under App push, make sure this device is listed and send a test. On iPhone, push only works in the Vintrack app on your Home Screen, not in a Safari tab.",
+                        detail: "In Dashboard settings under App push, make sure this device is listed and send a test. On iPhone, push only works in the SnipAlert app on your Home Screen, not in a Safari tab.",
                     },
                     {
                         title: "Review timing and duplicate handling",
@@ -795,22 +795,22 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = [
                 id: "account-connection",
                 title: "The extension or linked account is not detected",
                 summary:
-                    "Check browser installation and the Vintrack address before trying the account action again.",
+                    "Check browser installation and the SnipAlert address before trying the account action again.",
                 steps: [
                     {
                         title: "Use the same browser",
-                        detail: "Open Vinted and Vintrack in the browser where the extension is installed and enabled.",
+                        detail: "Open Vinted and SnipAlert in the browser where the extension is installed and enabled.",
                     },
                     {
                         title: "Check the extension's supported address",
-                        detail: "A self-hosted Vintrack address needs an extension configured for that address. Follow the instance's extension installation instructions.",
+                        detail: "A self-hosted SnipAlert address needs an extension configured for that address. Follow the instance's extension installation instructions.",
                     },
                     {
                         title: "Refresh the connection",
-                        detail: "Sign in to the intended Vinted account, reload Vintrack, and choose Link With Installed Extension in Account.",
+                        detail: "Sign in to the intended Vinted account, reload SnipAlert, and choose Link With Installed Extension in Account.",
                     },
                 ],
-                result: "Vintrack can detect the extension and show the intended linked account, or you have identified an installation or address mismatch.",
+                result: "SnipAlert can detect the extension and show the intended linked account, or you have identified an installation or address mismatch.",
                 action: { label: "Open Account", href: "/account" },
                 related: [
                     {

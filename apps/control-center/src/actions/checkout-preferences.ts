@@ -22,7 +22,7 @@ import { validateProxyLine } from "@/lib/custom-proxy-validation";
 
 async function linkedAccount() {
     const session = await auth();
-    if (!session?.user?.id) throw new Error("Sign in to Vintrack.");
+    if (!session?.user?.id) throw new Error("Sign in to SnipAlert.");
     const account = await db.vinted_sessions.findUnique({
         where: { userId: session.user.id },
         select: { vinted_user_id: true, domain: true },
@@ -156,7 +156,7 @@ export async function setCheckoutModuleEnabled(enabled: boolean) {
     if (typeof enabled !== "boolean")
         return { error: "Invalid checkout setting." };
     const session = await auth();
-    if (!session?.user?.id) throw new Error("Sign in to Vintrack.");
+    if (!session?.user?.id) throw new Error("Sign in to SnipAlert.");
     const userId = session.user.id;
     // Disabling stays available even if an administrator withdraws access.
     if (enabled) {

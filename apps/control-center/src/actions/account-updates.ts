@@ -6,7 +6,7 @@ import { ACCOUNT_UPDATES_VERSION } from "@/lib/account-updates";
 
 export async function markAccountUpdatesSeen() {
     const session = await auth();
-    if (!session?.user?.id) return { error: "Sign in to Vintrack." };
+    if (!session?.user?.id) return { error: "Sign in to SnipAlert." };
 
     try {
         await db.user.updateMany({

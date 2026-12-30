@@ -4583,7 +4583,7 @@ export function AdminClient({
                                     <p className="text-muted-foreground mt-1 max-w-2xl text-xs leading-5">
                                         Pause abandoned monitors and optionally
                                         Price Watches without affecting members
-                                        who keep Vintrack open and active. Admin
+                                        who keep SnipAlert open and active. Admin
                                         accounts are always excluded.
                                     </p>
                                 </div>
@@ -7552,7 +7552,7 @@ export function AdminClient({
                                             </p>
                                             <p className="text-muted-foreground text-xs">
                                                 Imported proxies stay pending
-                                                until Vintrack validates them
+                                                until SnipAlert validates them
                                                 against Vinted per starter
                                                 region.
                                             </p>
@@ -8903,8 +8903,8 @@ export function AdminClient({
                         </DialogTitle>
                         <DialogDescription>
                             {selected?.banned_at
-                                ? `Restore Vintrack access for ${selected.name ?? "this member"}? They must sign in again. Monitors, Price Watches, and automations stay stopped.`
-                                : `Revoke Vintrack access for ${selected?.name ?? "this member"}? All sessions and extension access will be revoked, monitors and Price Watches paused, automations disabled, and queued alerts cancelled.`}
+                                ? `Restore SnipAlert access for ${selected.name ?? "this member"}? They must sign in again. Monitors, Price Watches, and automations stay stopped.`
+                                : `Revoke SnipAlert access for ${selected?.name ?? "this member"}? All sessions and extension access will be revoked, monitors and Price Watches paused, automations disabled, and queued alerts cancelled.`}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
@@ -9020,7 +9020,7 @@ export function AdminClient({
                             <div className="border-border/60 flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
                                     <p className="text-sm font-semibold">
-                                        Vintrack access
+                                        SnipAlert access
                                     </p>
                                     <p className="text-muted-foreground mt-1 text-xs">
                                         {selected.banned_at

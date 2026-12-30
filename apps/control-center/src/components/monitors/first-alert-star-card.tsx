@@ -105,7 +105,7 @@ export function FirstAlertStarCard() {
                         Your first find is in.
                     </h2>
                     <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-6">
-                        Enjoying Vintrack? A GitHub star supports the project
+                        Enjoying SnipAlert? A GitHub star supports the project
                         and raises your active Free Pool monitor limit from{" "}
                         {prompt.currentLimit} to {prompt.starLimit}.
                     </p>

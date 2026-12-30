@@ -27,7 +27,7 @@ func TestPriceWatchStoppedNoticeIsSentAsEscapedText(t *testing.T) {
 		_, _ = w.Write([]byte(`{"ok":true,"result":{}}`))
 	})
 
-	message := "“Coat <b>new</b>” was sold or is no longer for sale, so Vintrack stopped watching it.\n" +
+	message := "“Coat <b>new</b>” was sold or is no longer for sale, so SnipAlert stopped watching it.\n" +
 		"Last price: 15.00 EUR\nhttps://www.vinted.de/items/300-coat"
 	result := SendStatusAttempt(context.Background(), "12345", "Price Watch ended: listing sold", message)
 	if !result.Success {
@@ -37,7 +37,7 @@ func TestPriceWatchStoppedNoticeIsSentAsEscapedText(t *testing.T) {
 		t.Fatalf("unexpected request: method=%q body=%+v", method, body)
 	}
 	want := "<b>Price Watch ended: listing sold</b>\n" +
-		"“Coat &lt;b&gt;new&lt;/b&gt;” was sold or is no longer for sale, so Vintrack stopped watching it.\n" +
+		"“Coat &lt;b&gt;new&lt;/b&gt;” was sold or is no longer for sale, so SnipAlert stopped watching it.\n" +
 		"Last price: 15.00 EUR\nhttps://www.vinted.de/items/300-coat"
 	if body.Text != want {
 		t.Fatalf("text = %q, want %q", body.Text, want)

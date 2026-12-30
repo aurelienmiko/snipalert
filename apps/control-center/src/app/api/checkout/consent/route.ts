@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
     const session = await auth();
     if (!session?.user?.id)
         return NextResponse.json(
-            { error: "Sign in to Vintrack." },
+            { error: "Sign in to SnipAlert." },
             { status: 401 },
         );
     if (

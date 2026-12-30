@@ -512,7 +512,7 @@ export function OneClickBuyTestClient() {
                             </p>
                             <p className="text-muted-foreground">
                                 This area is intentionally separated from the
-                                normal Vintrack workflow. Use it only for
+                                normal SnipAlert workflow. Use it only for
                                 controlled buy tests and expect auth or checkout
                                 edge cases.
                             </p>

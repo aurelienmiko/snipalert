@@ -121,18 +121,18 @@ export function InstallAppCard() {
     const content = {
         "install-prompt": {
             icon: Smartphone,
-            title: "Install Vintrack on your phone",
+            title: "Install SnipAlert on your phone",
             body: "Open it from your home screen like an app, full screen and without the browser bar.",
         },
         "install-ios": {
             icon: Smartphone,
-            title: "Add Vintrack to your Home Screen",
+            title: "Add SnipAlert to your Home Screen",
             body: null,
         },
         "enable-push": {
             icon: BellRing,
             title: "Get new listings as notifications",
-            body: "Turn on push to hear about matches on this phone, even while Vintrack is closed.",
+            body: "Turn on push to hear about matches on this phone, even while SnipAlert is closed.",
         },
     }[mode];
     const Icon = content.icon;
@@ -174,7 +174,7 @@ export function InstallAppCard() {
                                 className="inline size-4 align-text-bottom"
                             />{" "}
                             Share, then <strong>Add to Home Screen</strong>.
-                            Open Vintrack from there to turn on push
+                            Open SnipAlert from there to turn on push
                             notifications.
                         </p>
                     ) : (

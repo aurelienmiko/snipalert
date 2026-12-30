@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation";
 import {
     Bell,
     ChevronRight,
-    Github,
-    Star,
     ExternalLink,
     Menu,
     Volume1,
@@ -419,7 +417,7 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                     pathname.split("/").pop()?.replaceAll("-", " ") || "Admin",
             },
         );
-    } else crumbs.push({ label: pages[pathname] || "Vintrack" });
+    } else crumbs.push({ label: pages[pathname] || "SnipAlert" });
     const connectionLabel =
         connectionStatus === "live"
             ? "Live updates"
@@ -441,11 +439,11 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                     <Menu className="h-5 w-5" />
                 </button>
                 <Link
-                    aria-label="Vintrack dashboard"
+                    aria-label="SnipAlert dashboard"
                     href="/dashboard"
                     className="truncate text-sm font-semibold tracking-tight sm:hidden"
                 >
-                    Vintrack
+                    SnipAlert
                 </Link>
                 <nav
                     aria-label="Breadcrumb"
@@ -530,20 +528,6 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                 </button>
                 <NotificationBell />
                 <ThemeToggle compact />
-                <a
-                    href="https://github.com/JakobAIOdev/Vintrack-Vinted-Monitor"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Star on GitHub"
-                    className="github-star-action ui-action hidden items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-800 transition-colors hover:bg-amber-500/20 sm:flex dark:text-amber-300"
-                >
-                    <Github aria-hidden="true" className="h-3.5 w-3.5" />
-                    <span className="hidden md:inline">Star on GitHub</span>
-                    <Star
-                        aria-hidden="true"
-                        className="github-star-icon h-3.5 w-3.5"
-                    />
-                </a>
                 <span
                     role="status"
                     aria-label={connectionLabel}

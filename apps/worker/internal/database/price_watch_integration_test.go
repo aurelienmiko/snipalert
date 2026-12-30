@@ -336,7 +336,7 @@ func TestPriceWatchObservationAgainstPostgres(t *testing.T) {
 		if count != 1 || title != "Price Watch ended: listing sold" || channels != "discord" {
 			t.Fatalf("watch %d stop notice: count=%d title=%q channels=%q", watchID, count, title, channels)
 		}
-		wantMessage := fmt.Sprintf("“Integration item” was sold or is no longer for sale, so Vintrack stopped watching it.\nLast price: 80.00 EUR\nhttps://www.vinted.de/items/%d-test", itemID)
+		wantMessage := fmt.Sprintf("“Integration item” was sold or is no longer for sale, so SnipAlert stopped watching it.\nLast price: 80.00 EUR\nhttps://www.vinted.de/items/%d-test", itemID)
 		if message != wantMessage {
 			t.Fatalf("watch %d stop message = %q, want %q", watchID, message, wantMessage)
 		}

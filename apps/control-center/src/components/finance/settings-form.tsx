@@ -151,7 +151,7 @@ export function SettingsForm({ settings, wardrobeAvailable }: { settings: Financ
                     <div>
                         <h2 className="font-semibold">Check my Vinted listings</h2>
                         <p className="text-muted-foreground mt-1 text-sm">
-                            When you open Finance, Vintrack reads your own listings at most every 15 minutes and suggests sales and links. It only reads; nothing is changed on Vinted.
+                            When you open Finance, SnipAlert reads your own listings at most every 15 minutes and suggests sales and links. It only reads; nothing is changed on Vinted.
                         </p>
                     </div>
                     <Switch checked={wardrobeSyncEnabled} onCheckedChange={setWardrobeSyncEnabled} aria-label="Check my Vinted listings automatically" />

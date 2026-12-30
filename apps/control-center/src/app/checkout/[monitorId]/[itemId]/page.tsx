@@ -5,7 +5,7 @@ import { parseCheckoutIds } from "@/lib/checkout";
 import { CheckoutHandoff } from "@/components/checkout/checkout-handoff";
 
 export const metadata: Metadata = {
-    title: "Open Vinted Checkout | Vintrack",
+    title: "Open Vinted Checkout | SnipAlert",
     robots: { index: false, follow: false },
 };
 

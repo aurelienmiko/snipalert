@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Vintrack Vinted monitoring dashboard";
+export const alt = "SnipAlert, alertes pour les nouvelles annonces Vinted";
 export const size = {
     width: 1200,
     height: 630,
@@ -11,85 +11,51 @@ export default function OpenGraphImage() {
     return new ImageResponse(
         <div
             style={{
-                alignItems: "center",
-                background: "#09090b",
-                color: "#fafafa",
+                background: "#14161f",
+                color: "#ffffff",
                 display: "flex",
+                flexDirection: "column",
                 height: "100%",
                 justifyContent: "center",
-                overflow: "hidden",
-                position: "relative",
+                padding: "0 90px",
                 width: "100%",
             }}
         >
             <div
                 style={{
-                    background:
-                        "radial-gradient(circle at 15% 15%, rgba(16,185,129,0.26), transparent 30%), radial-gradient(circle at 85% 75%, rgba(59,130,246,0.2), transparent 34%)",
+                    alignItems: "center",
                     display: "flex",
-                    inset: 0,
-                    position: "absolute",
-                }}
-            />
-            <div
-                style={{
-                    border: "1px solid rgba(255,255,255,0.14)",
-                    borderRadius: 34,
-                    display: "flex",
-                    flexDirection: "column",
-                    padding: "58px 64px",
-                    position: "relative",
-                    width: 1030,
+                    fontSize: 62,
+                    fontWeight: 800,
+                    gap: 10,
+                    letterSpacing: "-2.5px",
                 }}
             >
+                Snip
                 <div
                     style={{
-                        alignItems: "center",
+                        background: "#ff6a2b",
+                        borderRadius: 16,
+                        color: "#14161f",
                         display: "flex",
-                        fontSize: 30,
-                        fontWeight: 700,
-                        gap: 18,
+                        padding: "2px 18px 8px",
                     }}
                 >
-                    <div
-                        style={{
-                            alignItems: "center",
-                            background: "#fafafa",
-                            borderRadius: 12,
-                            color: "#09090b",
-                            display: "flex",
-                            height: 54,
-                            justifyContent: "center",
-                            width: 54,
-                        }}
-                    >
-                        V
-                    </div>
-                    Vintrack
+                    Alert
                 </div>
-                <div
-                    style={{
-                        display: "flex",
-                        fontSize: 64,
-                        fontWeight: 750,
-                        letterSpacing: "-2.5px",
-                        lineHeight: 1.05,
-                        marginTop: 54,
-                        maxWidth: 870,
-                    }}
-                >
-                    Open-source Vinted monitoring for faster finds.
-                </div>
-                <div
-                    style={{
-                        color: "#a1a1aa",
-                        display: "flex",
-                        fontSize: 25,
-                        marginTop: 35,
-                    }}
-                >
-                    Live dashboard · Discord & Telegram alerts · Self-hosted
-                </div>
+            </div>
+            <div
+                style={{
+                    display: "flex",
+                    fontSize: 78,
+                    fontWeight: 800,
+                    letterSpacing: "-3px",
+                    lineHeight: 1.05,
+                    marginTop: 56,
+                    maxWidth: 980,
+                }}
+            >
+                Les bonnes affaires, avant tout le monde.
             </div>
         </div>,
         size,

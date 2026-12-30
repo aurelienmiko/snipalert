@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import { ChatsClient } from "./client";
 
 export const metadata: Metadata = {
-    title: "Chats | Vintrack",
+    title: "Chats | SnipAlert",
     description:
-        "View your linked Vinted chats and reply directly from Vintrack.",
+        "View your linked Vinted chats and reply directly from SnipAlert.",
 };
 
 export default function ChatsPage() {

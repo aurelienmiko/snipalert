@@ -4,7 +4,7 @@ import { getFeatureAccessForUser } from "@/lib/features.server";
 import { YourListingsClient } from "./client";
 
 export const metadata: Metadata = {
-    title: "Your Listings | Vintrack",
+    title: "Your Listings | SnipAlert",
     description: "Manage your own Vinted listings and their performance.",
 };
 

@@ -77,7 +77,7 @@ function harness(anonymous = false, storageFailure = false) {
 
 test("anonymous visits cannot acknowledge another member's Account updates", async () => {
     const h = harness(true);
-    assert.equal((await h.markSeen()).error, "Sign in to Vintrack.");
+    assert.equal((await h.markSeen()).error, "Sign in to SnipAlert.");
     assert.equal(h.writes.length, 0);
 });
 

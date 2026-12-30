@@ -101,7 +101,7 @@ function RiskPrompt({ autoCheckout }: { autoCheckout: boolean }) {
                                 or permanently banned.
                             </strong>{" "}
                             Vinted may treat automated checkout activity as a
-                            violation of its rules. Vintrack cannot guarantee
+                            violation of its rules. SnipAlert cannot guarantee
                             that your account will remain accessible.
                         </p>
                         <p>
@@ -115,7 +115,7 @@ function RiskPrompt({ autoCheckout }: { autoCheckout: boolean }) {
                         </p>
                         <p>
                             <strong>Use at your own risk.</strong> To the extent
-                            permitted by law, Vintrack and its developer accept
+                            permitted by law, SnipAlert and its developer accept
                             no liability for account restrictions, technical
                             errors, failed checkouts, unintended purchases or
                             resulting losses. This does not exclude liability

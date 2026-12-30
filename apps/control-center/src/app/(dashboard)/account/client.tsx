@@ -690,7 +690,7 @@ export function AccountClient({
                             Browser Extension
                         </CardTitle>
                         <CardDescription>
-                            Keep Vintrack supplied with a fresh Vinted browser
+                            Keep SnipAlert supplied with a fresh Vinted browser
                             session from this device.
                         </CardDescription>
                     </div>
@@ -921,7 +921,7 @@ export function AccountClient({
                                 Optional. Sends Vinted&apos;s datadome, anon_id,
                                 _vinted_fr_session and v_udt cookies, the CSRF
                                 token and your browser User-Agent to this
-                                Vintrack server, which stores them encrypted
+                                SnipAlert server, which stores them encrypted
                                 with your linked session. After you allow it
                                 once, this browser keeps sending them whenever
                                 it refreshes the Vinted session, until you turn
@@ -1021,10 +1021,10 @@ export function AccountClient({
                             <div className="border-border/80 bg-muted/40 rounded-md border p-3 text-sm">
                                 <p className="font-medium">
                                     {status.requires_browser_sync
-                                        ? "Vintrack is still linked. The browser extension is refreshing the Vinted session automatically; sign in to Vinted in this browser if requested."
+                                        ? "SnipAlert is still linked. The browser extension is refreshing the Vinted session automatically; sign in to Vinted in this browser if requested."
                                         : status.requires_browser_reauth
                                           ? "Update the saved Vinted session to restore account access."
-                                          : "Vintrack is retrying session validation automatically."}
+                                          : "SnipAlert is retrying session validation automatically."}
                                 </p>
                                 {status.invalid_reason ? (
                                     <p className="text-muted-foreground mt-1 text-xs">
@@ -1442,13 +1442,13 @@ export function AccountClient({
                         <DialogDescription>
                             Send Vinted&apos;s datadome, anon_id,
                             _vinted_fr_session and v_udt cookies, the CSRF token
-                            and your browser User-Agent to this Vintrack
+                            and your browser User-Agent to this SnipAlert
                             instance. The session cookies keep checkout
                             connected to your signed-in account. After you allow
                             this once, this browser keeps sending them whenever
                             it refreshes the Vinted session, until you turn it
                             off on this page, disconnect the extension, or
-                            switch account or region. Vintrack stores them
+                            switch account or region. SnipAlert stores them
                             encrypted with your linked session. The browser
                             refresh token and other cookies are not copied.
                         </DialogDescription>
@@ -1491,7 +1491,7 @@ export function AccountClient({
                     <DialogHeader>
                         <DialogTitle>Unlink Vinted account?</DialogTitle>
                         <DialogDescription>
-                            This removes the saved Vinted session from Vintrack.
+                            This removes the saved Vinted session from SnipAlert.
                             You can link the account again with the browser
                             extension or manual tokens.
                         </DialogDescription>

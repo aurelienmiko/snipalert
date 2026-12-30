@@ -470,7 +470,7 @@ func priceWatchStoppedMessage(reason string, title string, itemID int64, lastPri
 	case PriceWatchStopDeleted:
 		heading, explanation = "Price Watch ended: listing removed", "was removed from Vinted"
 	}
-	lines := []string{fmt.Sprintf("“%s” %s, so Vintrack stopped watching it.", name, explanation)}
+	lines := []string{fmt.Sprintf("“%s” %s, so SnipAlert stopped watching it.", name, explanation)}
 	if lastPriceMinor.Valid && lastPriceMinor.Int64 >= 0 && len(strings.TrimSpace(currencyCode)) == 3 {
 		lines = append(lines, fmt.Sprintf("Last price: %d.%02d %s",
 			lastPriceMinor.Int64/100, lastPriceMinor.Int64%100, strings.ToUpper(strings.TrimSpace(currencyCode))))

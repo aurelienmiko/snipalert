@@ -6,7 +6,7 @@ export const MONITOR_MAINTENANCE_LOCK_KEY =
     "vintrack:global-monitor-maintenance";
 
 export const DEFAULT_MONITOR_MAINTENANCE_MESSAGE =
-    "We’re performing maintenance to improve Vintrack. All monitors are safely paused and will resume automatically when maintenance is complete.";
+    "We’re performing maintenance to improve SnipAlert. All monitors are safely paused and will resume automatically when maintenance is complete.";
 
 export type MonitorMaintenance = {
     enabled: boolean;
@@ -180,7 +180,7 @@ export function getMaintenanceAnnouncement(
         enabled: maintenance.enabled,
         revision: `maintenance:${maintenance.revision}`,
         variant: "critical",
-        title: "Vintrack is currently undergoing maintenance",
+        title: "SnipAlert is currently undergoing maintenance",
         message: `${maintenance.message}${eta}`,
         cta: null,
         dismissible: false,

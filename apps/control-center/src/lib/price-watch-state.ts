@@ -52,21 +52,21 @@ export function describePriceWatchState(
                     key: "sold",
                     label: "Sold",
                     tone: "muted",
-                    hint: "This listing was sold or is no longer for sale, so Vintrack stopped watching it.",
+                    hint: "This listing was sold or is no longer for sale, so SnipAlert stopped watching it.",
                 };
             case "item_deleted":
                 return {
                     key: "removed",
                     label: "Removed",
                     tone: "muted",
-                    hint: "This listing was removed from Vinted, so Vintrack stopped watching it.",
+                    hint: "This listing was removed from Vinted, so SnipAlert stopped watching it.",
                 };
             case "item_unavailable":
                 return {
                     key: "unavailable",
                     label: "Unavailable",
                     tone: "muted",
-                    hint: "This listing is no longer available, so Vintrack stopped watching it.",
+                    hint: "This listing is no longer available, so SnipAlert stopped watching it.",
                 };
             default:
                 return {
@@ -83,7 +83,7 @@ export function describePriceWatchState(
             key: "confirming",
             label: "Confirming",
             tone: "warn",
-            hint: "Vinted no longer offers this listing. Vintrack checks once more before it stops watching.",
+            hint: "Vinted no longer offers this listing. SnipAlert checks once more before it stops watching.",
         };
     }
     if (input.lastErrorCode) {
@@ -91,7 +91,7 @@ export function describePriceWatchState(
             key: "retrying",
             label: "Retrying",
             tone: "warn",
-            hint: "The last check did not complete. Vintrack retries automatically.",
+            hint: "The last check did not complete. SnipAlert retries automatically.",
         };
     }
     if (!input.armed || input.availability === "pending") {
@@ -107,7 +107,7 @@ export function describePriceWatchState(
             key: "reserved",
             label: "Reserved",
             tone: "warn",
-            hint: "A buyer reserved this listing. Vintrack keeps watching in case it returns to sale.",
+            hint: "A buyer reserved this listing. SnipAlert keeps watching in case it returns to sale.",
         };
     }
     if (input.availability === "hidden") {
@@ -115,7 +115,7 @@ export function describePriceWatchState(
             key: "hidden",
             label: "Hidden",
             tone: "warn",
-            hint: "The seller hid this listing. Vintrack keeps watching in case it returns.",
+            hint: "The seller hid this listing. SnipAlert keeps watching in case it returns.",
         };
     }
     return { key: "watching", label: "Watching", tone: "ok", hint: null };

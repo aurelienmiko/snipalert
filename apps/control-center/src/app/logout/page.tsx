@@ -1,4 +1,4 @@
-import { LogoMark } from "@/components/logo-mark";
+import { BrandName, LogoMark } from "@/components/logo-mark";
 import { auth, signOut } from "@/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -8,8 +8,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-    title: "Logout | Vintrack",
-    description: "Sign out from your Vintrack dashboard session.",
+    title: "Déconnexion | SnipAlert",
+    description: "Déconnecte-toi de SnipAlert.",
     robots: {
         index: false,
         follow: false,
@@ -34,9 +34,7 @@ export default async function LogoutPage() {
             <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 sm:px-8">
                 <Link href="/dashboard" className="flex items-center gap-3">
                     <LogoMark className="size-8" />
-                    <p className="text-foreground text-[15px] font-semibold">
-                        Vintrack
-                    </p>
+                    <BrandName className="text-xl" />
                 </Link>
 
                 <ThemeToggle compact />
@@ -48,17 +46,17 @@ export default async function LogoutPage() {
                         <div className="flex items-start gap-4">
                             <div className="space-y-2">
                                 <h1 className="text-3xl font-semibold tracking-tight">
-                                    Sign out of Vintrack?
+                                    Te déconnecter ?
                                 </h1>
                                 <p className="text-muted-foreground text-sm leading-7 sm:text-base">
-                                    You are signed in as{" "}
+                                    Tu es connecté avec{" "}
                                     <span className="text-foreground font-medium">
                                         {session.user.name ||
                                             session.user.email ||
-                                            "Vintrack user"}
+                                            "ton compte"}
                                     </span>
-                                    . You need to sign in again to open the
-                                    dashboard.
+                                    . Tes alertes continuent de tourner après la
+                                    déconnexion.
                                 </p>
                             </div>
                         </div>
@@ -66,7 +64,7 @@ export default async function LogoutPage() {
 
                     <div className="border-t pt-5">
                         <p className="text-muted-foreground mb-4 text-sm leading-6">
-                            You’ll return to the Vintrack home page.
+                            Tu reviendras à la page d’accueil.
                         </p>
 
                         <div className="flex flex-col gap-3 sm:flex-row">
@@ -79,7 +77,7 @@ export default async function LogoutPage() {
                                     size="lg"
                                     className="h-11 w-full justify-between rounded-lg px-4 text-sm font-medium"
                                 >
-                                    Sign out
+                                    Se déconnecter
                                     <ArrowRightFromLine className="h-4 w-4" />
                                 </Button>
                             </form>
@@ -92,7 +90,7 @@ export default async function LogoutPage() {
                             >
                                 <Link href="/dashboard">
                                     <ArrowLeft className="h-4 w-4" />
-                                    Back to dashboard
+                                    Retour au tableau de bord
                                 </Link>
                             </Button>
                         </div>

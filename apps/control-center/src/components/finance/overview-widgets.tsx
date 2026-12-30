@@ -124,7 +124,7 @@ export function FinanceEmptyState({ wardrobeAvailable }: { wardrobeAvailable: bo
         {
             icon: Upload,
             title: "Bring your spreadsheet",
-            body: "Import a CSV from Excel or Google Sheets. Vintrack recognises common German and English column names.",
+            body: "Import a CSV from Excel or Google Sheets. SnipAlert recognises common German and English column names.",
             action: (
                 <Button size="sm" variant="outline" asChild>
                     <Link href="/finance/reports#import">Import CSV</Link>
@@ -135,8 +135,8 @@ export function FinanceEmptyState({ wardrobeAvailable }: { wardrobeAvailable: bo
             icon: ShoppingBag,
             title: wardrobeAvailable ? "Let sales find you" : "Record sales",
             body: wardrobeAvailable
-                ? "Link items to your Vinted listings. When a listing sells, Vintrack suggests the sale here."
-                : "Mark items as sold and Vintrack works out profit, margin and return on cost.",
+                ? "Link items to your Vinted listings. When a listing sells, SnipAlert suggests the sale here."
+                : "Mark items as sold and SnipAlert works out profit, margin and return on cost.",
             action: (
                 <Button size="sm" variant="outline" asChild>
                     <Link href="/finance/inventory">Open inventory</Link>

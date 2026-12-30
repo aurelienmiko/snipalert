@@ -110,10 +110,10 @@ export function monitorStatusTelegramText(
     status: "created" | "started" | "paused",
 ) {
     if (status === "created") {
-        return `Vintrack: Monitor <b>${escapeTelegramHTML(name)}</b> has been created and started.`;
+        return `SnipAlert: Monitor <b>${escapeTelegramHTML(name)}</b> has been created and started.`;
     }
 
-    return `Vintrack: Monitor <b>${escapeTelegramHTML(name)}</b> has been ${status}.`;
+    return `SnipAlert: Monitor <b>${escapeTelegramHTML(name)}</b> has been ${status}.`;
 }
 
 export function escapeTelegramHTML(value: string) {

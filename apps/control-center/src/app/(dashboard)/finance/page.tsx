@@ -129,7 +129,7 @@ export default async function FinanceOverviewPage({
             <PeriodPicker preset={preset} from={period.fromKey} to={period.toKey} currency={currency} currencies={currencies} />
             {currencies.length > 1 ? (
                 <p className="text-muted-foreground -mt-2 text-xs">
-                    Figures are in {currency} only. Vintrack never converts between currencies.
+                    Figures are in {currency} only. SnipAlert never converts between currencies.
                 </p>
             ) : null}
 

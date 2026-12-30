@@ -18,7 +18,7 @@ export async function saveAccountAutomation(
     settings: AutomationSettings,
 ) {
     const session = await auth();
-    if (!session?.user?.id) return { error: "Sign in to Vintrack." };
+    if (!session?.user?.id) return { error: "Sign in to SnipAlert." };
     if (
         !Number.isSafeInteger(monitorId) ||
         monitorId <= 0 ||

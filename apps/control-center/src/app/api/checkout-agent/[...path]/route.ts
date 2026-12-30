@@ -44,7 +44,7 @@ async function handle(request: NextRequest, context: Context) {
         const session = await auth();
         if (!session?.user?.id)
             return NextResponse.json(
-                { error: "Sign in to Vintrack" },
+                { error: "Sign in to SnipAlert" },
                 { status: 401 },
             );
         headers["X-User-ID"] = session.user.id;

@@ -12,7 +12,6 @@ import {
     Globe,
     Shield,
     User,
-    Star,
     BookOpen,
     X,
     Heart,
@@ -22,11 +21,10 @@ import {
     FlaskConical,
     TrendingDown,
     Megaphone,
-    ThumbsUp,
     Wallet,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LogoMark } from "@/components/logo-mark";
+import { BrandName, LogoMark } from "@/components/logo-mark";
 import { CreateMonitorLink } from "@/components/maintenance/create-monitor-link";
 import type { FeatureAccessResult, FeatureKey } from "@/lib/features";
 import {
@@ -37,14 +35,9 @@ import { markAccountUpdatesSeen } from "@/actions/account-updates";
 import {
     CHANGELOG,
     CHANGELOG_SEEN_STORAGE_KEY,
-    DISCORD_INVITE_URL,
     hasUnseenChangelog,
     latestChangelogId,
 } from "@/lib/changelog";
-
-const GITHUB_SPONSORS_URL = "https://github.com/sponsors/JakobAIOdev";
-const SNEAKERDEV_REVIEW_URL =
-    "https://www.sneakerdev.com/services/e9c9ec35-71a2-43b0-b93b-2c1e8bf2f84d-vintrack";
 
 const CHANGELOG_SEEN_EVENT = "vintrack:changelog-seen";
 
@@ -88,46 +81,51 @@ type NavItem = {
 };
 
 const primaryNavItems: NavItem[] = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/dashboard", label: "Tableau de bord", icon: LayoutDashboard },
     {
         href: "/price-watches",
-        label: "Price Watch",
+        label: "Suivi de prix",
         icon: TrendingDown,
         feature: "price_watch",
     },
-    { href: "/feed", label: "Live Feed", icon: Radio, feature: "live_feed" },
+    { href: "/feed", label: "En direct", icon: Radio, feature: "live_feed" },
     { href: "/finance", label: "Finance", icon: Wallet, feature: "finance" },
 ];
 
 const accountNavItems: NavItem[] = [
-    { href: "/account", label: "Account", icon: User },
+    { href: "/account", label: "Compte", icon: User },
     {
         href: "/your-listings",
-        label: "Your Listings",
+        label: "Mes annonces",
         icon: Store,
         feature: "your_listings",
     },
     {
         href: "/liked",
-        label: "Liked Items",
+        label: "Favoris",
         icon: Heart,
         feature: "liked_items",
     },
-    { href: "/chats", label: "Chats", icon: MessageCircle, feature: "chats" },
+    {
+        href: "/chats",
+        label: "Messages",
+        icon: MessageCircle,
+        feature: "chats",
+    },
 ];
 
 const moreNavItems: NavItem[] = [
     {
         href: "/proxies",
-        label: "Proxy Groups",
+        label: "Proxies",
         icon: Globe,
         feature: "proxy_groups",
     },
     { href: "/guide", label: "Guide", icon: BookOpen },
-    { href: "/changelog", label: "What's new", icon: Megaphone },
+    { href: "/changelog", label: "Nouveautés", icon: Megaphone },
     {
         href: "/checkout-links",
-        label: "Checkout Links",
+        label: "Liens d'achat",
         icon: Link2,
         experimental: true,
         feature: "checkout_links",
@@ -135,7 +133,7 @@ const moreNavItems: NavItem[] = [
 ];
 
 const adminNavItems: NavItem[] = [
-    { href: "/admin", label: "Admin Panel", icon: Shield },
+    { href: "/admin", label: "Administration", icon: Shield },
 ];
 
 interface SidebarProps {
@@ -210,10 +208,10 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
         : "?";
 
     const groups = [
-        { label: "Tracking", items: primaryNavItems, createMonitor: true },
-        { label: "My Vinted", items: accountNavItems },
+        { label: "Surveillance", items: primaryNavItems, createMonitor: true },
+        { label: "Mon Vinted", items: accountNavItems },
         {
-            label: "Tools",
+            label: "Outils",
             items:
                 user?.role === "admin"
                     ? [...moreNavItems, ...adminNavItems]
@@ -224,15 +222,13 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
         <>
             <div className="border-sidebar-border/80 flex h-12 shrink-0 items-center justify-between border-b px-5">
                 <Link href="/dashboard" className="flex items-center gap-2">
-                    <LogoMark className="bg-sidebar-primary text-sidebar-primary-foreground size-7 rounded-lg font-bold" />
-                    <span className="text-[15px] font-semibold tracking-tight">
-                        Vintrack
-                    </span>
+                    <LogoMark className="size-7" />
+                    <BrandName className="text-[17px]" />
                 </Link>
                 <button
                     onClick={onClose}
                     type="button"
-                    aria-label="Close navigation"
+                    aria-label="Fermer le menu"
                     className="ui-action text-muted-foreground hover:text-sidebar-foreground flex size-7 items-center justify-center rounded-md transition-colors lg:hidden"
                 >
                     <X className="h-5 w-5" />
@@ -240,7 +236,7 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
             </div>
 
             <nav
-                aria-label="Main navigation"
+                aria-label="Menu principal"
                 className="min-h-0 flex-1 overflow-y-auto px-3 py-4"
             >
                 {groups.map(({ label, items, createMonitor }) => (
@@ -277,21 +273,20 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
                                         <item.icon
                                             className={cn(
                                                 "size-4 shrink-0",
-                                                active &&
-                                                    "text-emerald-700 dark:text-emerald-400",
+                                                active && "text-primary",
                                             )}
                                         />
                                         {item.label}
                                         {item.href === "/account" &&
                                             showAccountBadge && (
                                                 <span className="ml-auto rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-300">
-                                                    New
+                                                    Nouveau
                                                 </span>
                                             )}
                                         {item.href === "/changelog" &&
                                             changelogUnseen && (
                                                 <span className="ml-auto rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-300">
-                                                    New
+                                                    Nouveau
                                                 </span>
                                             )}
                                         {item.experimental && (
@@ -309,7 +304,7 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
                                 className="border-sidebar-border text-muted-foreground hover:border-sidebar-foreground/20 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground mt-2 flex items-center gap-2.5 rounded-lg border border-dashed px-3 py-2 text-[13px] font-medium transition-colors"
                             >
                                 <PlusCircle className="size-4" />
-                                New Monitor
+                                Nouvelle alerte
                             </CreateMonitorLink>
                         )}
                     </div>
@@ -317,57 +312,6 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
             </nav>
 
             <div className="dashboard-navigation-footer border-sidebar-border/80 border-t p-3">
-                <div className="text-muted-foreground mb-2 flex items-center justify-around gap-1">
-                    {[
-                        {
-                            label: "Join Discord",
-                            title: "Discord",
-                            icon: MessageCircle,
-                            href: DISCORD_INVITE_URL,
-                        },
-                        {
-                            label: "Star on GitHub",
-                            title: "GitHub",
-                            icon: Star,
-                            href: "https://github.com/JakobAIOdev/Vintrack-Vinted-Monitor",
-                        },
-                        {
-                            label: "Sponsor Vintrack",
-                            title: "Sponsor",
-                            icon: Heart,
-                            href: GITHUB_SPONSORS_URL,
-                        },
-                        {
-                            label: "Rate us on SneakerDev",
-                            title: "Rate us",
-                            icon: ThumbsUp,
-                            href: SNEAKERDEV_REVIEW_URL,
-                        },
-                    ].map(({ label, title, icon: Icon, href }) => (
-                        <a
-                            key={href}
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={label}
-                            title={label}
-                            className={cn(
-                                "ui-action flex min-h-10 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg text-[10px] font-medium whitespace-nowrap",
-                                Icon === Star
-                                    ? "github-star-action bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 dark:text-amber-400"
-                                    : "hover:bg-sidebar-accent hover:text-foreground",
-                            )}
-                        >
-                            <Icon
-                                className={cn(
-                                    "size-3.5",
-                                    Icon === Star && "github-star-icon",
-                                )}
-                            />
-                            {title}
-                        </a>
-                    ))}
-                </div>
                 <div className="flex items-center gap-2.5 px-2 py-1.5">
                     {user?.image ? (
                         <img
@@ -400,15 +344,15 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
                     <Link
                         href="/logout"
                         className="ui-action text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground flex size-9 items-center justify-center rounded-lg transition-colors"
-                        aria-label="Sign out"
-                        title="Sign out"
+                        aria-label="Se déconnecter"
+                        title="Se déconnecter"
                     >
                         <LogOut className="h-3.5 w-3.5" />
                     </Link>
                 </div>
                 <div className="mt-2 flex justify-center px-2">
                     <p className="text-muted-foreground text-[10px] font-medium">
-                        Vintrack v{process.env.NEXT_PUBLIC_APP_VERSION}
+                        v{process.env.NEXT_PUBLIC_APP_VERSION}
                     </p>
                 </div>
             </div>
@@ -418,7 +362,7 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
     return (
         <>
             <aside
-                aria-label="Vintrack navigation"
+                aria-label="Menu SnipAlert"
                 className="dashboard-navigation border-sidebar-border/80 bg-sidebar/95 text-sidebar-foreground fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r backdrop-blur-xl lg:flex"
             >
                 {navigation}
@@ -444,10 +388,10 @@ export function Sidebar({ user, isOpen, onClose, features }: SidebarProps) {
                         className="dashboard-navigation border-sidebar-border/80 bg-sidebar/95 text-sidebar-foreground fixed inset-y-0 left-0 z-50 flex w-[min(20rem,calc(100vw-2rem))] flex-col border-r shadow-xl backdrop-blur-xl outline-none lg:hidden"
                     >
                         <Dialog.Title className="sr-only">
-                            Vintrack navigation
+                            Menu SnipAlert
                         </Dialog.Title>
                         <Dialog.Description className="sr-only">
-                            Navigate your monitors, finds and account.
+                            Tes alertes, tes annonces trouvées et ton compte.
                         </Dialog.Description>
                         {navigation}
                     </Dialog.Content>

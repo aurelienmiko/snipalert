@@ -10,7 +10,7 @@ export const CHECKOUT_NOTIFICATION_FIELDS = [
     { key: "link", label: "Item link", personal: true },
     { key: "image", label: "Item image", personal: true },
     { key: "price", label: "Item price", personal: true },
-    { key: "user", label: "Vintrack user (name / ID)", personal: true },
+    { key: "user", label: "SnipAlert user (name / ID)", personal: true },
     { key: "account", label: "Vinted username", personal: true },
 ] as const;
 export type CheckoutNotificationField =
@@ -176,13 +176,13 @@ export function buildCheckoutNotification(
         ? publicHttpsUrl(event.image)
         : undefined;
     return {
-        username: "Vintrack Checkout",
+        username: "SnipAlert Checkout",
         allowed_mentions: { parse: [] as string[] },
         embeds: [
             {
                 title: test
                     ? "Test · Checkout notification"
-                    : "Vintrack checkout",
+                    : "SnipAlert checkout",
                 color: outcome.confirmed ? 0x22c55e : 0xf59e0b,
                 fields,
                 ...(url ? { url } : {}),
@@ -228,7 +228,7 @@ export function filterStoredCheckoutNotification(
         ).map((field) => field.label as string),
     );
     return {
-        username: "Vintrack Checkout",
+        username: "SnipAlert Checkout",
         allowed_mentions: { parse: [] },
         embeds: payload.embeds.map((embed) => ({
             title: embed.title,

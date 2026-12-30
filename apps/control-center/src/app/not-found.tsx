@@ -1,4 +1,4 @@
-import { LogoMark } from "@/components/logo-mark";
+import { BrandName, LogoMark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Home, PackageSearch } from "lucide-react";
@@ -6,8 +6,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "404 – Page not found | Vintrack",
-    description: "This page does not exist.",
+    title: "404 – Page introuvable | SnipAlert",
+    description: "Cette page n'existe pas.",
     robots: {
         index: false,
         follow: false,
@@ -21,14 +21,7 @@ export default function NotFound() {
             <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 sm:px-8">
                 <Link href="/" className="flex items-center gap-3">
                     <LogoMark className="size-8" />
-                    <div>
-                        <p className="text-foreground text-[15px] font-semibold">
-                            Vintrack
-                        </p>
-                        <p className="text-muted-foreground text-xs">
-                            Vinted monitoring control center
-                        </p>
-                    </div>
+                    <BrandName className="text-xl" />
                 </Link>
 
                 <ThemeToggle compact />
@@ -37,14 +30,14 @@ export default function NotFound() {
             {/* Main */}
             <main className="mx-auto flex min-h-[calc(100vh-88px)] w-full max-w-7xl flex-col items-center justify-center gap-8 px-6 pb-20 text-center sm:px-8">
                 <div className="flex max-w-sm flex-col items-center gap-4">
-                    <PackageSearch className="size-14 rounded-2xl bg-emerald-500/10 p-3 text-emerald-700 dark:text-emerald-400" />
+                    <PackageSearch className="bg-primary/10 text-primary size-14 rounded-2xl p-3" />
                     <p className="eyebrow">404</p>
                     <div className="space-y-2">
                         <h1 className="text-foreground text-3xl font-semibold tracking-tight">
-                            Page not found
+                            Page introuvable
                         </h1>
                         <p className="text-muted-foreground text-sm leading-6">
-                            This page does not exist or was moved
+                            Cette page n&apos;existe pas ou a été déplacée
                         </p>
                     </div>
                 </div>
@@ -58,7 +51,7 @@ export default function NotFound() {
                     >
                         <Link href="/dashboard">
                             <Home className="h-4 w-4" />
-                            Go to dashboard
+                            Aller au tableau de bord
                         </Link>
                     </Button>
                     <Button
@@ -69,7 +62,7 @@ export default function NotFound() {
                     >
                         <Link href="javascript:history.back()">
                             <ArrowLeft className="h-4 w-4" />
-                            Go back
+                            Retour
                         </Link>
                     </Button>
                 </div>
@@ -77,9 +70,9 @@ export default function NotFound() {
                 {/* Quick links */}
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                     {[
-                        { href: "/feed", label: "Live Feed" },
-                        { href: "/account", label: "Account" },
-                        { href: "/proxies", label: "Proxy Groups" },
+                        { href: "/feed", label: "En direct" },
+                        { href: "/account", label: "Compte" },
+                        { href: "/proxies", label: "Proxies" },
                         { href: "/guide", label: "Guide" },
                     ].map((link) => (
                         <Link

@@ -510,7 +510,7 @@ export function ChatsClient() {
             <LinkAccountPrompt
                 title="Chats"
                 icon={MessageCircle}
-                description="Read your inbox and reply to sellers directly from Vintrack."
+                description="Read your inbox and reply to sellers directly from SnipAlert."
             />
         );
     }

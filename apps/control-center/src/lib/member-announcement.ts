@@ -51,12 +51,12 @@ export type MemberAnnouncement = {
 export type MemberAnnouncementInput = Omit<MemberAnnouncement, "revision">;
 
 export const DEFAULT_MEMBER_ANNOUNCEMENT: MemberAnnouncement = {
-    enabled: true,
+    enabled: false,
     revision: "default-sponsor-v1",
     variant: "support",
     title: "Help keep the free demo fast and accessible with as few limits as possible.",
     message:
-        "The public demo is running at capacity on a 2 vCPU / 2 GB server. Sponsor Vintrack to help us upgrade to 4 vCPU / 4 GB — or reach our 8 GB stretch goal.",
+        "The public demo is running at capacity on a 2 vCPU / 2 GB server. Sponsor SnipAlert to help us upgrade to 4 vCPU / 4 GB — or reach our 8 GB stretch goal.",
     cta: {
         label: "Sponsor on GitHub",
         url: "https://github.com/sponsors/JakobAIOdev",

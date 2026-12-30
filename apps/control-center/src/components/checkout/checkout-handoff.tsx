@@ -165,7 +165,7 @@ export function CheckoutHandoff({
                     className="flex items-center gap-2 border-b pb-4 text-base font-semibold"
                 >
                     <LogoMark className="size-7" />
-                    Vintrack
+                    SnipAlert
                 </Link>
                 <div className="flex items-center gap-3">
                     <ShoppingCart className="text-primary size-6" />
@@ -247,7 +247,7 @@ export function CheckoutHandoff({
                 ) : null}
                 {signedOut ? (
                     <p className="text-muted-foreground text-sm">
-                        This browser is not signed in to Vintrack. If the link
+                        This browser is not signed in to SnipAlert. If the link
                         opened inside Discord or Telegram, sign in here once or
                         use the app&apos;s option to open the link in your
                         browser.
@@ -330,7 +330,7 @@ export function CheckoutHandoff({
                                 href={`/login?returnTo=${encodeURIComponent(returnPath)}`}
                                 className="underline"
                             >
-                                Sign in to Vintrack
+                                Sign in to SnipAlert
                             </Link>
                         ) : null}
                         <Link href="/account" className="underline">

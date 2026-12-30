@@ -3,15 +3,15 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
     return {
         id: "/dashboard",
-        name: "Vintrack",
-        short_name: "Vintrack",
-        description: "Open-source Vinted monitoring and fast listing alerts.",
+        name: "SnipAlert",
+        short_name: "SnipAlert",
+        description: "Les bonnes affaires, avant tout le monde.",
         start_url: "/dashboard",
         scope: "/",
         display: "standalone",
         orientation: "portrait",
-        background_color: "#09090b",
-        theme_color: "#09090b",
+        background_color: "#14161f",
+        theme_color: "#14161f",
         icons: [
             {
                 src: "/icons/icon-192.png",

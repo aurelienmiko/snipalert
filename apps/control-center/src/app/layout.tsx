@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -7,19 +7,23 @@ import { CheckoutRiskDialog } from "@/components/checkout/checkout-risk-dialog";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
 
 const inter = Inter({ subsets: ["latin"] });
+const brandFont = Schibsted_Grotesk({
+    subsets: ["latin"],
+    variable: "--font-schibsted",
+});
 
 export const metadata: Metadata = {
     metadataBase: new URL("http://localhost:3000"),
-    title: "Vintrack",
-    description: "Open-source Vinted monitoring and fast listing alerts.",
+    title: "SnipAlert",
+    description: "Les bonnes affaires, avant tout le monde.",
     robots: {
         index: false,
         follow: false,
     },
-    applicationName: "Vintrack",
+    applicationName: "SnipAlert",
     appleWebApp: {
         capable: true,
-        title: "Vintrack",
+        title: "SnipAlert",
         statusBarStyle: "default",
     },
 };
@@ -30,7 +34,7 @@ export const viewport: Viewport = {
     viewportFit: "cover",
     themeColor: [
         { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-        { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+        { media: "(prefers-color-scheme: dark)", color: "#14161f" },
     ],
 };
 
@@ -40,8 +44,10 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
-            <body className={`${inter.className} min-h-screen antialiased`}>
+        <html lang="fr" suppressHydrationWarning>
+            <body
+                className={`${inter.className} ${brandFont.variable} min-h-screen antialiased`}
+            >
                 <ThemeProvider>
                     {children}
                     <CheckoutRiskDialog />

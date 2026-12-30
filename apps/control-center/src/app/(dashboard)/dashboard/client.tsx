@@ -1350,7 +1350,7 @@ export function DashboardClient({
                         {telegramConnectCode.botUsername ? (
                             <span>@{telegramConnectCode.botUsername}</span>
                         ) : (
-                            "the Vintrack bot"
+                            "the SnipAlert bot"
                         )}
                         :
                     </p>

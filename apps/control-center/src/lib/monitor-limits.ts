@@ -448,7 +448,7 @@ export function monitorActivationBlock(
             code: "maintenance",
             title: "Monitor starts are paused",
             message:
-                "Monitors are temporarily paused while Vintrack is undergoing maintenance.",
+                "Monitors are temporarily paused while SnipAlert is undergoing maintenance.",
             freePool: null,
         };
     }

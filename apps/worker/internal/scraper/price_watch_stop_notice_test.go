@@ -30,7 +30,7 @@ func TestPriceWatchStoppedNoticeIsDeliveredToDiscord(t *testing.T) {
 	}))
 	defer server.Close()
 
-	message := "“Wool coat” was sold or is no longer for sale, so Vintrack stopped watching it.\n" +
+	message := "“Wool coat” was sold or is no longer for sale, so SnipAlert stopped watching it.\n" +
 		"Last price: 15.00 EUR\nhttps://www.vinted.de/items/300-wool-coat"
 	result := sendAlertDeliveryAttempt(context.Background(), model.AlertDelivery{
 		Kind:        "price_watch_stopped",

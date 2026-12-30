@@ -59,13 +59,13 @@ export function LocalCheckoutAgentCard() {
             <p className="text-muted-foreground text-xs leading-5">
                 Runs checkout requests on your own computer and network. Keep
                 the agent running; a browser is not required after setup.
-                Clicked buy links can finish even after you close Vintrack. A
+                Clicked buy links can finish even after you close SnipAlert. A
                 valid Vinted session is still required.
             </p>
             <ol className="text-muted-foreground list-inside list-decimal space-y-2 text-xs leading-5">
                 <li>
                     Get the checkout agent for your operating system from your
-                    Vintrack administrator.
+                    SnipAlert administrator.
                 </li>
                 <li>
                     Run{" "}
@@ -89,7 +89,7 @@ export function LocalCheckoutAgentCard() {
                     onClick={async () => {
                         if (
                             !window.confirm(
-                                "Pair your own computer as a checkout agent? For 30 days, until revoked, it may receive explicitly started checkout jobs plus the saved Vinted access token, the four synced checkout-context cookies (datadome, anon_id, _vinted_fr_session and v_udt), CSRF token and browser User-Agent from this Vintrack instance over HTTPS. Vinted sessions stay in agent memory. Refresh tokens and all other cookies are excluded. The device credential is saved in your local user profile. Pairing a replacement revokes the previous agent, and a new code replaces any earlier code. Share the code only with your own agent.",
+                                "Pair your own computer as a checkout agent? For 30 days, until revoked, it may receive explicitly started checkout jobs plus the saved Vinted access token, the four synced checkout-context cookies (datadome, anon_id, _vinted_fr_session and v_udt), CSRF token and browser User-Agent from this SnipAlert instance over HTTPS. Vinted sessions stay in agent memory. Refresh tokens and all other cookies are excluded. The device credential is saved in your local user profile. Pairing a replacement revokes the previous agent, and a new code replaces any earlier code. Share the code only with your own agent.",
                             )
                         )
                             return;

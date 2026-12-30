@@ -518,7 +518,7 @@ export default function NewMonitorPage() {
                                     Monitor creation is temporarily unavailable
                                 </h2>
                                 <p className="text-muted-foreground mt-1 max-w-2xl text-sm leading-6">
-                                    Vintrack is currently under maintenance. New
+                                    SnipAlert is currently under maintenance. New
                                     monitors cannot be created until maintenance
                                     is complete.
                                 </p>
@@ -725,7 +725,7 @@ export default function NewMonitorPage() {
                                     />
                                     <p className="text-muted-foreground text-[12px]">
                                         Separate alternative searches with
-                                        commas. Vintrack rotates them without
+                                        commas. SnipAlert rotates them without
                                         increasing the polling rate
                                         {queryAlternativeCount > 1
                                             ? ` (${queryAlternativeCount} searches)`

@@ -39,8 +39,8 @@ export function DashboardPreview() {
         >
             <div className="bg-muted/40 flex items-center justify-between gap-2 border-b px-2 py-2 sm:px-5 sm:py-3">
                 <div className="hidden flex-1 items-center gap-2 font-semibold sm:flex">
-                    <LogoMark className="bg-sidebar-primary text-sidebar-primary-foreground size-7 rounded-lg font-bold" />
-                    Vintrack
+                    <LogoMark className="size-7" />
+                    SnipAlert
                 </div>
                 <div className="flex items-center gap-1">
                     {views.map(({ label, icon: Icon }) => (

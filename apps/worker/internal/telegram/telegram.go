@@ -371,15 +371,15 @@ func sendAttempt(ctx context.Context, method string, payload map[string]interfac
 }
 
 func SendStartup(chatID string, monitorName string) {
-	sendStatus(chatID, fmt.Sprintf("Vintrack: Monitor <b>%s</b> is starting. Initial scan is muted.", escape(monitorName)))
+	sendStatus(chatID, fmt.Sprintf("SnipAlert: Monitor <b>%s</b> is starting. Initial scan is muted.", escape(monitorName)))
 }
 
 func SendProxyWarning(chatID string, monitorName string, consecutiveErrors int) {
-	sendStatus(chatID, fmt.Sprintf("Vintrack: Monitor <b>%s</b> has <b>%d</b> consecutive proxy errors.", escape(monitorName), consecutiveErrors))
+	sendStatus(chatID, fmt.Sprintf("SnipAlert: Monitor <b>%s</b> has <b>%d</b> consecutive proxy errors.", escape(monitorName), consecutiveErrors))
 }
 
 func SendAutoStop(chatID string, monitorName string, consecutiveErrors int) {
-	sendStatus(chatID, fmt.Sprintf("Vintrack: Monitor <b>%s</b> was auto-stopped after <b>%d</b> consecutive proxy errors.", escape(monitorName), consecutiveErrors))
+	sendStatus(chatID, fmt.Sprintf("SnipAlert: Monitor <b>%s</b> was auto-stopped after <b>%d</b> consecutive proxy errors.", escape(monitorName), consecutiveErrors))
 }
 
 func sendStatus(chatID string, text string) {
@@ -478,7 +478,7 @@ func post(endpoint string, body []byte) (*int, error) {
 
 func itemCaption(item model.Item, monitorName string, proxySource string) string {
 	lines := []string{
-		"🔔 <b>New Vintrack Match</b>",
+		"🔔 <b>New SnipAlert Match</b>",
 		fmt.Sprintf("<b>%s</b>", escape(item.Title)),
 		"",
 		fmt.Sprintf("💰 <b>%s</b>", escape(itemPrice(item))),
@@ -511,7 +511,7 @@ func itemCaption(item model.Item, monitorName string, proxySource string) string
 	lines = append(lines,
 		"",
 		fmt.Sprintf("📡 <b>%s</b>", escape(monitorName)),
-		fmt.Sprintf("Vintrack • %s", escape(proxySource)),
+		fmt.Sprintf("SnipAlert • %s", escape(proxySource)),
 	)
 
 	return strings.Join(lines, "\n")

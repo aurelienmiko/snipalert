@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-    title: "Full checkout setup | Vintrack",
+    title: "Full checkout setup | SnipAlert",
     description: "Configure Full checkout and its payment limit.",
 };
 

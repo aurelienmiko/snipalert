@@ -53,7 +53,7 @@ func SendWebhookAttempt(
 
 func SendStatusAttempt(ctx context.Context, webhookURL string, title string, message string) model.AlertDeliveryResult {
 	payload := map[string]interface{}{
-		"username": "Vintrack Monitor",
+		"username": "SnipAlert Monitor",
 		"embeds": []map[string]interface{}{{
 			"title": title, "description": message, "color": 3447003,
 			"timestamp": time.Now().UTC().Format(time.RFC3339),
@@ -110,7 +110,7 @@ func buildPriceDropWebhookPayload(drop model.PriceDropAlert, style model.Notific
 			description += fmt.Sprintf("  •  [Open this Price Watch](%s)", dashboardURL)
 		}
 		embed["description"] = description
-		embed["footer"] = map[string]string{"text": "Vintrack Price Watch"}
+		embed["footer"] = map[string]string{"text": "SnipAlert Price Watch"}
 		if imageURL := absoluteDashboardURL(drop.ImageURL); imageURL != "" {
 			embed["image"] = map[string]string{"url": imageURL}
 		}
@@ -118,7 +118,7 @@ func buildPriceDropWebhookPayload(drop model.PriceDropAlert, style model.Notific
 		embed["thumbnail"] = map[string]string{"url": imageURL}
 	}
 	payload := map[string]interface{}{
-		"username": "Vintrack",
+		"username": "SnipAlert",
 		"embeds":   []map[string]interface{}{embed},
 	}
 	buttons := make([]map[string]interface{}, 0, 2)
@@ -281,7 +281,7 @@ func buildCompactItemWebhookPayload(item model.Item, monitorName string) map[str
 	}
 
 	return map[string]interface{}{
-		"username":   "Vintrack",
+		"username":   "SnipAlert",
 		"avatar_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 		"embeds":     []map[string]interface{}{embed},
 	}
@@ -342,7 +342,7 @@ func buildRichItemWebhookPayload(item model.Item, monitorName string, proxySourc
 		"description": links,
 		"fields":      buildFields(item),
 		"footer": map[string]string{
-			"text":     fmt.Sprintf("Vintrack • %s", fallbackText(proxySource, "monitor")),
+			"text":     fmt.Sprintf("SnipAlert • %s", fallbackText(proxySource, "monitor")),
 			"icon_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 		},
 		"timestamp": detectedAt.Format(time.RFC3339),
@@ -364,7 +364,7 @@ func buildRichItemWebhookPayload(item model.Item, monitorName string, proxySourc
 	}
 
 	return map[string]interface{}{
-		"username":   "Vintrack",
+		"username":   "SnipAlert",
 		"avatar_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 		"embeds":     embeds,
 	}
@@ -389,7 +389,7 @@ func SendStartupWebhook(webhookURL string, monitorName string) {
 	}
 
 	payload := map[string]interface{}{
-		"username":   "Vintrack Monitor",
+		"username":   "SnipAlert Monitor",
 		"avatar_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 		"embeds": []map[string]interface{}{
 			{
@@ -397,7 +397,7 @@ func SendStartupWebhook(webhookURL string, monitorName string) {
 				"description": fmt.Sprintf("The monitor **%s** is initializing in the backend. The initial scan is muted to avoid startup spam.", monitorName),
 				"color":       3447003,
 				"footer": map[string]string{
-					"text":     "Vintrack • Startup",
+					"text":     "SnipAlert • Startup",
 					"icon_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 				},
 				"timestamp": time.Now().Format(time.RFC3339),
@@ -489,7 +489,7 @@ func SendProxyWarningWebhook(webhookURL string, monitorName string, consecutiveE
 	}
 
 	payload := map[string]interface{}{
-		"username":   "Vintrack Monitor",
+		"username":   "SnipAlert Monitor",
 		"avatar_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 		"embeds": []map[string]interface{}{
 			{
@@ -497,7 +497,7 @@ func SendProxyWarningWebhook(webhookURL string, monitorName string, consecutiveE
 				"description": fmt.Sprintf("The monitor **%s** is experiencing repeated proxy errors. Currently at **%d consecutive errors**.", monitorName, consecutiveErrors),
 				"color":       16753920, // Orange
 				"footer": map[string]string{
-					"text":     "Vintrack • Health Warning",
+					"text":     "SnipAlert • Health Warning",
 					"icon_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 				},
 				"timestamp": time.Now().Format(time.RFC3339),
@@ -522,7 +522,7 @@ func SendAutoStopWebhook(webhookURL string, monitorName string, consecutiveError
 	}
 
 	payload := map[string]interface{}{
-		"username":   "Vintrack Monitor",
+		"username":   "SnipAlert Monitor",
 		"avatar_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 		"embeds": []map[string]interface{}{
 			{
@@ -530,7 +530,7 @@ func SendAutoStopWebhook(webhookURL string, monitorName string, consecutiveError
 				"description": fmt.Sprintf("The monitor **%s** was automatically stopped due to reaching the maximum limit of **%d consecutive errors**.\nPlease check your proxy group.", monitorName, consecutiveErrors),
 				"color":       15548997, // Red
 				"footer": map[string]string{
-					"text":     "Vintrack • System Alert",
+					"text":     "SnipAlert • System Alert",
 					"icon_url": "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
 				},
 				"timestamp": time.Now().Format(time.RFC3339),

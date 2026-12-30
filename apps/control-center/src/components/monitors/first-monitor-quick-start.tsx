@@ -191,7 +191,7 @@ export function FirstMonitorQuickStart({
                         </DialogTitle>
                         <DialogDescription className="max-w-2xl leading-6">
                             Choose a popular search. We configure it with
-                            Vintrack&apos;s Free Proxy Pool — you can edit every
+                            SnipAlert&apos;s Free Proxy Pool — you can edit every
                             detail later. The demo runs for 30 minutes and can
                             be extended at any time.
                         </DialogDescription>
@@ -207,7 +207,7 @@ export function FirstMonitorQuickStart({
                                     Monitor creation is temporarily unavailable
                                 </p>
                                 <p className="text-muted-foreground mt-1 text-xs leading-5">
-                                    Vintrack is under maintenance. You can
+                                    SnipAlert is under maintenance. You can
                                     create a monitor as soon as maintenance is
                                     complete.
                                 </p>

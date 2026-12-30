@@ -1,4 +1,4 @@
-import { LogoMark } from "@/components/logo-mark";
+import { BrandName, LogoMark } from "@/components/logo-mark";
 import { auth, githubAuthConfigured, signIn } from "@/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -6,12 +6,12 @@ import { ArrowRight, Github, KeyRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { oidcConfigured, oidcName } from "@/lib/auth-provider";
+import { oidcConfigured } from "@/lib/auth-provider";
 import { checkoutReturnPath } from "@/lib/checkout";
 
 export const metadata: Metadata = {
-    title: "Login | Vintrack",
-    description: "Sign in to access the Vintrack dashboard.",
+    title: "Connexion | SnipAlert",
+    description: "Connecte-toi à ton tableau de bord SnipAlert.",
     robots: {
         index: false,
         follow: false,
@@ -54,14 +54,7 @@ export default async function LoginPage({
             <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 sm:px-8">
                 <Link href="/" className="flex items-center gap-3">
                     <LogoMark className="size-8 rounded-lg text-sm shadow-none" />
-                    <div>
-                        <p className="text-foreground text-[15px] font-semibold">
-                            Vintrack
-                        </p>
-                        <p className="text-muted-foreground text-xs">
-                            Vinted monitoring control center
-                        </p>
-                    </div>
+                    <BrandName className="text-xl" />
                 </Link>
 
                 <ThemeToggle compact />
@@ -71,7 +64,7 @@ export default async function LoginPage({
                 <section className="auth-panel bg-card w-full rounded-2xl border p-6 shadow-xl shadow-slate-950/5 sm:p-9">
                     <LogoMark className="mb-6 size-11 rounded-lg text-lg" />
                     <h1 className="text-3xl font-semibold tracking-tight text-balance">
-                        Sign in to your Vinted monitors
+                        Connecte-toi à tes alertes
                     </h1>
                     <div className="mt-4 space-y-5">
                         {error ? (
@@ -80,16 +73,16 @@ export default async function LoginPage({
                                 className="rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-700 dark:text-red-300"
                             >
                                 {error === "AccessDenied"
-                                    ? "This account is not allowed to access this instance. Contact the instance administrator."
+                                    ? "Ce compte n'a pas accès à SnipAlert. Contacte-nous si tu penses que c'est une erreur."
                                     : error === "OAuthAccountNotLinked"
-                                      ? "That GitHub account cannot be used to sign in. Sign in with your usual provider below, then connect GitHub from Account. Accounts are never merged by email automatically."
-                                      : "Authentication could not be completed. Please try again or use your existing login provider."}
+                                      ? "Ce compte ne permet pas de se connecter. Utilise ta méthode de connexion habituelle ci-dessous."
+                                      : "La connexion n'a pas abouti. Réessaie dans un instant."}
                             </div>
                         ) : null}
                         <p className="text-muted-foreground text-sm leading-7">
                             {oidcConfigured
-                                ? `Continue with ${oidcName} to access your live feed, searches and alerts.`
-                                : "Continue with Discord to access your live feed, searches and alerts."}
+                                ? "Retrouve tes recherches et les annonces trouvées pour toi."
+                                : "Continue avec Discord pour retrouver tes recherches et tes annonces."}
                         </p>
 
                         {oidcConfigured ? (
@@ -103,7 +96,7 @@ export default async function LoginPage({
                                         <span className="bg-background/20 flex h-7 w-7 items-center justify-center rounded-md">
                                             <KeyRound className="h-4 w-4" />
                                         </span>
-                                        Continue with {oidcName}
+                                        Se connecter
                                     </span>
                                     <ArrowRight className="h-4 w-4" />
                                 </Button>
@@ -127,7 +120,7 @@ export default async function LoginPage({
                                                 <path d="M20.317 4.369A19.791 19.791 0 0 0 15.558 3c-.206.375-.444.88-.608 1.275a18.27 18.27 0 0 0-5.9 0A12.6 12.6 0 0 0 8.442 3a19.736 19.736 0 0 0-4.76 1.369C.676 8.875-.142 13.27.267 17.602A19.94 19.94 0 0 0 6.13 20.67c.472-.645.892-1.327 1.255-2.043-.688-.26-1.344-.58-1.964-.95.164-.12.325-.245.48-.375 3.788 1.775 7.904 1.775 11.648 0 .158.13.32.255.48.375-.62.372-1.278.69-1.967.95.364.716.784 1.398 1.255 2.043a19.904 19.904 0 0 0 5.864-3.069c.48-5.025-.82-9.38-2.864-13.233ZM8.02 14.928c-1.14 0-2.074-1.046-2.074-2.33 0-1.285.915-2.331 2.074-2.331 1.168 0 2.093 1.055 2.074 2.33 0 1.285-.916 2.331-2.074 2.331Zm7.958 0c-1.14 0-2.073-1.046-2.073-2.33 0-1.285.915-2.331 2.073-2.331 1.169 0 2.094 1.055 2.074 2.33 0 1.285-.905 2.331-2.074 2.331Z" />
                                             </svg>
                                         </span>
-                                        Continue with Discord
+                                        Continuer avec Discord
                                     </span>
                                     <ArrowRight className="h-4 w-4" />
                                 </Button>
@@ -153,7 +146,7 @@ export default async function LoginPage({
                         href="/guides"
                         className="ui-icon-shift text-muted-foreground hover:text-foreground mt-6 flex items-center justify-between gap-2 border-t pt-5 text-sm"
                     >
-                        New to Vintrack? Read the guides{" "}
+                        Première fois ici ? Lis les guides
                         <ArrowRight className="size-4" />
                     </Link>
                 </section>

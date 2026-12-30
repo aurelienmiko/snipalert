@@ -262,7 +262,7 @@ function SettingsFields({
                     </select>
                     <p className="text-muted-foreground text-xs">
                         {personal
-                            ? "Your group is isolated and never falls back to Vintrack traffic."
+                            ? "Your group is isolated and never falls back to SnipAlert traffic."
                             : "Shared items are deduplicated across members."}
                     </p>
                 </div>
@@ -745,7 +745,7 @@ export function PriceWatchesClient({
                         <p className="font-medium">No watched items yet</p>
                         <p className="text-muted-foreground mt-1 max-w-md text-sm">
                             Paste a Vinted item link and choose how often
-                            Vintrack checks it.
+                            SnipAlert checks it.
                         </p>
                         <Button
                             size="sm"

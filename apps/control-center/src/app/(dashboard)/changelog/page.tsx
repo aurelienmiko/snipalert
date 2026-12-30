@@ -60,7 +60,7 @@ export default async function ChangelogPage() {
                     What&apos;s new
                 </h1>
                 <p className="text-muted-foreground mt-1 text-sm">
-                    New features and fixes in Vintrack, newest first. You are on
+                    New features and fixes in SnipAlert, newest first. You are on
                     v{version}.
                 </p>
             </header>
@@ -78,7 +78,7 @@ export default async function ChangelogPage() {
                             Found a bug or missing something?
                         </h2>
                         <p className="text-muted-foreground mt-1 text-sm leading-6">
-                            Tell us in the Vintrack Discord. Copy a template,
+                            Tell us in the SnipAlert Discord. Copy a template,
                             fill in the blanks and post it. A screenshot helps
                             most, but hide your personal details first. Not on
                             the server yet? Join it first.

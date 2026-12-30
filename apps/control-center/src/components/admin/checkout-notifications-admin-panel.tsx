@@ -173,7 +173,7 @@ export function CheckoutNotificationsAdminPanel({
                         <p className="text-muted-foreground text-xs">
                             PayPal redirects, pending payments and 3-D Secure
                             are never marked as a completed purchase. Payments
-                            completed later outside Vintrack are not tracked.
+                            completed later outside SnipAlert are not tracked.
                         </p>
                     </div>
                     <div className="space-y-3">
@@ -266,7 +266,7 @@ export function CheckoutNotificationsAdminPanel({
                     </div>
                     <div className="rounded-lg bg-[#313338] p-4 text-sm text-[#dbdee1]">
                         <p className="mb-3 font-semibold text-white">
-                            Vintrack Checkout{" "}
+                            SnipAlert Checkout{" "}
                             <span className="rounded bg-indigo-500 px-1 text-[10px]">
                                 APP
                             </span>

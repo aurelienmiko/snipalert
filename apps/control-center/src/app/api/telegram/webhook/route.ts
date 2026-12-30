@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     if (!pending) {
         await sendTelegramMessage(
             String(chat.id),
-            "Vintrack: This connect code is invalid or expired. Please create a new code in the dashboard.",
+            "SnipAlert: This connect code is invalid or expired. Please create a new code in the dashboard.",
         );
         return NextResponse.json({ ok: true });
     }
@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
 
     await sendTelegramMessage(
         String(chat.id),
-        `Vintrack: Telegram connected to <b>${escapeTelegramHTML(chatTitle || "this chat")}</b>. You can now enable Telegram notifications per monitor.`,
+        `SnipAlert: Telegram connected to <b>${escapeTelegramHTML(chatTitle || "this chat")}</b>. You can now enable Telegram notifications per monitor.`,
     );
 
     return NextResponse.json({ ok: true });

@@ -587,7 +587,7 @@ export default function EditMonitorPage() {
                                     />
                                     <p className="text-muted-foreground text-[12px]">
                                         Separate alternative searches with
-                                        commas. Vintrack rotates them without
+                                        commas. SnipAlert rotates them without
                                         increasing the polling rate
                                         {queryAlternativeCount > 1
                                             ? ` (${queryAlternativeCount} searches)`
