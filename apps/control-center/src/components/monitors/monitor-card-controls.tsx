@@ -25,7 +25,7 @@ function EditLinkContent() {
                     className="monitor-edit-icon size-3.5"
                 />
             )}
-            <span className="hidden sm:inline">Edit</span>
+            <span className="hidden sm:inline">Modifier</span>
         </span>
     );
 }
@@ -36,8 +36,8 @@ export function MonitorEditLink({ monitorId }: { monitorId: number }) {
             prefetch={false}
             href={`/monitors/${monitorId}/edit?from=dashboard`}
             className="monitor-edit-action ui-action border-border/70 bg-muted/25 text-muted-foreground hover:bg-accent hover:text-foreground inline-flex h-8 shrink-0 items-center justify-center rounded-lg border px-2 text-xs font-medium"
-            aria-label="Edit monitor"
-            title="Edit monitor"
+            aria-label="Modifier l'alerte"
+            title="Modifier l'alerte"
         >
             <EditLinkContent />
         </Link>
@@ -56,9 +56,10 @@ export function MonitorCardStatus({
     pendingAction?: MonitorRunAction;
 }) {
     const health = useMonitorHealth(monitorId);
-    const pendingLabel = pendingAction === "start" ? "Starting…" : "Pausing…";
+    const pendingLabel =
+        pendingAction === "start" ? "Démarrage…" : "Mise en pause…";
     const description = pendingAction
-        ? "Saving the change. The monitor status will update when the request completes."
+        ? "Enregistrement en cours. L'état de l'alerte va se mettre à jour."
         : getMonitorStatusDescription(status, health);
 
     return (
@@ -66,11 +67,11 @@ export function MonitorCardStatus({
             <Popover.Trigger asChild>
                 <button
                     type="button"
-                    aria-label={`Status for ${name}`}
+                    aria-label={`État de ${name}`}
                     aria-busy={Boolean(pendingAction)}
                     aria-hidden={Boolean(pendingAction)}
                     tabIndex={pendingAction ? -1 : undefined}
-                    title="View monitor status"
+                    title="Voir l'état de l'alerte"
                     className={cn(
                         "monitor-status-trigger hover:bg-muted/60 inline-flex min-h-6 max-w-full min-w-0 items-center rounded-md px-1 py-1 transition-colors duration-150",
                         pendingAction && "invisible",
@@ -102,20 +103,20 @@ export function MonitorCardStatus({
                     align="start"
                     sideOffset={8}
                     collisionPadding={16}
-                    aria-label={`Status for ${name}`}
+                    aria-label={`État de ${name}`}
                     className="dashboard-popover border-border bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-xl border p-4 shadow-lg duration-150 outline-none"
                 >
                     <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                             <p className="text-muted-foreground text-xs">
-                                Monitor status
+                                État de l&apos;alerte
                             </p>
                             <p className="mt-0.5 truncate text-sm font-semibold">
                                 {name}
                             </p>
                         </div>
                         <Popover.Close
-                            aria-label="Close monitor status"
+                            aria-label="Fermer l'état de l'alerte"
                             className="ui-action text-muted-foreground hover:bg-accent hover:text-foreground -mt-1 -mr-1 flex size-7 shrink-0 items-center justify-center rounded-lg"
                         >
                             <X aria-hidden="true" className="size-3.5" />
@@ -149,7 +150,7 @@ export function MonitorRunButton({
             disabled={Boolean(pendingAction) || (maintenance && !active)}
             aria-busy={Boolean(pendingAction)}
             title={
-                maintenance && !active ? "Paused for maintenance" : undefined
+                maintenance && !active ? "En pause pour maintenance" : undefined
             }
             className={cn(
                 "monitor-run-action h-auto min-h-8 max-w-full min-w-24 gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium whitespace-normal",
@@ -172,13 +173,13 @@ export function MonitorRunButton({
             )}
             {pendingAction
                 ? pendingAction === "start"
-                    ? "Starting…"
-                    : "Pausing…"
+                    ? "Démarrage…"
+                    : "Mise en pause…"
                 : active
-                  ? "Pause"
+                  ? "Mettre en pause"
                   : maintenance
-                    ? "Paused for maintenance"
-                    : "Resume"}
+                    ? "En pause pour maintenance"
+                    : "Reprendre"}
         </Button>
     );
 }

@@ -215,7 +215,10 @@ export default async function MonitorPage({
                         variant="ghost"
                         className="text-muted-foreground"
                     >
-                        <Link href="/dashboard" aria-label="Back to dashboard">
+                        <Link
+                            href="/dashboard"
+                            aria-label="Retour au tableau de bord"
+                        >
                             <ArrowLeft className="size-4" />
                         </Link>
                     </Button>
@@ -276,9 +279,9 @@ export default async function MonitorPage({
                             )}
                             <span>
                                 {monitor.proxy_source === "free"
-                                    ? "Free Proxy Pool"
+                                    ? "Proxies gratuits"
                                     : (monitor.proxy_group?.name ??
-                                      "Server Proxies")}
+                                      "Proxies du serveur")}
                             </span>
                         </div>
 
@@ -295,7 +298,7 @@ export default async function MonitorPage({
                                 {monitor.allowed_countries && (
                                     <span
                                         className="inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400"
-                                        title={`Only items from: ${monitor.allowed_countries}`}
+                                        title={`Articles situés dans : ${monitor.allowed_countries}`}
                                     >
                                         {getRegionFlags(
                                             monitor.allowed_countries,
@@ -306,14 +309,14 @@ export default async function MonitorPage({
                                     monitor.min_seller_rating_count != null && (
                                         <span
                                             className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300"
-                                            title="Unrated or unavailable sellers are excluded"
+                                            title="Les vendeurs sans note sont ignorés"
                                         >
                                             ★ ≥{" "}
                                             {monitor.min_seller_rating.toFixed(
                                                 1,
                                             )}{" "}
                                             · {monitor.min_seller_rating_count}+
-                                            ratings
+                                            avis
                                         </span>
                                     )}
                                 {categoryLabels.map((label) => (
@@ -419,11 +422,11 @@ export default async function MonitorPage({
                         >
                             <Link
                                 href={`/monitors/${monitor.id}/edit`}
-                                title="Edit"
+                                title="Modifier"
                             >
                                 <Pencil className="size-3.5" />
                                 <span className="max-[360px]:sr-only">
-                                    Edit
+                                    Modifier
                                 </span>
                             </Link>
                         </Button>
@@ -449,14 +452,14 @@ export default async function MonitorPage({
                                 {monitor.status === "active" ? (
                                     <>
                                         <PauseCircle className="size-3.5" />{" "}
-                                        Pause
+                                        Mettre en pause
                                     </>
                                 ) : (
                                     <>
                                         <PlayCircle className="size-3.5" />{" "}
                                         {maintenanceEnabled
-                                            ? "Paused for maintenance"
-                                            : "Resume"}
+                                            ? "En pause pour maintenance"
+                                            : "Reprendre"}
                                     </>
                                 )}
                             </Button>
@@ -483,7 +486,7 @@ export default async function MonitorPage({
                 <div>
                     <div className="mb-4 flex items-center justify-between gap-3">
                         <h2 className="text-lg font-semibold">
-                            Latest Results
+                            Dernières annonces
                         </h2>
                         <MonitorMetricsDialog
                             monitorId={monitor.id}

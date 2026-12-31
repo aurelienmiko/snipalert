@@ -48,35 +48,36 @@ type StatusPresentation = {
 
 const runtimePresentations: Record<RuntimeState, StatusPresentation> = {
     running: {
-        label: "Running",
-        compactLabel: "Running",
-        description: "Catalogue checks are healthy and new matches are live.",
+        label: "En marche",
+        compactLabel: "En marche",
+        description:
+            "Tout fonctionne, les nouvelles annonces arrivent en direct.",
         icon: CheckCircle2,
         statusClass: "text-emerald-700 dark:text-emerald-400",
         iconClass: "text-emerald-600 dark:text-emerald-400",
     },
     starting: {
-        label: "Starting",
-        compactLabel: "Starting",
-        description: "Preparing the first safe catalogue check.",
+        label: "Démarrage",
+        compactLabel: "Démarrage",
+        description: "Première vérification en préparation.",
         icon: LoaderCircle,
         statusClass: "text-sky-700 dark:text-sky-400",
         iconClass: "animate-spin text-sky-600 dark:text-sky-400",
     },
     waiting: {
-        label: "Waiting for safe proxy capacity",
-        compactLabel: "Waiting for capacity",
+        label: "En attente de connexion",
+        compactLabel: "En attente",
         description:
-            "The monitor stays active and resumes automatically when the regional pool is ready.",
+            "L'alerte reste active et reprend toute seule dès que possible.",
         icon: Clock3,
         statusClass: "text-amber-700 dark:text-amber-400",
         iconClass: "text-amber-600 dark:text-amber-400",
     },
     degraded: {
-        label: "Temporarily degraded",
-        compactLabel: "Degraded",
+        label: "Ralentissement temporaire",
+        compactLabel: "Ralentie",
         description:
-            "Some checks are delayed. Automatic retries are active; no action is needed.",
+            "Certaines vérifications ont du retard. Elles sont relancées toutes seules, tu n'as rien à faire.",
         icon: AlertTriangle,
         statusClass: "text-orange-700 dark:text-orange-400",
         iconClass: "text-orange-600 dark:text-orange-400",
@@ -126,9 +127,9 @@ function formatTimestamp(value: string) {
 
 function formatInterval(value?: number) {
     if (!value || value <= 0) return null;
-    if (value < 1_000) return `${Math.round(value)} ms interval`;
+    if (value < 1_000) return `toutes les ${Math.round(value)} ms`;
     const seconds = value / 1_000;
-    return `${Number.isInteger(seconds) ? seconds : seconds.toFixed(1)} s interval`;
+    return `toutes les ${Number.isInteger(seconds) ? seconds : seconds.toFixed(1)} s`;
 }
 
 function runtimeStatusTitle(
@@ -137,10 +138,12 @@ function runtimeStatusTitle(
 ) {
     const details = [presentation.description];
     if (health?.last_success_at) {
-        details.push(`Last success ${formatTimestamp(health.last_success_at)}`);
+        details.push(
+            `Dernière réussite ${formatTimestamp(health.last_success_at)}`,
+        );
     }
     if (health?.retry_at && resolveMonitorRuntimeState(health) !== "running") {
-        details.push(`Next retry ${formatTimestamp(health.retry_at)}`);
+        details.push(`Prochain essai ${formatTimestamp(health.retry_at)}`);
     }
     const interval = formatInterval(health?.effective_interval_ms);
     if (interval) details.push(interval);
@@ -155,13 +158,13 @@ export function getMonitorStatusDescription(
         return runtimeStatusTitle(health, runtimePresentation(health));
     switch (status) {
         case "maintenance_paused":
-            return "Tracking is paused during maintenance. Resume this search once maintenance has finished.";
+            return "Alerte en pause pendant la maintenance. Relance-la quand elle sera terminée.";
         case "inactivity_paused":
-            return "Tracking was paused after inactivity. Resume this search when you are ready.";
+            return "Alerte mise en pause car ton compte était inactif. Relance-la quand tu veux.";
         case "error":
-            return "Tracking is paused because of a proxy error. Review the monitor's proxy settings before resuming.";
+            return "Alerte en pause à cause d'un problème de connexion à Vinted.";
         default:
-            return "This search is paused. Resume it to look for new listings.";
+            return "Alerte en pause. Relance-la pour recevoir de nouvelles annonces.";
     }
 }
 
@@ -246,12 +249,12 @@ export function MonitorLifecycleStatus({
             className: "text-amber-700 dark:text-amber-400",
         },
         error: {
-            label: "Proxy error",
+            label: "Erreur de connexion",
             icon: AlertTriangle,
             className: "text-red-700 dark:text-red-400",
         },
         paused: {
-            label: "Paused",
+            label: "En pause",
             icon: PauseCircle,
             className: "text-muted-foreground",
         },

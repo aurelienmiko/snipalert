@@ -27,14 +27,16 @@ export function DeadDestinationNotice({
             <div className="min-w-0 space-y-1">
                 {discord && (
                     <p>
-                        Discord is off: this webhook no longer exists. Add a new
-                        one to get alerts there again.
+                        Discord est coupé : ce webhook n&apos;existe plus.
+                        Ajoutes-en un nouveau pour recevoir à nouveau tes
+                        annonces.
                     </p>
                 )}
                 {telegram && (
                     <p>
-                        Telegram is off: the chat can&apos;t be reached. Unblock
-                        the bot or reconnect, then turn Telegram back on.
+                        Telegram est coupé : ta discussion est injoignable.
+                        Débloque le bot ou reconnecte-toi, puis réactive
+                        Telegram.
                     </p>
                 )}
                 {onFix && (
@@ -43,7 +45,7 @@ export function DeadDestinationNotice({
                         onClick={onFix}
                         className="font-medium underline underline-offset-2"
                     >
-                        Fix notifications
+                        Réparer les notifications
                     </button>
                 )}
             </div>

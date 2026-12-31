@@ -46,7 +46,9 @@ export function SavedDiscordWebhookSelect({
                 className="text-muted-foreground flex items-center gap-2 text-xs"
                 role="status"
             >
-                <span>Saved webhooks could not be loaded.</span>
+                <span>
+                    Les webhooks enregistrés n&apos;ont pas pu être chargés.
+                </span>
                 <Button
                     type="button"
                     variant="ghost"
@@ -56,7 +58,7 @@ export function SavedDiscordWebhookSelect({
                         setAttempt((current) => current + 1);
                     }}
                 >
-                    Retry
+                    Réessayer
                 </Button>
             </div>
         );
@@ -69,7 +71,7 @@ export function SavedDiscordWebhookSelect({
             {(status === "loading" || webhooks.length > 0) && (
                 <>
                     <Label htmlFor={id} className="text-xs">
-                        Saved Discord webhooks
+                        Webhooks Discord enregistrés
                     </Label>
                     <select
                         id={id}
@@ -86,8 +88,8 @@ export function SavedDiscordWebhookSelect({
                     >
                         <option value="">
                             {status === "loading"
-                                ? "Loading saved webhooks…"
-                                : "Enter a new webhook"}
+                                ? "Chargement des webhooks…"
+                                : "Nouveau webhook"}
                         </option>
                         {webhooks.map((webhook) => (
                             <option key={webhook.id} value={webhook.id}>
@@ -98,7 +100,7 @@ export function SavedDiscordWebhookSelect({
                 </>
             )}
             <p className="text-muted-foreground text-xs">
-                Webhooks are remembered for your account when you save.
+                Le webhook est gardé dans ton compte quand tu enregistres.
             </p>
         </div>
     );

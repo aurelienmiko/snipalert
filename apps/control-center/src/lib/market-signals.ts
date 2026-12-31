@@ -25,20 +25,21 @@ export type MarketSignalFields = {
 };
 
 const RISK_SIGNAL_LABELS: Record<string, string> = {
-    replica_keywords: "Title mentions replica terms",
-    far_below_market: "Price far below comparable listings",
-    new_seller_low_price: "New seller with a price well below market",
-    implausible_price: "Price is too low for a genuine item of this brand",
+    replica_keywords: "Le titre évoque une copie",
+    far_below_market: "Prix très inférieur aux annonces comparables",
+    new_seller_low_price: "Nouveau vendeur et prix bien sous le marché",
+    implausible_price:
+        "Prix trop bas pour un article authentique de cette marque",
     fraud_prone_low_price:
-        "Low price for a product that is often faked or used for scams",
+        "Prix bas pour un produit souvent copié ou utilisé dans des arnaques",
     disguised_brand:
-        "Title breaks up the brand name, which is common for copies",
+        "Le nom de la marque est écrit bizarrement, comme souvent pour les copies",
     mass_offer:
-        "Many accounts keep posting this title, which is common for copies",
+        "Beaucoup de comptes publient ce même titre, comme souvent pour les copies",
 };
 
 export const RISK_DISCLAIMER =
-    "Heuristic hints, not a verdict on authenticity.";
+    "Ce sont des indices, pas une preuve de contrefaçon.";
 
 export function riskSignalLabel(code: string) {
     return RISK_SIGNAL_LABELS[code] ?? code;
@@ -53,7 +54,7 @@ export function formatMinor(
     const code = (currency || "").trim().toUpperCase();
     if (code) {
         try {
-            return new Intl.NumberFormat(undefined, {
+            return new Intl.NumberFormat("fr-FR", {
                 style: "currency",
                 currency: code,
                 minimumFractionDigits: digits,
@@ -92,30 +93,30 @@ export function marketComparison(
             ? `${formatMinor(item.market_p25_minor, item.currency)}–${formatMinor(item.market_p75_minor, item.currency)}`
             : formatMinor(median, item.currency);
     const note =
-        "Prices are adjusted for condition and are asking prices, not sold prices.";
+        "Ce sont des prix demandés, ajustés selon l'état, pas des prix de vente.";
     const comparables = item.market_comparables ?? [];
     if (!isReliable) {
         return {
             deltaPercent,
             isDeal: false,
             isReliable,
-            label: `Similar: ${range}`,
-            detail: `Not enough closely matching listings. ${samples} similar items mostly ask ${range}. ${note}`,
+            label: `Similaires : ${range}`,
+            detail: `Pas assez d'annonces identiques. ${samples} articles proches sont surtout proposés à ${range}. ${note}`,
             comparables,
         };
     }
     const label =
         deltaPercent <= -1
-            ? `${-deltaPercent}% below market`
+            ? `${-deltaPercent} % sous le marché`
             : deltaPercent >= 1
-              ? `${deltaPercent}% above market`
-              : "At market price";
+              ? `${deltaPercent} % au-dessus du marché`
+              : "Au prix du marché";
     return {
         deltaPercent,
         isDeal: item.market_deal === true && !item.risk_signals?.length,
         isReliable,
         label,
-        detail: `Comparable listings mostly ask ${range}, median ${formatMinor(median, item.currency)}. Based on ${samples} listings. ${note}`,
+        detail: `Les annonces comparables sont surtout proposées à ${range}, avec un prix médian de ${formatMinor(median, item.currency)}. Calculé sur ${samples} annonces. ${note}`,
         comparables,
     };
 }

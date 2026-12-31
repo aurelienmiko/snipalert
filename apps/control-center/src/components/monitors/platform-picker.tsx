@@ -138,7 +138,9 @@ export function PlatformPicker({
                 );
                 const data = await response.json();
                 if (!response.ok) {
-                    throw new Error(data?.error || "Platform search failed");
+                    throw new Error(
+                        data?.error || "La recherche de plateforme a échoué",
+                    );
                 }
 
                 if (!controller.signal.aborted) {
@@ -190,7 +192,7 @@ export function PlatformPicker({
             !allPlatforms.some((platform) => platform.id === query.trim())
                 ? {
                       id: query.trim(),
-                      label: `Platform #${query.trim()}`,
+                      label: `Plateforme n° ${query.trim()}`,
                   }
                 : null,
         [allPlatforms, query],
@@ -208,7 +210,7 @@ export function PlatformPicker({
         (id) =>
             allPlatforms.find((platform) => platform.id === id) ?? {
                 id,
-                label: `Platform #${id}`,
+                label: `Plateforme n° ${id}`,
             },
     );
 
@@ -264,7 +266,7 @@ export function PlatformPicker({
                                         ),
                                     )
                                 }
-                                aria-label={`Remove ${platform.label}`}
+                                aria-label={`Retirer ${platform.label}`}
                             >
                                 <X className="h-3 w-3" />
                             </button>
@@ -280,7 +282,7 @@ export function PlatformPicker({
                     value={query}
                     onChange={handleQueryChange}
                     onFocus={() => setOpen(true)}
-                    placeholder="Search platform (PS2, PS5, Switch…)"
+                    placeholder="Chercher une plateforme (PS2, PS5, Switch…)"
                     className="border-input bg-background focus:border-border h-9 w-full rounded-md border pr-3 pl-8 text-[13px] transition-colors outline-none focus:ring-2 focus:ring-slate-900/10"
                 />
             </div>
@@ -290,10 +292,10 @@ export function PlatformPicker({
                     {filtered.length === 0 ? (
                         <div className="text-muted-foreground px-3 py-2 text-[13px]">
                             {loadingRemote
-                                ? "Searching Vinted..."
+                                ? "Recherche sur Vinted…"
                                 : remoteError
-                                  ? "Platform search unavailable"
-                                  : "No platform found"}
+                                  ? "Recherche de plateformes indisponible"
+                                  : "Aucune plateforme trouvée"}
                         </div>
                     ) : (
                         <>
@@ -319,7 +321,7 @@ export function PlatformPicker({
                             {loadingRemote && (
                                 <div className="border-border text-muted-foreground flex items-center gap-2 border-t px-3 py-2 text-[12px]">
                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    Searching Vinted...
+                                    Recherche sur Vinted…
                                 </div>
                             )}
                         </>

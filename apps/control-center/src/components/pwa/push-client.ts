@@ -104,7 +104,10 @@ export async function fetchPushState(): Promise<PushServerState> {
     const response = await fetch("/api/push/subscription", {
         cache: "no-store",
     });
-    if (!response.ok) throw new Error("Could not load push settings");
+    if (!response.ok)
+        throw new Error(
+            "Les réglages de notification n'ont pas pu être chargés",
+        );
     return (await response.json()) as PushServerState;
 }
 
@@ -128,7 +131,10 @@ async function saveSubscription(subscription: PushSubscription) {
     });
     if (!response.ok) {
         throw new Error(
-            await readError(response, "Could not turn on push notifications"),
+            await readError(
+                response,
+                "Les notifications n'ont pas pu être activées",
+            ),
         );
     }
     const { devices } = (await response.json()) as { devices: PushDevice[] };
@@ -141,8 +147,8 @@ export async function subscribeThisDevice(publicKey: string) {
     if (permission !== "granted") {
         throw new Error(
             permission === "denied"
-                ? "Notifications are blocked. Allow them for SnipAlert in your settings."
-                : "Notifications were not allowed.",
+                ? "Les notifications sont bloquées. Autorise-les pour SnipAlert dans tes réglages."
+                : "Les notifications n'ont pas été autorisées.",
         );
     }
     const registration = await navigator.serviceWorker.ready;
@@ -200,7 +206,10 @@ export async function unsubscribeThisDevice() {
     });
     if (!response.ok) {
         throw new Error(
-            await readError(response, "Could not turn off push notifications"),
+            await readError(
+                response,
+                "Les notifications n'ont pas pu être désactivées",
+            ),
         );
     }
     await subscription.unsubscribe();
@@ -216,7 +225,9 @@ export async function removeDevice(endpoint: string) {
         body: JSON.stringify({ endpoint }),
     });
     if (!response.ok) {
-        throw new Error(await readError(response, "Could not remove device"));
+        throw new Error(
+            await readError(response, "L'appareil n'a pas pu être retiré"),
+        );
     }
     const { devices } = (await response.json()) as { devices: PushDevice[] };
     announce(devices);
@@ -226,6 +237,8 @@ export async function removeDevice(endpoint: string) {
 export async function sendTestPush() {
     const response = await fetch("/api/push/test", { method: "POST" });
     if (!response.ok) {
-        throw new Error(await readError(response, "Could not send a test"));
+        throw new Error(
+            await readError(response, "Le test n'a pas pu être envoyé"),
+        );
     }
 }

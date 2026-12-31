@@ -14,7 +14,7 @@ export function RegionPicker({ selected, onChange }: RegionPickerProps) {
         <div
             className="grid grid-cols-2 gap-1.5 sm:grid-cols-4"
             role="group"
-            aria-label="Vinted region"
+            aria-label="Pays Vinted"
             data-testid="region-picker"
         >
             {REGIONS.map((region) => {

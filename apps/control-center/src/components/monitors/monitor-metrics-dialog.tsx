@@ -114,14 +114,14 @@ export function MonitorMetricsDialog({
                     variant="outline"
                     size="sm"
                     className="text-muted-foreground border-border hover:bg-muted h-8 gap-1.5 text-xs font-medium"
-                    title="Open monitor metrics"
+                    title="Voir les statistiques de l'alerte"
                 >
                     <Activity className="h-3.5 w-3.5" />
-                    Metrics
+                    Statistiques
                     {hasIssues && (
                         <span
                             className="h-1.5 w-1.5 rounded-full bg-amber-500"
-                            aria-label="Monitor has recent issues"
+                            aria-label="Des problèmes récents ont été détectés"
                         />
                     )}
                 </Button>
@@ -130,11 +130,11 @@ export function MonitorMetricsDialog({
                 <DialogHeader>
                     <div className="flex items-start justify-between gap-4 pr-8">
                         <div className="space-y-1.5">
-                            <DialogTitle>Monitor Health</DialogTitle>
+                            <DialogTitle>Santé de l&apos;alerte</DialogTitle>
                             <DialogDescription>
-                                Performance from {recentChecks} worker checks in
-                                the past hour. Refreshes every 10 seconds while
-                                this dialog is open.
+                                Résultat de {recentChecks} vérifications sur la
+                                dernière heure. Mis à jour toutes les 10
+                                secondes.
                             </DialogDescription>
                         </div>
                         <Button
@@ -145,57 +145,57 @@ export function MonitorMetricsDialog({
                             onClick={refreshMetrics}
                             disabled={isRefreshing}
                         >
-                            {isRefreshing ? "Refreshing..." : "Refresh"}
+                            {isRefreshing ? "Actualisation…" : "Actualiser"}
                         </Button>
                     </div>
                 </DialogHeader>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                     <Metric
-                        label="Reliability"
+                        label="Fiabilité"
                         value={successRate === null ? "n/a" : `${successRate}%`}
-                        description="Share of recent checks that reached Vinted successfully."
+                        description="Part des vérifications récentes réussies."
                     />
                     <Metric
-                        label="Average check speed"
+                        label="Durée d'une vérification"
                         value={formatMs(avgDurationMs)}
-                        description="Average time from starting a Vinted check until its result arrived."
+                        description="Temps moyen pour obtenir la réponse de Vinted."
                     />
                     <Metric
-                        label="Items found"
+                        label="Annonces trouvées"
                         value={String(newItems)}
-                        description="New items found during the checks included in this view."
+                        description="Nouvelles annonces trouvées pendant ces vérifications."
                     />
                     <Metric
-                        label="Found before search"
+                        label="Trouvées en avance"
                         value={
                             earlyAlertRate === null
                                 ? "n/a"
                                 : `${earlyAlertRate}%`
                         }
-                        description="Share of recent items whose notification was delivered before the normal Vinted search found them."
+                        description="Part des annonces envoyées avant même d'apparaître dans la recherche Vinted."
                     />
                     <Metric
-                        label="Typical head start"
+                        label="Avance habituelle"
                         value={formatMs(medianEarlyLeadMs)}
-                        description="Typical amount of time saved when the faster discovery path beat the normal search."
+                        description="Temps gagné en général sur la recherche Vinted."
                     />
                     <Metric
-                        label="Notification speed"
+                        label="Vitesse des notifications"
                         value={formatMs(p95DetectToAlertMs)}
-                        description="95% of first notifications were delivered within this time after an item was detected."
+                        description="95 % des notifications partent dans ce délai après la découverte de l'annonce."
                     />
                 </div>
 
                 {hasIssues && (
                     <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-500/20 dark:bg-amber-500/10">
                         <p className="text-[13px] font-semibold text-amber-900 dark:text-amber-200">
-                            {issue?.title ?? "Recent issue"}
+                            {issue?.title ?? "Problème récent"}
                         </p>
                         <p className="mt-1 text-[12px] text-amber-700 dark:text-amber-300">
                             {failedChecks} failed check
-                            {failedChecks === 1 ? "" : "s"} in the past hour.{" "}
-                            {issue?.description}
+                            {failedChecks === 1 ? "" : "s"} sur la dernière
+                            heure. {issue?.description}
                         </p>
                         {issue?.action ? (
                             <p className="mt-1 text-[12px] font-medium text-amber-800 dark:text-amber-200">
@@ -205,9 +205,9 @@ export function MonitorMetricsDialog({
                         {lastError ? (
                             <details className="mt-2 text-[11px] text-amber-800 dark:text-amber-300">
                                 <summary className="cursor-pointer font-medium">
-                                    Technical details
+                                    Détails techniques
                                 </summary>
-                                <p className="mt-1 break-words font-mono">
+                                <p className="mt-1 font-mono break-words">
                                     {lastError}
                                 </p>
                             </details>

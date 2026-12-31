@@ -185,11 +185,11 @@ export function LiveFeed({ monitorId }: { monitorId: number }) {
                         <Search className="text-muted-foreground h-6 w-6" />
                     </div>
                     <h3 className="text-foreground text-base font-semibold">
-                        No items found yet
+                        Aucune annonce pour l&apos;instant
                     </h3>
                     <p className="text-muted-foreground mt-1 max-w-sm text-center text-sm">
-                        Items will appear here in real-time as the worker finds
-                        them.
+                        Les nouvelles annonces s&apos;afficheront ici dès
+                        qu&apos;elles sortent.
                     </p>
                 </div>
             )}

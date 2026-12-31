@@ -50,12 +50,12 @@ export function DealAlertField({
             <div className="flex items-center justify-between gap-4">
                 <div className="space-y-0.5">
                     <Label htmlFor="deal-alerts" className="text-[13px]">
-                        Only alert me about good prices
+                        Me prévenir seulement pour les bons prix
                     </Label>
                     <p className="text-muted-foreground text-[12px]">
-                        Skip alerts for listings that are not clearly cheaper
-                        than the same product elsewhere. They still appear in
-                        your feed.
+                        Pas de notification si l&apos;annonce n&apos;est pas
+                        nettement moins chère que le même produit ailleurs. Elle
+                        reste visible dans ton flux.
                     </p>
                 </div>
                 <Switch
@@ -68,7 +68,7 @@ export function DealAlertField({
                 <div className="mt-3 space-y-3">
                     <div
                         role="group"
-                        aria-label="Minimum discount"
+                        aria-label="Réduction minimum"
                         className="flex flex-wrap items-center gap-1.5"
                     >
                         {options.map((option) => (
@@ -88,7 +88,7 @@ export function DealAlertField({
                             </button>
                         ))}
                         <span className="text-muted-foreground text-[12px]">
-                            or more below market
+                            ou plus sous le prix du marché
                         </span>
                     </div>
                     <div className="flex items-start gap-2">
@@ -104,14 +104,15 @@ export function DealAlertField({
                             htmlFor="alert-without-estimate"
                             className="block text-[12px] leading-relaxed font-normal"
                         >
-                            Also alert me when no market price is known. Most
-                            listings have none, so without this you will miss
-                            many good ones.
+                            Me prévenir aussi quand le prix du marché est
+                            inconnu. C&apos;est le cas de la plupart des
+                            annonces : sans cette option, tu en rateras beaucoup
+                            de bonnes.
                         </Label>
                     </div>
                     <p className="text-muted-foreground text-[12px]">
-                        Saving this also turns on Market price and risk hints
-                        for your account.
+                        Enregistrer active aussi les prix du marché et les
+                        signaux d&apos;arnaque sur ton compte.
                     </p>
                 </div>
             )}

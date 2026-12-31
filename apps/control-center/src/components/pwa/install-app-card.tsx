@@ -105,13 +105,13 @@ export function InstallAppCard() {
         setBusy(true);
         try {
             await subscribeThisDevice(publicKey);
-            toast.success("Push notifications are on for this device");
+            toast.success("Notifications activées sur cet appareil");
             setMode(null);
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Could not turn on push notifications",
+                    : "Les notifications n'ont pas pu être activées",
             );
         } finally {
             setBusy(false);
@@ -121,18 +121,18 @@ export function InstallAppCard() {
     const content = {
         "install-prompt": {
             icon: Smartphone,
-            title: "Install SnipAlert on your phone",
-            body: "Open it from your home screen like an app, full screen and without the browser bar.",
+            title: "Installe SnipAlert sur ton téléphone",
+            body: "Ouvre-le depuis ton écran d'accueil, en plein écran, comme une application.",
         },
         "install-ios": {
             icon: Smartphone,
-            title: "Add SnipAlert to your Home Screen",
+            title: "Ajoute SnipAlert à ton écran d'accueil",
             body: null,
         },
         "enable-push": {
             icon: BellRing,
-            title: "Get new listings as notifications",
-            body: "Turn on push to hear about matches on this phone, even while SnipAlert is closed.",
+            title: "Reçois les nouvelles annonces en notification",
+            body: "Active les notifications pour être prévenu sur ce téléphone, même quand SnipAlert est fermé.",
         },
     }[mode];
     const Icon = content.icon;
@@ -147,8 +147,8 @@ export function InstallAppCard() {
                 type="button"
                 aria-label={
                     mode === "enable-push"
-                        ? "Dismiss push tip"
-                        : "Dismiss install tip"
+                        ? "Fermer ce conseil"
+                        : "Fermer ce conseil"
                 }
                 onClick={dismiss}
                 className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring absolute top-1 right-1 flex size-11 items-center justify-center rounded-lg focus-visible:ring-2 focus-visible:outline-none"
@@ -168,13 +168,14 @@ export function InstallAppCard() {
                     </h2>
                     {mode === "install-ios" ? (
                         <p className="text-muted-foreground mt-1.5 text-sm leading-6">
-                            In Safari, tap{" "}
+                            Dans Safari, touche{" "}
                             <Share
-                                aria-label="Share"
+                                aria-label="Partager"
                                 className="inline size-4 align-text-bottom"
                             />{" "}
-                            Share, then <strong>Add to Home Screen</strong>.
-                            Open SnipAlert from there to turn on push
+                            Partager, puis{" "}
+                            <strong>Sur l&apos;écran d&apos;accueil</strong>.
+                            Ouvre ensuite SnipAlert depuis là pour activer les
                             notifications.
                         </p>
                     ) : (
@@ -191,8 +192,8 @@ export function InstallAppCard() {
                             disabled={busy}
                         >
                             {mode === "install-prompt"
-                                ? "Install app"
-                                : "Turn on push"}
+                                ? "Installer l'application"
+                                : "Activer les notifications"}
                         </Button>
                     )}
                 </div>

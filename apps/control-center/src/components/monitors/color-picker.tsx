@@ -119,7 +119,7 @@ export function ColorPicker({ selected, onChange }: ColorPickerProps) {
                         setOpen(true);
                     }}
                     onFocus={() => setOpen(true)}
-                    placeholder="Search color"
+                    placeholder="Chercher une couleur"
                     className="border-input bg-background focus:border-border h-9 w-full rounded-md border pr-3 pl-8 text-[13px] transition-colors outline-none focus:ring-2 focus:ring-slate-900/10"
                 />
             </div>
@@ -128,7 +128,7 @@ export function ColorPicker({ selected, onChange }: ColorPickerProps) {
                 <div className="border-input bg-background absolute z-50 mt-1 max-h-52 w-full overflow-y-auto rounded-md border shadow-lg">
                     {filtered.length === 0 ? (
                         <div className="text-muted-foreground px-3 py-2 text-[13px]">
-                            No color found
+                            Aucune couleur trouvée
                         </div>
                     ) : (
                         filtered.map((color) => {

@@ -119,11 +119,11 @@ export function QuietHoursSection({
         <FormSection
             id="monitor-quiet-hours"
             compact={compact}
-            title="Quiet Hours"
-            description="Reduce proxy usage and alerts during a daily low-activity window."
+            title="Heures calmes"
+            description="Coupe ou ralentis tes alertes à certaines heures, la nuit par exemple."
             defaultOpen={initial.enabled}
             icon={Clock3}
-            summary={enabled ? quietHoursSummary : "Off"}
+            summary={enabled ? quietHoursSummary : "Désactivé"}
         >
             <ActiveFilterField
                 active={enabled}
@@ -142,11 +142,10 @@ export function QuietHoursSection({
                                 htmlFor="quiet_hours_enabled"
                                 className="text-[13px]"
                             >
-                                Enable daily quiet hours
+                                Activer les heures calmes
                             </Label>
                             <p className="text-muted-foreground mt-1 text-[12px] leading-5">
-                                The monitor resumes automatically when the time
-                                window ends.
+                                L&apos;alerte reprend toute seule à la fin.
                             </p>
                         </div>
                         <Switch
@@ -154,7 +153,7 @@ export function QuietHoursSection({
                             type="button"
                             checked={enabled}
                             onCheckedChange={setEnabled}
-                            aria-label="Enable daily quiet hours"
+                            aria-label="Activer les heures calmes"
                         />
                     </div>
 
@@ -165,7 +164,7 @@ export function QuietHoursSection({
                                     htmlFor="quiet_hours_start"
                                     className="text-[13px]"
                                 >
-                                    Start
+                                    Début
                                 </Label>
                                 <Input
                                     type="time"
@@ -187,7 +186,7 @@ export function QuietHoursSection({
                                     htmlFor="quiet_hours_end"
                                     className="text-[13px]"
                                 >
-                                    End
+                                    Fin
                                 </Label>
                                 <Input
                                     type="time"
@@ -211,7 +210,7 @@ export function QuietHoursSection({
                                 htmlFor="quiet_hours_mode"
                                 className="text-[13px]"
                             >
-                                During quiet hours
+                                Pendant les heures calmes
                             </Label>
                             <select
                                 name="quiet_hours_mode"
@@ -225,10 +224,10 @@ export function QuietHoursSection({
                                 className="border-input bg-background text-foreground h-10 w-full rounded-md border px-3 text-[13px] focus:ring-2 focus:ring-slate-900 focus:ring-offset-1 focus:outline-none"
                             >
                                 <option value="pause">
-                                    Pause all checks (maximum savings)
+                                    Arrêter les vérifications
                                 </option>
                                 <option value="slow">
-                                    Use a slower query delay
+                                    Vérifier moins souvent
                                 </option>
                             </select>
                         </div>
@@ -239,7 +238,7 @@ export function QuietHoursSection({
                                     htmlFor="quiet_hours_delay_value"
                                     className="text-[13px]"
                                 >
-                                    Quiet-hours delay
+                                    Délai pendant les heures calmes
                                 </Label>
                                 <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-2">
                                     <Input
@@ -260,7 +259,7 @@ export function QuietHoursSection({
                                         required
                                     />
                                     <select
-                                        aria-label="Quiet-hours delay unit"
+                                        aria-label="Unité du délai"
                                         value={delayUnit}
                                         onChange={(event) =>
                                             handleDelayUnitChange(
@@ -270,15 +269,15 @@ export function QuietHoursSection({
                                         }
                                         className="border-input bg-background text-foreground h-10 rounded-md border px-3 text-[13px] focus:ring-2 focus:ring-slate-900 focus:ring-offset-1 focus:outline-none"
                                     >
-                                        <option value="seconds">Seconds</option>
+                                        <option value="seconds">
+                                            Secondes
+                                        </option>
                                         <option value="minutes">Minutes</option>
                                     </select>
                                 </div>
                                 <p className="text-muted-foreground text-[12px]">
-                                    For example, enter 10 and select Minutes for
-                                    one check every ten minutes. Hybrid
-                                    discovery is disabled during this window as
-                                    well.
+                                    Par exemple, 10 et Minutes pour une
+                                    vérification toutes les dix minutes.
                                 </p>
                             </div>
                         )}
@@ -293,7 +292,7 @@ export function QuietHoursSection({
                                 htmlFor="quiet_hours_timezone"
                                 className="text-[13px]"
                             >
-                                Timezone
+                                Fuseau horaire
                             </Label>
                             <select
                                 name="quiet_hours_timezone"
@@ -305,13 +304,13 @@ export function QuietHoursSection({
                                 className="border-input bg-background text-foreground h-10 w-full rounded-md border px-3 text-[13px] focus:ring-2 focus:ring-slate-900 focus:ring-offset-1 focus:outline-none"
                             >
                                 {!timezoneIsRegionOption && (
-                                    <optgroup label="Saved or device timezone">
+                                    <optgroup label="Fuseau enregistré ou de ton appareil">
                                         <option value={timezone}>
                                             {timezone}
                                         </option>
                                     </optgroup>
                                 )}
-                                <optgroup label="Vinted member regions">
+                                <optgroup label="Pays Vinted">
                                     {QUIET_HOURS_TIMEZONE_OPTIONS.map(
                                         (region) => (
                                             <option
@@ -326,10 +325,9 @@ export function QuietHoursSection({
                                 </optgroup>
                             </select>
                             <p className="text-muted-foreground text-[12px]">
-                                New monitors use your browser timezone. All
-                                supported Vinted member regions, including UK
-                                and Ireland, are available and daylight-saving
-                                changes are automatic.
+                                C&apos;est celui de ton appareil par défaut. Le
+                                passage à l&apos;heure d&apos;été est
+                                automatique.
                             </p>
                         </div>
                     </div>

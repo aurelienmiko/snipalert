@@ -52,7 +52,8 @@ export function SizePicker({
                     `/api/sizes?region=${encodeURIComponent(region)}`,
                     { signal: controller.signal },
                 );
-                if (!response.ok) throw new Error("Unable to load sizes");
+                if (!response.ok)
+                    throw new Error("Les tailles n'ont pas pu être chargées");
 
                 const data = (await response.json()) as SizeResponse;
                 const nextSections = data.sections ?? [];
@@ -175,7 +176,7 @@ export function SizePicker({
                             : "text-muted-foreground",
                     )}
                 >
-                    {selected.length}/{maxSelected} selected
+                    {selected.length}/{maxSelected} sélectionnées
                 </span>
             </div>
 
@@ -203,7 +204,7 @@ export function SizePicker({
                                         ),
                                     )
                                 }
-                                aria-label={`Remove ${size.sizeLabel}`}
+                                aria-label={`Retirer ${size.sizeLabel}`}
                                 className="text-muted-foreground hover:bg-background hover:text-foreground rounded-full p-0.5 transition-colors"
                             >
                                 <X className="h-3 w-3" />
@@ -216,26 +217,26 @@ export function SizePicker({
             {loading && sections.length === 0 ? (
                 <div className="text-muted-foreground flex min-h-24 items-center justify-center gap-2 text-[13px]">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Loading regional Vinted sizes…
+                    Chargement des tailles…
                 </div>
             ) : loadError && sections.length === 0 ? (
                 <div className="border-destructive/30 bg-destructive/5 text-destructive flex items-center gap-2 rounded-lg border px-3 py-2 text-[12px]">
                     <TriangleAlert className="h-4 w-4 shrink-0" />
-                    Regional sizes could not be loaded. Your existing selection
-                    is unchanged.
+                    Les tailles n&apos;ont pas pu être chargées. Ta sélection
+                    est conservée.
                 </div>
             ) : (
                 <>
                     <div className="relative">
                         <button
                             type="button"
-                            aria-label="Size group"
+                            aria-label="Type de taille"
                             aria-expanded={dropdownOpen}
                             onClick={() => setDropdownOpen(!dropdownOpen)}
                             className="border-input bg-background hover:bg-muted flex h-9 w-full items-center justify-between rounded-md border px-3 text-left text-[13px] transition-colors"
                         >
                             <span className="truncate">
-                                {group?.label ?? "Size group"}
+                                {group?.label ?? "Type de taille"}
                             </span>
                             <ChevronDown
                                 className={cn(
@@ -305,9 +306,9 @@ export function SizePicker({
             )}
 
             <p className="text-muted-foreground text-[12px]">
-                Options mirror Vinted for the selected region. Dimensions that
-                Vinted does not expose as size IDs, such as separate trouser
-                lengths, cannot be filtered here.
+                Ce sont les tailles de Vinted pour le pays choisi. Celles que
+                Vinted ne propose pas en filtre, comme la longueur de jambe, ne
+                sont pas disponibles.
             </p>
         </div>
     );

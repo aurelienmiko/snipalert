@@ -141,7 +141,9 @@ export function BrandPicker({
                 );
                 const data = await response.json();
                 if (!response.ok) {
-                    throw new Error(data?.error || "Brand search failed");
+                    throw new Error(
+                        data?.error || "La recherche de marque a échoué",
+                    );
                 }
 
                 if (!controller.signal.aborted) {
@@ -243,7 +245,9 @@ export function BrandPicker({
             });
             const data = await response.json();
             if (!response.ok || !isBrand(data?.brand)) {
-                throw new Error(data?.error || "Brand validation failed");
+                throw new Error(
+                    data?.error || "La marque n'a pas pu être vérifiée",
+                );
             }
 
             const brand: Brand = {
@@ -259,12 +263,12 @@ export function BrandPicker({
             setBrandUrl("");
             setQuery("");
             setShowAddForm(false);
-            toast.success(`${brand.label} added to your personal brands`);
+            toast.success(`${brand.label} ajoutée à tes marques`);
         } catch (error) {
             setAddError(
                 error instanceof Error
                     ? error.message
-                    : "Brand validation failed",
+                    : "La marque n'a pas pu être vérifiée",
             );
         } finally {
             setAddingBrand(false);
@@ -279,16 +283,16 @@ export function BrandPicker({
                 `/api/catalog/member-brands/${brand.id}`,
                 { method: "DELETE" },
             );
-            if (!response.ok) throw new Error("Delete failed");
+            if (!response.ok) throw new Error("La suppression a échoué");
 
             setPersonalBrands((current) =>
                 current.filter((candidate) => candidate.id !== brand.id),
             );
             forgetCachedBrand(brand.id);
             onChange(selected.filter((id) => id !== brand.id));
-            toast.success(`${brand.label} removed from your personal brands`);
+            toast.success(`${brand.label} retirée de tes marques`);
         } catch {
-            toast.error("Could not remove personal brand");
+            toast.error("La marque n'a pas pu être retirée");
         } finally {
             setRemovingBrandId(null);
         }
@@ -308,12 +312,12 @@ export function BrandPicker({
                             {brand.label}
                             {brand.source === "personal" && (
                                 <span className="rounded bg-white/20 px-1 text-[9px] uppercase">
-                                    Personal
+                                    Ajoutée par toi
                                 </span>
                             )}
                             <button
                                 type="button"
-                                aria-label={`Deselect ${brand.label}`}
+                                aria-label={`Retirer ${brand.label}`}
                                 onClick={() =>
                                     onChange(
                                         selected.filter(
@@ -342,8 +346,8 @@ export function BrandPicker({
                         setAddError("");
                     }}
                     onFocus={() => setOpen(true)}
-                    placeholder="Search brand"
-                    aria-label="Search brand"
+                    placeholder="Chercher une marque"
+                    aria-label="Chercher une marque"
                     className="border-input bg-background focus:border-border h-9 w-full rounded-md border pr-3 pl-8 text-[13px] transition-colors outline-none focus:ring-2 focus:ring-slate-900/10"
                 />
             </div>
@@ -373,7 +377,7 @@ export function BrandPicker({
                                         </span>
                                         {isPersonal && (
                                             <span className="border-primary/30 bg-primary/5 text-primary rounded border px-1 py-0.5 text-[9px] font-semibold uppercase">
-                                                Personal
+                                                Ajoutée par toi
                                             </span>
                                         )}
                                     </span>
@@ -384,7 +388,7 @@ export function BrandPicker({
                                 {isPersonal && brand.active !== false && (
                                     <button
                                         type="button"
-                                        aria-label={`Remove ${brand.label} from personal brands`}
+                                        aria-label={`Retirer ${brand.label} de tes marques`}
                                         onClick={() =>
                                             void deletePersonalBrand(brand)
                                         }
@@ -404,15 +408,15 @@ export function BrandPicker({
                     {loadingRemote && (
                         <div className="border-border text-muted-foreground flex items-center gap-2 border-t px-3 py-2 text-[12px]">
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                            Searching Vinted...
+                            Recherche sur Vinted…
                         </div>
                     )}
 
                     {filtered.length === 0 && !loadingRemote && (
                         <div className="text-muted-foreground px-3 pt-2 text-[13px]">
                             {remoteError
-                                ? "Vinted brand search unavailable"
-                                : "No brand found"}
+                                ? "Recherche de marques Vinted indisponible"
+                                : "Aucune marque trouvée"}
                         </div>
                     )}
 
@@ -426,12 +430,12 @@ export function BrandPicker({
                                     className="text-primary flex items-center gap-1.5 text-[12px] font-medium hover:underline"
                                 >
                                     <Link2 className="h-3.5 w-3.5" />
-                                    Add verified Vinted brand
+                                    Ajouter une marque Vinted
                                 </button>
                             ) : (
                                 <div className="space-y-2">
                                     <label className="text-foreground block text-[12px] font-medium">
-                                        Vinted brand page link
+                                        Lien de la page de la marque sur Vinted
                                     </label>
                                     <div className="flex gap-2">
                                         <input
@@ -465,20 +469,20 @@ export function BrandPicker({
                                             {addingBrand ? (
                                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                                             ) : (
-                                                "Verify"
+                                                "Vérifier"
                                             )}
                                         </button>
                                     </div>
                                     <p className="text-muted-foreground text-[10px] leading-relaxed">
                                         <span className="text-foreground font-medium">
-                                            How to find it:
+                                            Où le trouver :
                                         </span>{" "}
-                                        Open Vinted in your browser, open any
-                                        item from the brand, click the brand
-                                        name in the item details, then copy the
-                                        URL from the address bar. A valid link
-                                        contains <code>/brand/</code> and must
-                                        be from the selected Vinted region.
+                                        ouvre un article de la marque sur Vinted
+                                        dans ton navigateur, clique sur le nom
+                                        de la marque, puis copie l&apos;adresse
+                                        de la page. Le lien contient{" "}
+                                        <code>/brand/</code> et doit venir du
+                                        pays Vinted choisi.
                                     </p>
                                     {addError && (
                                         <p className="text-destructive text-[11px]">

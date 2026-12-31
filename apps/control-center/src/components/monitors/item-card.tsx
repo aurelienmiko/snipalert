@@ -71,7 +71,7 @@ function getMonitorLabel(item: ItemData) {
     const name = item.monitor_name?.trim();
     return name
         ? `${name} (${item.monitor_id})`
-        : `Monitor #${item.monitor_id}`;
+        : `Alerte n° ${item.monitor_id}`;
 }
 
 function buildSellerProfileUrl(item: ItemData) {
@@ -123,7 +123,7 @@ function ItemCardComponent({
         setOfferOpen(false);
     }
 
-    const title = item.title || "Untitled";
+    const title = item.title || "Sans titre";
     const allImages = item.image_url
         ? [item.image_url, ...(item.extra_images || [])]
         : [];
@@ -133,7 +133,7 @@ function ItemCardComponent({
     const sellerLabel = item.seller_login
         ? `@${item.seller_login}`
         : item.seller_id
-          ? `Seller ${item.seller_id}`
+          ? `Vendeur ${item.seller_id}`
           : null;
 
     const handleNextImage = (e?: React.MouseEvent) => {
@@ -300,7 +300,7 @@ function ItemCardComponent({
 
     const handleBanSeller = async () => {
         if (!item.seller_id) {
-            toast.error("Seller information is missing");
+            toast.error("Vendeur inconnu");
             return;
         }
 
@@ -318,14 +318,17 @@ function ItemCardComponent({
             });
             if (!res.ok) {
                 const data = await res.json().catch(() => ({}));
-                toast.error(data.error || `Ban failed (${res.status})`);
+                toast.error(
+                    data.error ||
+                        `Le vendeur n'a pas pu être masqué (${res.status})`,
+                );
                 return;
             }
             onSellerBanned?.(item.seller_id);
             setBanDialogOpen(false);
-            toast.success(`${sellerLabel || "Seller"} banned`);
+            toast.success(`${sellerLabel || "Vendeur"} masqué`);
         } catch {
-            toast.error("Network error — could not ban seller");
+            toast.error("Erreur de réseau, le vendeur n'a pas pu être masqué");
         } finally {
             setBanningSeller(false);
         }
@@ -345,11 +348,11 @@ function ItemCardComponent({
                         ref={photoTrigger}
                         className="listing-photo block h-full w-full cursor-zoom-in overflow-hidden"
                         onClick={() => setSelectedImgIndex(0)}
-                        aria-label={`Open photos for ${item.title || "item"}`}
+                        aria-label={`Voir les photos de ${item.title || "l'article"}`}
                     >
                         <img
                             src={item.image_url}
-                            alt={item.title || "Item"}
+                            alt={item.title || "Article"}
                             className="h-full w-full object-cover"
                             loading="lazy"
                             decoding="async"
@@ -367,7 +370,7 @@ function ItemCardComponent({
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60 opacity-75" />
                             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
                         </span>
-                        NEW
+                        NOUVEAU
                     </div>
                 )}
 
@@ -429,7 +432,7 @@ function ItemCardComponent({
                         </p>
                         {hasDifferentTotalPrice && (
                             <p className="text-muted-foreground text-[11px] tabular-nums">
-                                {item.total_price} total
+                                {item.total_price} au total
                             </p>
                         )}
                     </div>
@@ -504,8 +507,8 @@ function ItemCardComponent({
                                     "ui-action text-muted-foreground grid size-8 shrink-0 place-items-center rounded-lg hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-400",
                                     !item.rating && "ml-auto",
                                 )}
-                                title="Bought it? Add to Finance"
-                                aria-label="Add to Finance"
+                                title="Acheté ? Ajoute-le à Finance"
+                                aria-label="Ajouter à Finance"
                             >
                                 <PackagePlus className="h-4 w-4" />
                             </Link>
@@ -516,8 +519,8 @@ function ItemCardComponent({
                                 onClick={() => setBanDialogOpen(true)}
                                 disabled={banningSeller}
                                 className="ui-action text-muted-foreground -mr-1 grid size-8 shrink-0 place-items-center rounded-lg hover:bg-rose-500/10 hover:text-rose-600 disabled:opacity-50"
-                                title="Ban seller"
-                                aria-label="Ban seller"
+                                title="Masquer le vendeur"
+                                aria-label="Masquer le vendeur"
                                 aria-busy={banningSeller}
                             >
                                 {banningSeller ? (
@@ -610,7 +613,7 @@ function ItemCardComponent({
                     rel="noopener noreferrer"
                     className="border-border/60 bg-muted/25 text-foreground hover:bg-muted focus-visible:ring-ring col-span-full flex h-10 items-center justify-center gap-1.5 border-t text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
                 >
-                    Open listing
+                    Voir l&apos;annonce
                     <ExternalLink aria-hidden="true" className="h-3 w-3" />
                 </a>
             )}
@@ -618,23 +621,23 @@ function ItemCardComponent({
                 <Dialog open onOpenChange={setBanDialogOpen}>
                     <DialogContent className="sm:max-w-md">
                         <DialogHeader>
-                            <DialogTitle>Ban Seller</DialogTitle>
+                            <DialogTitle>Masquer le vendeur</DialogTitle>
                             <DialogDescription>
-                                Hide {sellerLabel || "this seller"} from all
-                                your monitor feeds and future alerts. You can
-                                unban the seller later in Dashboard settings
-                                under Banned sellers.
+                                Masquer {sellerLabel || "ce vendeur"} dans
+                                toutes tes alertes ? Tu pourras annuler dans les
+                                réglages du tableau de bord, sous Vendeurs
+                                masqués.
                             </DialogDescription>
                         </DialogHeader>
 
                         <div className="border-border/80 bg-muted/35 flex items-center justify-between gap-3 rounded-lg border p-3">
                             <div className="min-w-0">
                                 <p className="text-sm font-medium">
-                                    {sellerLabel || "Unknown seller"}
+                                    {sellerLabel || "Vendeur inconnu"}
                                 </p>
                                 {item.seller_id ? (
                                     <p className="text-muted-foreground mt-0.5 text-xs">
-                                        Seller #{item.seller_id}
+                                        Vendeur n°{item.seller_id}
                                     </p>
                                 ) : null}
                             </div>
@@ -650,7 +653,7 @@ function ItemCardComponent({
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        Profile
+                                        Profil
                                         <ExternalLink className="h-3.5 w-3.5" />
                                     </a>
                                 </Button>
@@ -664,7 +667,7 @@ function ItemCardComponent({
                                 onClick={() => setBanDialogOpen(false)}
                                 disabled={banningSeller}
                             >
-                                Cancel
+                                Annuler
                             </Button>
                             <Button
                                 type="button"
@@ -678,7 +681,7 @@ function ItemCardComponent({
                                 ) : (
                                     <UserX className="h-4 w-4" />
                                 )}
-                                Ban Seller
+                                Masquer le vendeur
                             </Button>
                         </DialogFooter>
                     </DialogContent>
@@ -699,7 +702,7 @@ function ItemCardComponent({
                                                     src={item.image_url}
                                                     alt={
                                                         item.title ||
-                                                        "Item preview"
+                                                        "Aperçu de l'article"
                                                     }
                                                     className="h-full w-full object-cover"
                                                 />
@@ -711,7 +714,7 @@ function ItemCardComponent({
                                         )}
                                         <div className="flex min-w-0 flex-col justify-center gap-1.5 overflow-hidden">
                                             <p className="text-foreground line-clamp-2 leading-snug font-semibold">
-                                                {item.title || "this item"}
+                                                {item.title || "cet article"}
                                             </p>
                                             <div className="flex flex-wrap gap-1">
                                                 {item.brand && (
@@ -746,7 +749,7 @@ function ItemCardComponent({
                                     </div>
                                     <div className="border-border/70 bg-muted/45 mb-4 flex items-center justify-between rounded-lg border p-2.5">
                                         <span className="text-muted-foreground text-xs font-medium">
-                                            Price
+                                            Prix
                                         </span>
                                         <div className="text-right">
                                             <span className="text-foreground text-base font-semibold">
@@ -754,7 +757,7 @@ function ItemCardComponent({
                                             </span>
                                             {hasDifferentTotalPrice && (
                                                 <span className="text-muted-foreground block text-[10px]">
-                                                    Incl. fees: €
+                                                    Frais inclus : €
                                                     {item.total_price}
                                                 </span>
                                             )}
@@ -762,7 +765,7 @@ function ItemCardComponent({
                                     </div>
                                     <p className="text-muted-foreground">
                                         Send a message to the seller of &quot;
-                                        {item.title || "this item"}&quot;
+                                        {item.title || "cet article"}&quot;
                                     </p>
                                 </div>
                             </DialogDescription>
@@ -807,7 +810,7 @@ function ItemCardComponent({
                                                     src={item.image_url}
                                                     alt={
                                                         item.title ||
-                                                        "Item preview"
+                                                        "Aperçu de l'article"
                                                     }
                                                     className="h-full w-full object-cover"
                                                 />
@@ -819,7 +822,7 @@ function ItemCardComponent({
                                         )}
                                         <div className="flex min-w-0 flex-col justify-center gap-1.5 overflow-hidden">
                                             <p className="text-foreground line-clamp-2 leading-snug font-semibold">
-                                                {item.title || "this item"}
+                                                {item.title || "cet article"}
                                             </p>
                                             <div className="flex flex-wrap gap-1">
                                                 {item.brand && (
@@ -863,7 +866,7 @@ function ItemCardComponent({
                                             </span>
                                             {hasDifferentTotalPrice && (
                                                 <span className="text-muted-foreground block text-[10px]">
-                                                    Incl. fees: €
+                                                    Frais inclus : €
                                                     {item.total_price}
                                                 </span>
                                             )}
@@ -955,7 +958,7 @@ function ItemCardComponent({
                         className="flex h-dvh max-w-none cursor-zoom-out items-center justify-center rounded-none border-none bg-black/35 p-0 shadow-none outline-none data-[state=open]:animate-none sm:max-w-none"
                     >
                         <DialogTitle className="sr-only">
-                            {item.title || "Listing photos"}
+                            {item.title || "Photos de l'annonce"}
                         </DialogTitle>
                         <DialogDescription
                             aria-live="polite"
@@ -964,7 +967,7 @@ function ItemCardComponent({
                             {selectedImgIndex + 1} / {allImages.length}
                         </DialogDescription>
                         <button
-                            aria-label="Close photos"
+                            aria-label="Fermer les photos"
                             onClick={() => setSelectedImgIndex(null)}
                             className="group absolute top-4 right-4 z-60 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/20 text-white shadow-2xl backdrop-blur-xl transition-[background-color,transform] hover:bg-black/40 active:scale-95"
                         >
@@ -974,14 +977,14 @@ function ItemCardComponent({
                         {allImages.length > 1 && (
                             <>
                                 <button
-                                    aria-label="Previous photo"
+                                    aria-label="Photo précédente"
                                     onClick={handlePrevImage}
                                     className="absolute top-1/2 left-2 z-60 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/20 text-white shadow-2xl backdrop-blur-xl transition-[background-color,transform] hover:bg-black/40 active:scale-95 sm:left-6"
                                 >
                                     <ChevronLeft className="h-6 w-6 pr-0.5" />
                                 </button>
                                 <button
-                                    aria-label="Next photo"
+                                    aria-label="Photo suivante"
                                     onClick={handleNextImage}
                                     className="absolute top-1/2 right-2 z-60 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/20 text-white shadow-2xl backdrop-blur-xl transition-[background-color,transform] hover:bg-black/40 active:scale-95 sm:right-6"
                                 >
@@ -993,8 +996,8 @@ function ItemCardComponent({
                         <img
                             key={selectedImgIndex}
                             src={allImages[selectedImgIndex]}
-                            alt="Preview"
-                            aria-label={item.title || "Listing preview"}
+                            alt="Aperçu"
+                            aria-label={item.title || "Aperçu de l'annonce"}
                             className="animate-in zoom-in-95 max-h-[90dvh] max-w-[90vw] cursor-default rounded-xl object-contain shadow-[0_0_50px_rgba(0,0,0,0.5)] duration-300"
                         />
                     </DialogContent>

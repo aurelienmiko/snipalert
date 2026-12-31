@@ -180,7 +180,7 @@ export function MonitorStreamProvider({
             updateSoundEnabled(false);
             writeStorage(SOUND_ENABLED_STORAGE_KEY, "false");
             toast.error(
-                "Browser audio is unavailable. Check this site's sound permissions.",
+                "Le son est bloqué. Vérifie les autorisations du site dans ton navigateur.",
             );
             return;
         }

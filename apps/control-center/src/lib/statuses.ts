@@ -11,7 +11,7 @@ export type ItemStatus = {
 export const ITEM_STATUSES: ItemStatus[] = [
     {
         id: "6",
-        label: "New with tags",
+        label: "Neuf avec étiquette",
         description: "Unused item with original tags attached.",
         tone: "emerald",
         labels: {
@@ -50,7 +50,7 @@ export const ITEM_STATUSES: ItemStatus[] = [
     },
     {
         id: "1",
-        label: "New",
+        label: "Neuf sans étiquette",
         description: "Unused item without visible wear.",
         tone: "sky",
         labels: {
@@ -89,7 +89,7 @@ export const ITEM_STATUSES: ItemStatus[] = [
     },
     {
         id: "2",
-        label: "Very good",
+        label: "Très bon état",
         description: "Light wear, still looks almost new.",
         tone: "indigo",
         labels: {
@@ -128,7 +128,7 @@ export const ITEM_STATUSES: ItemStatus[] = [
     },
     {
         id: "3",
-        label: "Good",
+        label: "Bon état",
         description: "Visible wear, but still in solid condition.",
         tone: "amber",
         labels: {
@@ -167,7 +167,7 @@ export const ITEM_STATUSES: ItemStatus[] = [
     },
     {
         id: "4",
-        label: "Satisfactory",
+        label: "Satisfaisant",
         description: "Noticeable wear or flaws are acceptable.",
         tone: "rose",
         labels: {

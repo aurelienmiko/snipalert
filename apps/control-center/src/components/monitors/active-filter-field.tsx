@@ -28,8 +28,8 @@ export function formatPriceFilterSummary(
     const max = priceMax.trim();
 
     if (min && max) return `${min}–${max} ${currencyCode}`;
-    if (min) return `From ${min} ${currencyCode}`;
-    if (max) return `Up to ${max} ${currencyCode}`;
+    if (min) return `Dès ${min} ${currencyCode}`;
+    if (max) return `Jusqu'à ${max} ${currencyCode}`;
     return "";
 }
 

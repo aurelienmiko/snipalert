@@ -191,17 +191,18 @@ export function RegionPoolStatus({
                     <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                             <p className="text-sm font-semibold">
-                                Free Proxy Pool · {selectedRegion.toUpperCase()}
+                                Proxies gratuits ·{" "}
+                                {selectedRegion.toUpperCase()}
                             </p>
                             <Badge
                                 variant={isHealthy ? "secondary" : "outline"}
                                 className="rounded-md uppercase"
                             >
                                 {isHealthy
-                                    ? "Ready"
+                                    ? "Prêt"
                                     : freeProxy.enabled
-                                      ? "Recovering"
-                                      : "Disabled"}
+                                      ? "En reprise"
+                                      : "Désactivé"}
                             </Badge>
                             {freeProxy.usage ? (
                                 <Badge
@@ -213,7 +214,8 @@ export function RegionPoolStatus({
                                     className="rounded-md"
                                 >
                                     {freeProxy.usage.activeCount}/
-                                    {freeProxy.usage.activeLimit ?? "∞"} running
+                                    {freeProxy.usage.activeLimit ?? "∞"} en
+                                    cours
                                 </Badge>
                             ) : null}
                         </div>
@@ -265,9 +267,9 @@ export function RegionPoolStatus({
             {poolRegions.length > 0 && (
                 <div className="border-border/60 mt-4 border-t pt-3">
                     <div className="mb-2.5 flex items-center justify-between gap-3">
-                        <p className="text-xs font-medium">Pool regions</p>
+                        <p className="text-xs font-medium">Pays disponibles</p>
                         <p className="text-muted-foreground text-[11px]">
-                            {readyRegionCount} ready
+                            {readyRegionCount} prêts
                         </p>
                     </div>
                     <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
@@ -302,7 +304,7 @@ export function RegionPoolStatus({
                                         blockedUntilReady
                                             ? `${region.label} unlocks after safe capacity is validated`
                                             : ready
-                                              ? `Use ${region.label}`
+                                              ? `Choisir ${region.label}`
                                               : `Use ${region.label} while its pool recovers`
                                     }
                                 >
@@ -333,15 +335,18 @@ export function RegionPoolStatus({
 }
 
 const setupSections = [
-    ["monitor-basics", "Basics"],
-    ["monitor-filters", "Filters"],
-    ["monitor-quiet-hours", "Quiet Hours"],
+    ["monitor-basics", "L'essentiel"],
+    ["monitor-filters", "Filtres"],
+    ["monitor-quiet-hours", "Heures calmes"],
     ["monitor-notifications", "Notifications"],
-    ["monitor-proxy-source", "Proxy Source"],
-    ["monitor-preview", "Preview"],
+    ["monitor-proxy-source", "Source des proxies"],
+    ["monitor-preview", "Aperçu"],
 ] as const;
 
-export function MonitorSectionNav() {
+export function MonitorSectionNav({ showProxies }: { showProxies: boolean }) {
+    const sections = setupSections.filter(
+        ([id]) => showProxies || id !== "monitor-proxy-source",
+    );
     const nav = useRef<HTMLElement>(null);
     const [active, setActive] = useState<string>(setupSections[0][0]);
 
@@ -416,7 +421,7 @@ export function MonitorSectionNav() {
             window.removeEventListener("resize", schedule);
             document.removeEventListener("focusin", handleFocus);
         };
-    }, []);
+    }, [showProxies]);
 
     useEffect(() => {
         const bar = nav.current;
@@ -431,10 +436,10 @@ export function MonitorSectionNav() {
     return (
         <nav
             ref={nav}
-            aria-label="Monitor setup sections"
+            aria-label="Étapes de l'alerte"
             className="bg-card/95 surface sticky top-14 z-20 flex [scrollbar-width:thin] gap-1 overflow-x-auto overscroll-x-contain rounded-xl border p-1 backdrop-blur-xl"
         >
-            {setupSections.map(([id, title], index) => (
+            {sections.map(([id, title], index) => (
                 <a
                     key={id}
                     href={`#${id}`}

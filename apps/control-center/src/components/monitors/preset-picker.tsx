@@ -67,7 +67,7 @@ export function MonitorPresetPicker({
                     : "gap-3 md:grid-cols-3",
             )}
             role="radiogroup"
-            aria-label="Monitor presets"
+            aria-label="Modèles d'alerte"
         >
             {MONITOR_PRESETS.map((preset) => {
                 const Icon = ICONS[preset.icon];

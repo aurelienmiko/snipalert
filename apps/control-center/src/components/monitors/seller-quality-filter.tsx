@@ -95,11 +95,10 @@ export function SellerQualityFilter({
                             htmlFor={`${idPrefix}-seller-quality-enabled`}
                             className="text-[13px] font-semibold"
                         >
-                            Seller quality
+                            Fiabilité du vendeur
                         </Label>
                         <p className="text-muted-foreground text-[12px] leading-relaxed">
-                            Require a proven rating before a listing is saved or
-                            sent.
+                            Ne garde que les vendeurs bien notés.
                         </p>
                     </div>
                 </div>
@@ -107,7 +106,7 @@ export function SellerQualityFilter({
                     id={`${idPrefix}-seller-quality-enabled`}
                     checked={enabled}
                     onCheckedChange={onEnabledChange}
-                    aria-label="Enable seller quality filter"
+                    aria-label="Filtrer selon la note du vendeur"
                 />
             </div>
 
@@ -117,7 +116,7 @@ export function SellerQualityFilter({
                         <div className="space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
                                 <Label htmlFor={ratingId} className="text-xs">
-                                    Minimum stars
+                                    Note minimum
                                 </Label>
                                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
                                     <Star className="size-3 fill-current" />
@@ -137,7 +136,7 @@ export function SellerQualityFilter({
                             </div>
                             <Input
                                 id={ratingId}
-                                aria-label="Minimum seller stars"
+                                aria-label="Note minimum du vendeur"
                                 type="number"
                                 min={1}
                                 max={5}
@@ -167,7 +166,7 @@ export function SellerQualityFilter({
                         <div className="space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
                                 <Label htmlFor={countId} className="text-xs">
-                                    Minimum ratings
+                                    Nombre d&apos;avis minimum
                                 </Label>
                                 <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">
                                     {ratingCount.toLocaleString()}+
@@ -188,7 +187,7 @@ export function SellerQualityFilter({
                             </div>
                             <Input
                                 id={countId}
-                                aria-label="Minimum seller rating count"
+                                aria-label="Nombre d'avis minimum du vendeur"
                                 type="number"
                                 min={1}
                                 step={1}
@@ -213,13 +212,12 @@ export function SellerQualityFilter({
                     <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-300/60 bg-amber-100/55 px-3 py-2.5 text-[12px] leading-relaxed text-amber-950 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-100">
                         <Star className="mt-0.5 size-3.5 shrink-0 fill-amber-500 text-amber-500" />
                         <span>
-                            Only sellers with{" "}
-                            <strong>≥ {rating.toFixed(1)}★</strong> and{" "}
+                            Seuls les vendeurs avec{" "}
+                            <strong>≥ {rating.toFixed(1)}★</strong> et{" "}
                             <strong>
-                                ≥ {ratingCount.toLocaleString()} ratings
+                                ≥ {ratingCount.toLocaleString()} avis
                             </strong>{" "}
-                            will pass. Unrated or unavailable sellers are
-                            excluded.
+                            sont gardés. Ceux sans note sont ignorés.
                         </span>
                     </div>
                 </div>

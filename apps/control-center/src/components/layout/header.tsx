@@ -281,7 +281,7 @@ function NotificationBell() {
                                     href="/account"
                                     className="text-primary mt-3 text-xs font-medium hover:underline"
                                 >
-                                    Open account settings
+                                    Ouvrir mon compte
                                 </Link>
                                 <button
                                     type="button"
@@ -379,30 +379,31 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
     const { soundEnabled, soundReady, toggleSound, connectionStatus } =
         useMonitorStreamContext();
     const pages: Record<string, string> = {
-        "/dashboard": "Dashboard",
-        "/monitors": "Monitors",
-        "/price-watches": "Price Watch",
-        "/proxies": "Proxy Groups",
-        "/feed": "Live Feed",
-        "/account": "Account",
-        "/your-listings": "Your Listings",
-        "/liked": "Liked Items",
-        "/chats": "Chats",
+        "/dashboard": "Tableau de bord",
+        "/monitors": "Alertes",
+        "/price-watches": "Suivi de prix",
+        "/proxies": "Proxies",
+        "/feed": "En direct",
+        "/account": "Compte",
+        "/your-listings": "Mes annonces",
+        "/liked": "Favoris",
+        "/chats": "Messages",
         "/guide": "Guide",
-        "/checkout-links": "Checkout Links",
-        "/admin": "Admin Panel",
+        "/checkout-links": "Liens d'achat",
+        "/admin": "Administration",
         "/oneclick-buy-test": "Checkout Test",
     };
     const crumbs: { label: string; href?: string }[] = [];
     if (pathname.startsWith("/monitors/")) {
-        crumbs.push({ label: "Monitors", href: "/dashboard" });
-        if (pathname === "/monitors/new") crumbs.push({ label: "New Monitor" });
+        crumbs.push({ label: "Alertes", href: "/dashboard" });
+        if (pathname === "/monitors/new")
+            crumbs.push({ label: "Nouvelle alerte" });
         else if (pathname.endsWith("/edit")) {
             crumbs.push(
-                { label: "Details", href: pathname.replace(/\/edit$/, "") },
-                { label: "Edit Monitor" },
+                { label: "Détails", href: pathname.replace(/\/edit$/, "") },
+                { label: "Modifier l'alerte" },
             );
-        } else crumbs.push({ label: "Monitor Details" });
+        } else crumbs.push({ label: "Détail de l'alerte" });
     } else if (pathname.startsWith("/guide/")) {
         const topic = pathname.split("/")[2].replaceAll("-", " ");
         crumbs.push(
@@ -411,7 +412,7 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
         );
     } else if (pathname.startsWith("/admin/")) {
         crumbs.push(
-            { label: "Admin Panel", href: "/admin" },
+            { label: "Administration", href: "/admin" },
             {
                 label:
                     pathname.split("/").pop()?.replaceAll("-", " ") || "Admin",
@@ -420,10 +421,10 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
     } else crumbs.push({ label: pages[pathname] || "SnipAlert" });
     const connectionLabel =
         connectionStatus === "live"
-            ? "Live updates"
+            ? "En direct"
             : connectionStatus === "reconnecting"
-              ? "Reconnecting"
-              : "Connecting";
+              ? "Reconnexion"
+              : "Connexion";
 
     return (
         <header className="border-border/70 bg-card/90 sticky top-0 z-40 flex h-12 items-center justify-between border-b px-4 backdrop-blur-xl md:px-6">
@@ -431,7 +432,7 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                 <button
                     type="button"
                     onClick={onMenuClick}
-                    aria-label="Open navigation"
+                    aria-label="Ouvrir le menu"
                     aria-controls="mobile-navigation"
                     aria-expanded={menuOpen}
                     className="ui-action text-muted-foreground hover:bg-accent hover:text-accent-foreground -ml-1.5 rounded-md p-1.5 transition-colors lg:hidden"
@@ -439,14 +440,14 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                     <Menu className="h-5 w-5" />
                 </button>
                 <Link
-                    aria-label="SnipAlert dashboard"
+                    aria-label="Tableau de bord SnipAlert"
                     href="/dashboard"
                     className="truncate text-sm font-semibold tracking-tight sm:hidden"
                 >
                     SnipAlert
                 </Link>
                 <nav
-                    aria-label="Breadcrumb"
+                    aria-label="Fil d'Ariane"
                     className="hidden min-w-0 items-center gap-1 text-sm sm:flex"
                 >
                     {crumbs.map((crumb, index) => (
@@ -494,17 +495,17 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                     aria-label={
                         soundEnabled
                             ? soundReady
-                                ? "Disable item alert sound"
-                                : "Activate item alert sound"
-                            : "Enable item alert sound"
+                                ? "Couper le son"
+                                : "Activer le son"
+                            : "Activer le son"
                     }
                     aria-pressed={soundEnabled}
                     title={
                         soundEnabled
                             ? soundReady
-                                ? "Item alert sound on"
-                                : "Click to activate item alert sound"
-                            : "Item alert sound off"
+                                ? "Son activé"
+                                : "Clique pour activer le son"
+                            : "Son coupé"
                     }
                 >
                     {soundEnabled ? (
@@ -544,7 +545,7 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                     />
                     <span className="hidden xl:inline">
                         {connectionStatus === "live"
-                            ? "Connected"
+                            ? "Connecté"
                             : connectionLabel}
                     </span>
                 </span>

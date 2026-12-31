@@ -248,7 +248,7 @@ async function readApiError(res: Response, fallback: string) {
 
 function formatTimestamp(value: string) {
     const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "not yet";
+    if (Number.isNaN(date.getTime())) return "pas encore";
     return date.toLocaleString();
 }
 
@@ -262,7 +262,7 @@ function getMonitorFilterLabels(
         labels.push(...getBrandLabels(monitor.brand_ids, memberBrandLabels));
     }
     if (monitor.size_id) {
-        labels.push(...monitor.size_labels.map((label) => `Size ${label}`));
+        labels.push(...monitor.size_labels.map((label) => `Taille ${label}`));
     }
     if (monitor.status_ids) {
         labels.push(
@@ -285,7 +285,7 @@ function getMonitorFilterLabels(
     }
     if (monitor.allowed_countries) {
         labels.push(
-            `From ${getRegionFlags(monitor.allowed_countries).join(" ")}`,
+            `Depuis ${getRegionFlags(monitor.allowed_countries).join(" ")}`,
         );
     }
     if (
@@ -293,28 +293,30 @@ function getMonitorFilterLabels(
         monitor.min_seller_rating_count != null
     ) {
         labels.unshift(
-            `Seller ≥ ${monitor.min_seller_rating.toFixed(1)}★ · ${monitor.min_seller_rating_count}+ ratings`,
+            `Vendeur ≥ ${monitor.min_seller_rating.toFixed(1)}★ · ${monitor.min_seller_rating_count}+ avis`,
         );
     }
     if (monitor.min_deal_percent != null) {
-        labels.push(`Alerts ≥ ${monitor.min_deal_percent}% below market`);
+        labels.push(
+            `Notifications dès ${monitor.min_deal_percent}% sous le marché`,
+        );
     }
 
     return Array.from(new Set(labels));
 }
 
 function getMonitorProxyLabel(monitor: Monitor): string {
-    if (monitor.proxy_source === "free") return "Free Proxy Pool";
+    if (monitor.proxy_source === "free") return "Proxies gratuits";
     if (monitor.proxy_group_name) return monitor.proxy_group_name;
-    return "Server Proxies";
+    return "Proxies du serveur";
 }
 
 function getDemoMonitorLabel(monitor: Monitor, now: number) {
     if (!monitor.demo_expires_at) return null;
     const remaining = new Date(monitor.demo_expires_at).getTime() - now;
-    if (remaining <= 0) return "Demo ended";
-    if (monitor.status !== "active") return "Demo paused";
-    return `Demo · ${Math.max(1, Math.ceil(remaining / 60_000))}m`;
+    if (remaining <= 0) return "Essai terminé";
+    if (monitor.status !== "active") return "Essai en pause";
+    return `Essai · ${Math.max(1, Math.ceil(remaining / 60_000))} min`;
 }
 
 export function DashboardClient({
@@ -493,7 +495,7 @@ export function DashboardClient({
 
     const handleTestWebhook = async () => {
         if (!webhookInput) {
-            toast.error("Please enter a webhook URL first");
+            toast.error("Colle d'abord l'adresse du webhook");
             return;
         }
         setIsTestingWebhook(true);
@@ -503,7 +505,7 @@ export function DashboardClient({
         if (result.error) {
             toast.error(result.error);
         } else {
-            toast.success("Test webhook sent successfully!");
+            toast.success("Message de test envoyé !");
         }
     };
 
@@ -533,19 +535,19 @@ export function DashboardClient({
                 toast.error(
                     await readApiError(
                         res,
-                        "Failed to create Telegram connect code",
+                        "Le code Telegram n'a pas pu être créé",
                     ),
                 );
                 return;
             }
             const data = await res.json();
             setTelegramConnectCode(data);
-            toast.success("Telegram connect code created");
+            toast.success("Code Telegram créé");
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to create Telegram connect code",
+                    : "Le code Telegram n'a pas pu être créé",
             );
         } finally {
             setIsCreatingTelegramCode(false);
@@ -558,9 +560,9 @@ export function DashboardClient({
             await navigator.clipboard.writeText(
                 `/connect ${telegramConnectCode.code}`,
             );
-            toast.success("Telegram command copied");
+            toast.success("Commande Telegram copiée");
         } catch {
-            toast.error("Failed to copy Telegram command");
+            toast.error("La commande n'a pas pu être copiée");
         }
     };
 
@@ -570,16 +572,19 @@ export function DashboardClient({
             const res = await fetch("/api/telegram/test", { method: "POST" });
             if (!res.ok) {
                 toast.error(
-                    await readApiError(res, "Failed to send Telegram test"),
+                    await readApiError(
+                        res,
+                        "Le test Telegram n'a pas pu être envoyé",
+                    ),
                 );
                 return;
             }
-            toast.success("Test Telegram message sent successfully!");
+            toast.success("Message de test envoyé sur Telegram !");
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to send Telegram test",
+                    : "Le test Telegram n'a pas pu être envoyé",
             );
         } finally {
             setIsTestingTelegram(false);
@@ -641,10 +646,10 @@ export function DashboardClient({
                 if (status.used) {
                     setTelegramConnectCode(null);
                     await fetchTelegramConnection();
-                    toast.success("Telegram connected successfully");
+                    toast.success("Telegram est connecté");
                 } else if (status.expired) {
                     setTelegramConnectCode(null);
-                    toast.error("Telegram connect code expired");
+                    toast.error("Le code Telegram a expiré");
                 }
             } finally {
                 checking = false;
@@ -866,7 +871,7 @@ export function DashboardClient({
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to update monitors",
+                    : "Les alertes n'ont pas pu être modifiées",
             );
         } finally {
             setIsBulkSaving(false);
@@ -887,14 +892,14 @@ export function DashboardClient({
             ),
         );
         toast.promise(stopAllMonitors(), {
-            loading: "Stopping all monitors...",
-            success: "All monitors stopped",
-            error: "Failed to stop monitors",
+            loading: "Arrêt des alertes…",
+            success: "Toutes les alertes sont arrêtées",
+            error: "Les alertes n'ont pas pu être arrêtées",
         });
     };
 
     const handleStartAll = async () => {
-        const toastId = toast.loading("Starting monitors...");
+        const toastId = toast.loading("Démarrage des alertes…");
         try {
             const result = await startAllMonitors();
             if (!result.success && result.block) {
@@ -927,7 +932,7 @@ export function DashboardClient({
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to start monitors",
+                    : "Les alertes n'ont pas pu être démarrées",
                 { id: toastId },
             );
         }
@@ -944,7 +949,8 @@ export function DashboardClient({
             ),
         );
         const newStatus = currentStatus === "active" ? "paused" : "active";
-        const actionText = newStatus === "active" ? "Resumed" : "Paused";
+        const actionText =
+            newStatus === "active" ? "relancée" : "mise en pause";
         const optimisticDemoExpiry =
             newStatus === "active" && currentMonitor?.demo_expires_at
                 ? new Date(Date.now() + DEMO_MONITOR_DURATION_MS).toISOString()
@@ -965,7 +971,7 @@ export function DashboardClient({
             ),
         );
 
-        const toastId = toast.loading("Updating...");
+        const toastId = toast.loading("Mise à jour…");
         const rollbackStatus = () => {
             setMonitors((current) =>
                 current.map((monitor) =>
@@ -991,7 +997,8 @@ export function DashboardClient({
                     setActivationBlock(result.block);
                 } else {
                     toast.error(
-                        result.block?.message ?? "Failed to update monitor",
+                        result.block?.message ??
+                            "L'alerte n'a pas pu être modifiée",
                     );
                 }
                 return;
@@ -1010,7 +1017,7 @@ export function DashboardClient({
             toast.success(
                 result.rewardNotice
                     ? `${result.rewardNotice.title}: ${result.rewardNotice.message}`
-                    : `Monitor ${actionText}`,
+                    : `Alerte ${actionText}`,
                 { id: toastId },
             );
         } catch (error) {
@@ -1018,7 +1025,7 @@ export function DashboardClient({
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to update monitor",
+                    : "L'alerte n'a pas pu être modifiée",
                 { id: toastId },
             );
         } finally {
@@ -1042,8 +1049,8 @@ export function DashboardClient({
             }
             toast.success(
                 checked
-                    ? "Duplicate item alerts are collapsed"
-                    : "Monitor alerts are independent again",
+                    ? "Les notifications en double sont regroupées"
+                    : "Chaque alerte t'envoie à nouveau ses notifications",
             );
         });
     };
@@ -1059,8 +1066,8 @@ export function DashboardClient({
             }
             toast.success(
                 checked
-                    ? "Market price and risk hints are on for new matches"
-                    : "Market price and risk hints are off",
+                    ? "Prix du marché et signaux d'arnaque activés pour les nouvelles annonces"
+                    : "Prix du marché et signaux d'arnaque désactivés",
             );
         });
     };
@@ -1077,7 +1084,7 @@ export function DashboardClient({
                 toast.error(result.error);
                 return;
             }
-            toast.success(`Telegram alerts set to ${style}`);
+            toast.success(`Style des messages Telegram modifié`);
         });
     };
 
@@ -1093,7 +1100,7 @@ export function DashboardClient({
                 toast.error(result.error);
                 return;
             }
-            toast.success(`Discord alerts set to ${style}`);
+            toast.success(`Style des messages Discord modifié`);
         });
     };
 
@@ -1104,15 +1111,22 @@ export function DashboardClient({
                 method: "DELETE",
             });
             if (!res.ok) {
-                toast.error(await readApiError(res, "Failed to unban seller"));
+                toast.error(
+                    await readApiError(
+                        res,
+                        "Le vendeur n'a pas pu être débloqué",
+                    ),
+                );
                 return;
             }
             setSellerBans((current) =>
                 current.filter((ban) => ban.seller_id !== sellerId),
             );
-            toast.success("Seller unbanned");
+            toast.success("Vendeur débloqué");
         } catch {
-            toast.error("Network error — could not unban seller");
+            toast.error(
+                "Erreur de réseau, le vendeur n'a pas pu être débloqué",
+            );
         } finally {
             setRemovingSellerId(null);
         }
@@ -1153,13 +1167,15 @@ export function DashboardClient({
                 checked,
             );
             updateStatus(result.notificationsEnabled);
-            toast.success(checked ? "Alerts enabled" : "Alerts muted");
+            toast.success(
+                checked ? "Notifications activées" : "Notifications coupées",
+            );
         } catch (error) {
             updateStatus(previousStatus);
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to update alerts",
+                    : "Les notifications n'ont pas pu être modifiées",
             );
         } finally {
             setNotificationToggleIds((current) => {
@@ -1204,10 +1220,10 @@ export function DashboardClient({
                 webhookActive,
             ),
             {
-                loading: "Saving...",
+                loading: "Enregistrement…",
                 success: () => {
                     setIsWebhookOpen(false);
-                    return "Discord webhook saved";
+                    return "Webhook Discord enregistré";
                 },
                 error: (error) => {
                     setMonitors((prev) =>
@@ -1220,7 +1236,7 @@ export function DashboardClient({
                     setSelectedMonitor(previousMonitor);
                     return error instanceof Error
                         ? error.message
-                        : "Failed to save Discord webhook";
+                        : "Le webhook Discord n'a pas pu être enregistré";
                 },
             },
         );
@@ -1256,9 +1272,7 @@ export function DashboardClient({
 
         try {
             await setMonitorWebhookStatus(monitorId, checked);
-            toast.success(
-                checked ? "Webhook activated" : "Webhook deactivated",
-            );
+            toast.success(checked ? "Discord activé" : "Discord désactivé");
         } catch (error) {
             setIsWebhookActive(previousStatus);
             setSelectedMonitor((monitor) =>
@@ -1276,7 +1290,7 @@ export function DashboardClient({
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Failed to toggle webhook",
+                    : "Discord n'a pas pu être modifié",
             );
         } finally {
             setIsUpdatingWebhookStatus(false);
@@ -1291,14 +1305,14 @@ export function DashboardClient({
                     {telegramConnection?.connected ? (
                         <p className="text-muted-foreground flex items-center gap-1.5 text-[12px]">
                             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                            Connected to{" "}
+                            Connecté à{" "}
                             {telegramConnection.connection?.chat_title ||
                                 "Telegram"}
                         </p>
                     ) : (
                         <p className="text-muted-foreground text-[12px]">
-                            Connect your Telegram once, then enable it per
-                            monitor.
+                            Connecte Telegram une fois, puis active-le alerte
+                            par alerte.
                         </p>
                     )}
                 </div>
@@ -1312,7 +1326,7 @@ export function DashboardClient({
                             className="gap-2"
                         >
                             <MessageCircle className="h-4 w-4" />
-                            {isTestingTelegram ? "Testing..." : "Test"}
+                            {isTestingTelegram ? "Test en cours…" : "Tester"}
                         </Button>
                         <Button
                             type="button"
@@ -1323,8 +1337,8 @@ export function DashboardClient({
                         >
                             <RefreshCw className="h-4 w-4" />
                             {isCreatingTelegramCode
-                                ? "Creating..."
-                                : "Reconnect"}
+                                ? "Création…"
+                                : "Reconnecter"}
                         </Button>
                     </div>
                 ) : (
@@ -1337,8 +1351,8 @@ export function DashboardClient({
                     >
                         <MessageCircle className="h-4 w-4" />
                         {isCreatingTelegramCode
-                            ? "Creating..."
-                            : "Connect Telegram"}
+                            ? "Création…"
+                            : "Connecter Telegram"}
                     </Button>
                 )}
             </div>
@@ -1346,11 +1360,11 @@ export function DashboardClient({
             {telegramConnectCode && (
                 <div className="border-border/80 bg-background rounded-md border p-3 text-[12px]">
                     <p className="text-foreground font-medium">
-                        Send this command to{" "}
+                        Envoie cette commande à{" "}
                         {telegramConnectCode.botUsername ? (
                             <span>@{telegramConnectCode.botUsername}</span>
                         ) : (
-                            "the SnipAlert bot"
+                            "au bot SnipAlert"
                         )}
                         :
                     </p>
@@ -1364,7 +1378,7 @@ export function DashboardClient({
                             size="icon"
                             className="h-8 w-8 shrink-0"
                             onClick={handleCopyTelegramCode}
-                            title="Copy command"
+                            title="Copier la commande"
                         >
                             <Copy className="h-3.5 w-3.5" />
                         </Button>
@@ -1374,19 +1388,18 @@ export function DashboardClient({
                                 target="_blank"
                                 rel="noreferrer"
                                 className="ui-action border-input bg-background text-muted-foreground hover:bg-muted hover:text-foreground inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors"
-                                title="Open Telegram"
+                                title="Ouvrir Telegram"
                             >
                                 <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                         )}
                     </div>
                     <p className="text-muted-foreground mt-2">
-                        Use the open button to jump directly to the bot. Sending
-                        the command will
+                        Le bouton ouvre directement le bot. Envoyer la commande
                         {telegramConnection?.connected
-                            ? " replace the current Telegram destination."
+                            ? " remplace la discussion Telegram actuelle."
                             : " connect Telegram."}{" "}
-                        The dashboard detects it automatically.
+                        Cette page se met à jour toute seule.
                     </p>
                 </div>
             )}
@@ -1423,7 +1436,7 @@ export function DashboardClient({
             <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <h1 className="text-2xl font-semibold tracking-tight">
-                        Your monitors
+                        Tes alertes
                     </h1>
                     <div className="flex flex-wrap items-center gap-2">
                         {canStartAll && (
@@ -1433,7 +1446,8 @@ export function DashboardClient({
                                 onClick={handleStartAll}
                                 className="hidden gap-1.5 border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 sm:inline-flex dark:border-emerald-500/20 dark:bg-transparent dark:text-emerald-400 dark:hover:bg-emerald-500/10"
                             >
-                                <PlayCircle className="h-3.5 w-3.5" /> Start All
+                                <PlayCircle className="h-3.5 w-3.5" /> Tout
+                                démarrer
                             </Button>
                         )}
                         {activeCount > 0 && (
@@ -1443,7 +1457,8 @@ export function DashboardClient({
                                 onClick={handleStopAll}
                                 className="hidden gap-1.5 border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 sm:inline-flex dark:border-red-500/20 dark:bg-transparent dark:text-red-400 dark:hover:bg-red-500/10"
                             >
-                                <StopCircle className="h-3.5 w-3.5" /> Stop All
+                                <StopCircle className="h-3.5 w-3.5" /> Tout
+                                arrêter
                             </Button>
                         )}
                         <Button
@@ -1451,8 +1466,8 @@ export function DashboardClient({
                             variant="outline"
                             size="icon-sm"
                             onClick={openSettings}
-                            title="Dashboard settings"
-                            aria-label="Dashboard settings"
+                            title="Réglages du tableau de bord"
+                            aria-label="Réglages du tableau de bord"
                             className="ui-icon-turn hidden sm:inline-flex"
                         >
                             <Settings className="h-3.5 w-3.5" />
@@ -1479,10 +1494,10 @@ export function DashboardClient({
                             <CreateMonitorLink>
                                 <Plus className="h-3.5 w-3.5" />
                                 <span>
-                                    New
+                                    Nouvelle
                                     <span className="max-sm:sr-only">
                                         {" "}
-                                        Monitor
+                                        alerte
                                     </span>
                                 </span>
                             </CreateMonitorLink>
@@ -1499,28 +1514,28 @@ export function DashboardClient({
                             <strong className="text-foreground font-medium">
                                 {monitors.length}
                             </strong>{" "}
-                            {monitors.length === 1 ? "monitor" : "monitors"}
+                            {monitors.length === 1 ? "alerte" : "alertes"}
                         </span>
                         <span className="flex items-center gap-1.5 max-sm:sr-only">
                             <span
                                 aria-hidden="true"
                                 className="size-1.5 rounded-full bg-emerald-500"
                             />
-                            {activeCount} active
+                            {activeCount} actives
                         </span>
                         <span className="flex items-center gap-1.5 max-sm:sr-only">
                             <span
                                 aria-hidden="true"
                                 className="bg-muted-foreground/50 size-1.5 rounded-full"
                             />
-                            {pausedCount} paused
+                            {pausedCount} en pause
                         </span>
                         <span>
                             <strong className="text-foreground font-medium">
                                 {totalItems.toLocaleString("en-US")}
                             </strong>{" "}
                             {totalItems === 1 ? "item" : "items"}
-                            <span className="max-sm:sr-only"> found</span>
+                            <span className="max-sm:sr-only"> trouvées</span>
                         </span>
                     </div>
                     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -1540,7 +1555,7 @@ export function DashboardClient({
                                         "font-medium text-amber-700 dark:text-amber-300",
                                 )}
                             >
-                                <span>Free pool:</span>
+                                <span>Proxies gratuits :</span>
                                 <ProxyUsageCount
                                     activeCount={freePoolUsage.activeCount}
                                     activeLimit={freePoolUsage.limit}
@@ -1592,7 +1607,7 @@ export function DashboardClient({
                                 }
                                 disabled={visibleMonitors.length === 0}
                                 onCheckedChange={toggleAllMonitorSelection}
-                                aria-label="Select visible monitors"
+                                aria-label="Sélectionner les alertes affichées"
                                 className={cn(
                                     !showSelection && "max-sm:hidden",
                                 )}
@@ -1606,12 +1621,12 @@ export function DashboardClient({
                                 <p className="text-xs font-semibold">
                                     {selectedMonitorIds.length > 0
                                         ? `${selectedMonitorIds.length} selected`
-                                        : "Select visible"}
+                                        : "Tout sélectionner"}
                                 </p>
                                 {hiddenSelectedCount > 0 && (
                                     <p className="text-muted-foreground text-xs">
-                                        {hiddenSelectedCount} selected outside
-                                        this view
+                                        {hiddenSelectedCount} sélectionnées hors
+                                        de cette vue
                                     </p>
                                 )}
                             </div>
@@ -1620,18 +1635,17 @@ export function DashboardClient({
                                 className="text-muted-foreground text-xs"
                                 data-testid="monitor-result-count"
                             >
-                                <span className="max-sm:sr-only">Showing </span>
+                                <span className="max-sm:sr-only">
+                                    Affichage de{" "}
+                                </span>
                                 <span
                                     key={visibleMonitors.length}
                                     className="number-pop inline-block font-semibold tabular-nums"
                                 >
                                     {visibleMonitors.length}
                                 </span>{" "}
-                                of {monitors.length}
-                                <span className="max-sm:sr-only">
-                                    {" "}
-                                    monitors
-                                </span>
+                                sur {monitors.length}
+                                <span className="max-sm:sr-only"> alertes</span>
                             </p>
                             {showSelection && (
                                 <Button
@@ -1649,8 +1663,8 @@ export function DashboardClient({
                                     )}
                                 >
                                     {selectedMonitorIds.length > 0
-                                        ? "Clear"
-                                        : "Cancel"}
+                                        ? "Effacer"
+                                        : "Annuler"}
                                 </Button>
                             )}
                             <Button
@@ -1670,8 +1684,8 @@ export function DashboardClient({
                             >
                                 <ListChecks className="size-3.5" />
                                 {selectedMonitorIds.length > 0
-                                    ? "Edit selected"
-                                    : "Bulk edit"}
+                                    ? "Modifier la sélection"
+                                    : "Modification groupée"}
                             </Button>
                         </div>
                     )}
@@ -1689,13 +1703,13 @@ export function DashboardClient({
                     </div>
                     <h3 className="text-foreground text-base font-semibold">
                         {quickStartEligible
-                            ? "Start finding listings in seconds"
-                            : "No monitors yet"}
+                            ? "Trouve tes premières annonces en quelques secondes"
+                            : "Aucune alerte pour l'instant"}
                     </h3>
                     <p className="text-muted-foreground mt-1 mb-4 max-w-md px-5 text-center text-sm">
                         {quickStartEligible
-                            ? "Choose a ready-made search or configure every detail yourself."
-                            : "Create your first monitor to start finding deals."}
+                            ? "Choisis une recherche prête à l'emploi ou règle tout toi-même."
+                            : "Crée ta première alerte pour recevoir les bonnes affaires."}
                     </p>
                     <div className="flex flex-col gap-2 sm:flex-row">
                         {quickStartEligible && (
@@ -1710,7 +1724,8 @@ export function DashboardClient({
                                         : undefined
                                 }
                             >
-                                <Rocket className="h-3.5 w-3.5" /> Quick start
+                                <Rocket className="h-3.5 w-3.5" /> Démarrage
+                                rapide
                             </Button>
                         )}
                         <Button
@@ -1720,7 +1735,8 @@ export function DashboardClient({
                             className="gap-1.5"
                         >
                             <CreateMonitorLink>
-                                <Plus className="h-3.5 w-3.5" /> Create manually
+                                <Plus className="h-3.5 w-3.5" /> Créer une
+                                alerte
                             </CreateMonitorLink>
                         </Button>
                     </div>
@@ -1732,11 +1748,10 @@ export function DashboardClient({
                         className="text-muted-foreground mb-3 size-6"
                     />
                     <h2 className="text-base font-semibold">
-                        No matching monitors
+                        Aucune alerte trouvée
                     </h2>
                     <p className="text-muted-foreground mt-1 max-w-sm text-sm">
-                        Try another name or search term, or change the status
-                        filter.
+                        Essaie un autre nom ou change le filtre d&apos;état.
                     </p>
                     <Button
                         variant="outline"
@@ -1746,7 +1761,7 @@ export function DashboardClient({
                             setMonitorScope("all");
                         }}
                     >
-                        Clear search and filters
+                        Effacer la recherche et les filtres
                     </Button>
                 </div>
             ) : (
@@ -1766,7 +1781,7 @@ export function DashboardClient({
                                         index > 0 ? "mt-3 sm:mt-4" : ""
                                     }`}
                                 >
-                                    {index === 0 ? "Active" : "Paused"}
+                                    {index === 0 ? "Active" : "En pause"}
                                     <span className="text-muted-foreground font-normal tabular-nums">
                                         {index === 0
                                             ? visibleActiveCount
@@ -1794,7 +1809,7 @@ export function DashboardClient({
                                                 onCheckedChange={() =>
                                                     toggleMonitorSelection(m.id)
                                                 }
-                                                aria-label={`Select ${m.name}`}
+                                                aria-label={`Sélectionner ${m.name}`}
                                                 className={cn(
                                                     "mt-1.5",
                                                     !showSelection &&
@@ -1844,7 +1859,8 @@ export function DashboardClient({
                                                 className="truncate text-sm font-medium"
                                                 title={m.query}
                                             >
-                                                {m.query || "All listings"}
+                                                {m.query ||
+                                                    "Toutes les annonces"}
                                             </p>
                                         </div>
                                     </div>
@@ -1871,7 +1887,7 @@ export function DashboardClient({
                                                   getRegionCurrencyCode(
                                                       m.region,
                                                   )
-                                                : "No price limit"}
+                                                : "Tous les prix"}
                                         </span>
                                     </div>
 
@@ -1885,7 +1901,7 @@ export function DashboardClient({
                                                         memberBrandLabels,
                                                     ).length
                                                 }{" "}
-                                                filters
+                                                filtres
                                             </span>
                                             {getMonitorFilterLabels(
                                                 m,
@@ -1905,7 +1921,7 @@ export function DashboardClient({
                                         {m.allowed_countries && (
                                             <span
                                                 className="border-border/60 bg-muted/50 text-muted-foreground inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-medium"
-                                                title={`Only items from: ${m.allowed_countries}`}
+                                                title={`Articles situés dans : ${m.allowed_countries}`}
                                             >
                                                 {getRegionFlags(
                                                     m.allowed_countries,
@@ -1987,11 +2003,11 @@ export function DashboardClient({
 
                                     <div className="border-border/60 text-muted-foreground flex flex-wrap items-center gap-x-5 gap-y-2 border-t px-4 py-3 max-sm:gap-x-3 max-sm:border-t-0 max-sm:pt-0">
                                         <div className="min-w-0">
-                                            <p className="hidden">Results</p>
+                                            <p className="hidden">Résultats</p>
                                             <p className="flex items-center gap-1.5 text-xs">
                                                 <Package className="text-muted-foreground size-3.5 max-sm:hidden" />
                                                 {m._count.items.toLocaleString()}{" "}
-                                                items found
+                                                annonces trouvées
                                             </p>
                                         </div>
                                         <div className="min-w-0">
@@ -2064,13 +2080,12 @@ export function DashboardClient({
                                                                 m.id,
                                                             ) && (
                                                                 <span className="sr-only">
-                                                                    Saving alert
-                                                                    preference.{" "}
+                                                                    Enregistrement.{" "}
                                                                 </span>
                                                             )}
                                                             {m.notifications_enabled
-                                                                ? "Alerts on"
-                                                                : "Alerts muted"}
+                                                                ? "Notifications actives"
+                                                                : "Notifications coupées"}
                                                         </p>
                                                         <p className="text-muted-foreground truncate text-[11px]">
                                                             {getMonitorNotificationChannels(
@@ -2088,11 +2103,12 @@ export function DashboardClient({
                                                         className="text-left"
                                                     >
                                                         <span className="text-foreground block text-xs font-medium">
-                                                            Set up alerts
+                                                            Régler les
+                                                            notifications
                                                         </span>
                                                         <span className="text-muted-foreground block text-[11px]">
-                                                            Discord, Telegram or
-                                                            push
+                                                            Discord, Telegram ou
+                                                            téléphone
                                                         </span>
                                                     </button>
                                                 )}
@@ -2112,10 +2128,10 @@ export function DashboardClient({
                                                         notificationToggleIds.has(
                                                             m.id,
                                                         )
-                                                            ? "Saving alert preference…"
+                                                            ? "Enregistrement…"
                                                             : m.notifications_enabled
-                                                              ? "Mute alerts"
-                                                              : "Enable alerts"
+                                                              ? "Couper les notifications"
+                                                              : "Activer les notifications"
                                                     }
                                                     checked={
                                                         m.notifications_enabled
@@ -2131,7 +2147,7 @@ export function DashboardClient({
                                                             checked,
                                                         )
                                                     }
-                                                    aria-label={`Notifications for ${m.name}`}
+                                                    aria-label={`Notifications de ${m.name}`}
                                                 />
                                             )}
                                             <button
@@ -2140,8 +2156,8 @@ export function DashboardClient({
                                                     openWebhookDialog(m)
                                                 }
                                                 className="ui-action text-muted-foreground hover:bg-accent hover:text-accent-foreground flex size-8 items-center justify-center rounded-md transition-colors"
-                                                title="Configure notifications"
-                                                aria-label={`Configure notifications for ${m.name}`}
+                                                title="Régler les notifications"
+                                                aria-label={`Régler les notifications de ${m.name}`}
                                             >
                                                 <Webhook className="size-3.5" />
                                             </button>
@@ -2199,10 +2215,10 @@ export function DashboardClient({
                                                 href={`/monitors/${m.id}`}
                                             >
                                                 <span>
-                                                    View
+                                                    Voir
                                                     <span className="max-sm:sr-only">
                                                         {" "}
-                                                        monitor
+                                                        alerte
                                                     </span>
                                                 </span>
                                                 <ArrowRight className="h-3 w-3" />
@@ -2225,13 +2241,13 @@ export function DashboardClient({
                 <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
                     <DialogHeader>
                         <DialogTitle>
-                            Bulk edit {selectedMonitorIds.length} monitor
+                            Modification groupée {selectedMonitorIds.length}{" "}
+                            alerte
                             {selectedMonitorIds.length === 1 ? "" : "s"}
                         </DialogTitle>
                         <DialogDescription>
-                            Only settings explicitly changed below will be
-                            applied. Queries, filters, regions, and proxies stay
-                            untouched.
+                            Seuls les réglages modifiés ici sont appliqués. Les
+                            recherches, filtres et pays ne changent pas.
                         </DialogDescription>
                     </DialogHeader>
 
@@ -2242,8 +2258,8 @@ export function DashboardClient({
                                     Notifications
                                 </h3>
                                 <p className="text-muted-foreground mt-1 text-xs">
-                                    Control the master alert state without
-                                    changing delivery channels.
+                                    Coupe ou active tout, sans toucher à Discord
+                                    ni Telegram.
                                 </p>
                             </div>
 
@@ -2253,11 +2269,11 @@ export function DashboardClient({
                                         htmlFor="bulk-notifications-mode"
                                         className="text-sm font-medium"
                                     >
-                                        Alert status
+                                        État des notifications
                                     </Label>
                                     <p className="text-muted-foreground mt-1 text-xs">
-                                        Muting preserves every monitor&apos;s
-                                        Discord and Telegram choices.
+                                        Couper garde les choix Discord et
+                                        Telegram de chaque alerte.
                                     </p>
                                 </div>
                                 <select
@@ -2272,22 +2288,24 @@ export function DashboardClient({
                                     className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
                                 >
                                     <option value="unchanged">
-                                        Leave unchanged
+                                        Ne pas changer
                                     </option>
                                     <option value="enable">
-                                        Unmute alerts
+                                        Réactiver les notifications
                                     </option>
-                                    <option value="disable">Mute alerts</option>
+                                    <option value="disable">
+                                        Couper les notifications
+                                    </option>
                                 </select>
                             </div>
 
                             <div className="border-border/70 border-t pt-4">
                                 <p className="text-xs font-medium">
-                                    Delivery channels
+                                    Où recevoir tes annonces
                                 </p>
                                 <p className="text-muted-foreground mt-1 text-xs">
-                                    Optional channel changes are applied
-                                    independently of the master status.
+                                    Ces choix sont indépendants de l&apos;état
+                                    général.
                                 </p>
                             </div>
 
@@ -2311,16 +2329,16 @@ export function DashboardClient({
                                         className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
                                     >
                                         <option value="unchanged">
-                                            Leave unchanged
+                                            Ne pas changer
                                         </option>
                                         <option value="enable">
-                                            Enable existing webhooks
+                                            Activer les webhooks existants
                                         </option>
                                         <option value="disable">
-                                            Disable Discord
+                                            Désactiver Discord
                                         </option>
                                         <option value="replace">
-                                            Replace webhook
+                                            Remplacer le webhook
                                         </option>
                                     </select>
                                 </div>
@@ -2344,10 +2362,12 @@ export function DashboardClient({
                                         className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
                                     >
                                         <option value="unchanged">
-                                            Leave unchanged
+                                            Ne pas changer
                                         </option>
-                                        <option value="enable">Enable</option>
-                                        <option value="disable">Disable</option>
+                                        <option value="enable">Activer</option>
+                                        <option value="disable">
+                                            Désactiver
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -2358,8 +2378,8 @@ export function DashboardClient({
                                         htmlFor="bulk-webhook-url"
                                         className="text-xs"
                                     >
-                                        Discord webhook for all selected
-                                        monitors
+                                        Webhook Discord pour toutes les alertes
+                                        choisies
                                     </Label>
                                     <SavedDiscordWebhookSelect
                                         value={bulkWebhookUrl}
@@ -2383,8 +2403,8 @@ export function DashboardClient({
                                 telegramConnection &&
                                 !telegramConnection.connected && (
                                     <p className="text-destructive text-xs">
-                                        Connect Telegram in Dashboard settings
-                                        before enabling it.
+                                        Connecte d&apos;abord Telegram dans les
+                                        réglages du tableau de bord.
                                     </p>
                                 )}
                         </div>
@@ -2396,18 +2416,18 @@ export function DashboardClient({
                                         htmlFor="bulk-apply-query-delay"
                                         className="text-sm font-semibold"
                                     >
-                                        Query delay
+                                        Délai entre deux vérifications
                                     </Label>
                                     <p className="text-muted-foreground mt-1 text-xs">
-                                        Apply one polling delay to all selected
-                                        monitors.
+                                        Le même délai pour toutes les alertes
+                                        choisies.
                                     </p>
                                 </div>
                                 <Switch
                                     id="bulk-apply-query-delay"
                                     checked={bulkApplyQueryDelay}
                                     onCheckedChange={setBulkApplyQueryDelay}
-                                    aria-label="Apply query delay"
+                                    aria-label="Appliquer ce délai"
                                 />
                             </div>
 
@@ -2417,7 +2437,7 @@ export function DashboardClient({
                                         htmlFor="bulk-query-delay"
                                         className="text-xs"
                                     >
-                                        Delay in milliseconds
+                                        Délai en millisecondes
                                     </Label>
                                     <Input
                                         id="bulk-query-delay"
@@ -2443,18 +2463,17 @@ export function DashboardClient({
                                         htmlFor="bulk-apply-quiet-hours"
                                         className="text-sm font-semibold"
                                     >
-                                        Quiet hours
+                                        Heures calmes
                                     </Label>
                                     <p className="text-muted-foreground mt-1 text-xs">
-                                        Apply the complete quiet-hours schedule
-                                        below.
+                                        Applique les horaires ci-dessous.
                                     </p>
                                 </div>
                                 <Switch
                                     id="bulk-apply-quiet-hours"
                                     checked={bulkApplyQuietHours}
                                     onCheckedChange={setBulkApplyQuietHours}
-                                    aria-label="Apply quiet hours"
+                                    aria-label="Appliquer les heures calmes"
                                 />
                             </div>
 
@@ -2466,11 +2485,11 @@ export function DashboardClient({
                                                 htmlFor="bulk-quiet-enabled"
                                                 className="text-xs font-medium"
                                             >
-                                                Enable quiet hours
+                                                Activer les heures calmes
                                             </Label>
                                             <p className="text-muted-foreground mt-1 text-xs">
-                                                Turn this off to disable the
-                                                schedule on every selection.
+                                                Décoche pour désactiver les
+                                                heures calmes partout.
                                             </p>
                                         </div>
                                         <Switch
@@ -2490,7 +2509,7 @@ export function DashboardClient({
                                                         htmlFor="bulk-quiet-start"
                                                         className="text-xs"
                                                     >
-                                                        Start
+                                                        Début
                                                     </Label>
                                                     <Input
                                                         id="bulk-quiet-start"
@@ -2511,7 +2530,7 @@ export function DashboardClient({
                                                         htmlFor="bulk-quiet-end"
                                                         className="text-xs"
                                                     >
-                                                        End
+                                                        Fin
                                                     </Label>
                                                     <Input
                                                         id="bulk-quiet-end"
@@ -2534,7 +2553,7 @@ export function DashboardClient({
                                                     htmlFor="bulk-quiet-mode"
                                                     className="text-xs"
                                                 >
-                                                    During quiet hours
+                                                    Pendant les heures calmes
                                                 </Label>
                                                 <select
                                                     id="bulk-quiet-mode"
@@ -2550,10 +2569,11 @@ export function DashboardClient({
                                                     className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
                                                 >
                                                     <option value="pause">
-                                                        Pause all checks
+                                                        Arrêter les
+                                                        vérifications
                                                     </option>
                                                     <option value="slow">
-                                                        Use a slower delay
+                                                        Vérifier moins souvent
                                                     </option>
                                                 </select>
                                             </div>
@@ -2564,8 +2584,8 @@ export function DashboardClient({
                                                         htmlFor="bulk-quiet-delay"
                                                         className="text-xs"
                                                     >
-                                                        Quiet-hours delay in
-                                                        milliseconds
+                                                        Délai des heures calmes
+                                                        en millisecondes
                                                     </Label>
                                                     <Input
                                                         id="bulk-quiet-delay"
@@ -2591,7 +2611,7 @@ export function DashboardClient({
                                                     htmlFor="bulk-quiet-timezone"
                                                     className="text-xs"
                                                 >
-                                                    Timezone
+                                                    Fuseau horaire
                                                 </Label>
                                                 <select
                                                     id="bulk-quiet-timezone"
@@ -2652,7 +2672,7 @@ export function DashboardClient({
                             disabled={isBulkSaving}
                             onClick={() => setIsBulkEditOpen(false)}
                         >
-                            Cancel
+                            Annuler
                         </Button>
                         <Button
                             type="button"
@@ -2667,7 +2687,7 @@ export function DashboardClient({
                             {isBulkSaving && (
                                 <Loader2 className="size-3.5 animate-spin" />
                             )}
-                            Apply to {selectedMonitorIds.length} monitor
+                            Appliquer à {selectedMonitorIds.length} alerte
                             {selectedMonitorIds.length === 1 ? "" : "s"}
                         </Button>
                     </DialogFooter>
@@ -2690,10 +2710,10 @@ export function DashboardClient({
                     className="h-[min(41rem,calc(100dvh-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] overflow-y-auto max-sm:p-4 sm:h-[min(34rem,calc(100dvh-2rem))] sm:max-w-2xl [@media(max-height:400px)]:block [@media(max-height:400px)]:space-y-4"
                 >
                     <DialogHeader>
-                        <DialogTitle>Dashboard settings</DialogTitle>
+                        <DialogTitle>Réglages du tableau de bord</DialogTitle>
                         <DialogDescription>
-                            These settings apply to all monitors. Changes save
-                            automatically.
+                            Ces réglages valent pour toutes tes alertes. Ils
+                            s&apos;enregistrent tout seuls.
                         </DialogDescription>
                     </DialogHeader>
 
@@ -2702,15 +2722,15 @@ export function DashboardClient({
                         className="flex min-h-0 min-w-0 flex-col [&_[role=tabpanel]]:min-h-0 [&_[role=tabpanel]]:overflow-y-auto [&_[role=tabpanel]]:overscroll-contain [&_[role=tabpanel]]:px-1 [&_[role=tabpanel]]:py-1"
                     >
                         <Tabs.List
-                            aria-label="Dashboard settings categories"
+                            aria-label="Catégories de réglages"
                             className="bg-muted mb-3 flex shrink-0 flex-wrap gap-1 rounded-xl p-1"
                         >
                             {(
                                 [
-                                    ["alerts", "Alerts", Bell],
+                                    ["alerts", "Notifications", Bell],
                                     ["telegram", "Telegram", Send],
-                                    ["push", "App push", Smartphone],
-                                    ["sellers", "Banned sellers", UserX],
+                                    ["push", "Téléphone", Smartphone],
+                                    ["sellers", "Vendeurs masqués", UserX],
                                 ] as const
                             ).map(([value, label, Icon]) => (
                                 <Tabs.Trigger
@@ -2737,23 +2757,25 @@ export function DashboardClient({
                                             htmlFor="dedupe-monitor-alerts"
                                             className="text-sm font-medium"
                                         >
-                                            Combine duplicate alerts
+                                            Regrouper les doublons
                                         </Label>
                                         <Badge
                                             variant="outline"
                                             className="bg-background text-[10px]"
                                         >
-                                            {dedupeMonitorAlerts ? "On" : "Off"}
+                                            {dedupeMonitorAlerts
+                                                ? "Activé"
+                                                : "Désactivé"}
                                         </Badge>
                                     </div>
                                     <p className="text-muted-foreground text-[12px]">
-                                        Send one Discord or Telegram alert when
-                                        multiple monitors find the same item.
+                                        Un seul message quand plusieurs alertes
+                                        trouvent la même annonce.
                                     </p>
                                 </div>
                                 <Switch
                                     id="dedupe-monitor-alerts"
-                                    aria-label="Toggle duplicate monitor alerts"
+                                    aria-label="Activer ou désactiver le regroupement des doublons"
                                     checked={dedupeMonitorAlerts}
                                     disabled={isDedupePending}
                                     onCheckedChange={handleDedupeChange}
@@ -2768,28 +2790,28 @@ export function DashboardClient({
                                                 htmlFor="market-signals"
                                                 className="text-sm font-medium"
                                             >
-                                                Market price and risk hints
+                                                Prix du marché et signaux
+                                                d&apos;arnaque
                                             </Label>
                                             <Badge
                                                 variant="outline"
                                                 className="bg-background text-[10px]"
                                             >
                                                 {marketSignalsEnabled
-                                                    ? "On"
-                                                    : "Off"}
+                                                    ? "Activé"
+                                                    : "Désactivé"}
                                             </Badge>
                                         </div>
                                         <p className="text-muted-foreground text-[12px]">
-                                            Compare new matches with similar
-                                            listings and flag ones worth a
-                                            closer look, in the feed and in
-                                            alerts. Risk hints are heuristic,
-                                            not a verdict on authenticity.
+                                            Compare chaque nouvelle annonce au
+                                            prix du marché et signale celles à
+                                            vérifier. Ce sont des indices, pas
+                                            une preuve de contrefaçon.
                                         </p>
                                     </div>
                                     <Switch
                                         id="market-signals"
-                                        aria-label="Toggle market price and risk hints"
+                                        aria-label="Activer ou désactiver les prix du marché et signaux d'arnaque"
                                         checked={marketSignalsEnabled}
                                         disabled={isMarketSignalsPending}
                                         onCheckedChange={
@@ -2802,12 +2824,11 @@ export function DashboardClient({
                             <div className="border-border/80 rounded-lg border">
                                 <div className="border-border/80 border-b p-3">
                                     <h3 className="text-sm font-medium">
-                                        Notification message style
+                                        Style des messages
                                     </h3>
                                     <p className="text-muted-foreground mt-0.5 text-[12px]">
-                                        Choose how much space item alerts use.
-                                        These settings apply to every monitor
-                                        and can be different per channel.
+                                        Choisis la taille des messages,
+                                        séparément pour Telegram et Discord.
                                     </p>
                                 </div>
                                 <div className="grid gap-3 p-3 sm:grid-cols-2">
@@ -2831,18 +2852,17 @@ export function DashboardClient({
                                             className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
                                         >
                                             <option value="rich">
-                                                Rich — image and details
+                                                Complet : photo et détails
                                             </option>
                                             <option value="compact">
-                                                Compact — small preview and
-                                                details
+                                                Compact : petite photo et
+                                                détails
                                             </option>
                                         </select>
                                         <p className="text-muted-foreground text-[11px] leading-4">
-                                            Compact requests a small preview
-                                            when Telegram supports it and keeps
-                                            size, condition, region, rating and
-                                            the item link.
+                                            Compact garde la taille,
+                                            l&apos;état, le pays, la note et le
+                                            lien.
                                         </p>
                                     </div>
 
@@ -2866,16 +2886,16 @@ export function DashboardClient({
                                             className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
                                         >
                                             <option value="rich">
-                                                Rich — gallery and details
+                                                Complet : photos et détails
                                             </option>
                                             <option value="compact">
-                                                Compact — thumbnail and details
+                                                Compact : miniature et détails
                                             </option>
                                         </select>
                                         <p className="text-muted-foreground text-[11px] leading-4">
-                                            Compact uses one clean embed with a
-                                            thumbnail and the important item and
-                                            seller details.
+                                            Compact affiche une miniature et
+                                            l&apos;essentiel sur l&apos;annonce
+                                            et le vendeur.
                                         </p>
                                     </div>
                                 </div>
@@ -2887,7 +2907,7 @@ export function DashboardClient({
                                     <div>
                                         <div className="flex items-center gap-2">
                                             <h3 className="text-sm font-medium">
-                                                Banned sellers
+                                                Vendeurs masqués
                                             </h3>
                                             <Badge
                                                 variant="outline"
@@ -2897,8 +2917,8 @@ export function DashboardClient({
                                             </Badge>
                                         </div>
                                         <p className="text-muted-foreground mt-0.5 text-[12px]">
-                                            Hidden from all your monitor feeds
-                                            and future alerts.
+                                            Tu ne vois plus leurs annonces et tu
+                                            ne reçois plus de notification.
                                         </p>
                                     </div>
                                 </div>
@@ -2912,7 +2932,7 @@ export function DashboardClient({
                                         <div className="flex items-center gap-3 p-4 text-sm">
                                             <UserX className="text-muted-foreground h-4 w-4" />
                                             <span className="text-muted-foreground">
-                                                No sellers banned.
+                                                Aucun vendeur masqué.
                                             </span>
                                         </div>
                                     ) : (
@@ -2920,7 +2940,7 @@ export function DashboardClient({
                                             {sellerBans.map((ban) => {
                                                 const label = ban.seller_login
                                                     ? `@${ban.seller_login}`
-                                                    : `Seller ${ban.seller_id}`;
+                                                    : `Vendeur ${ban.seller_id}`;
                                                 return (
                                                     <div
                                                         key={ban.seller_id}
@@ -2939,7 +2959,7 @@ export function DashboardClient({
                                                                 </span>
                                                             </div>
                                                             <p className="text-muted-foreground mt-1 text-xs">
-                                                                Banned{" "}
+                                                                Masqué le{" "}
                                                                 {formatTimestamp(
                                                                     ban.created_at,
                                                                 )}
@@ -2960,7 +2980,7 @@ export function DashboardClient({
                                                                         target="_blank"
                                                                         rel="noopener noreferrer"
                                                                     >
-                                                                        Profile
+                                                                        Profil
                                                                         <ExternalLink className="h-3.5 w-3.5" />
                                                                     </a>
                                                                 </Button>
@@ -2981,7 +3001,7 @@ export function DashboardClient({
                                                                 className="h-8 gap-1.5 border-red-200 text-red-600 hover:bg-red-50 dark:border-red-500/20 dark:text-red-400 dark:hover:bg-red-500/10"
                                                             >
                                                                 <Trash2 className="h-3.5 w-3.5" />
-                                                                Unban
+                                                                Ne plus masquer
                                                             </Button>
                                                         </div>
                                                     </div>
@@ -2999,7 +3019,7 @@ export function DashboardClient({
                             variant="outline"
                             onClick={() => setIsSettingsOpen(false)}
                         >
-                            Close
+                            Fermer
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -3010,7 +3030,7 @@ export function DashboardClient({
                     <DialogHeader>
                         <DialogTitle>Notifications</DialogTitle>
                         <DialogDescription>
-                            Configure notifications for{" "}
+                            Notifications de{" "}
                             <strong>
                                 {selectedMonitor?.name &&
                                 selectedMonitor.name.length > 50
@@ -3043,17 +3063,17 @@ export function DashboardClient({
                                             htmlFor="notifications-enabled"
                                             className="cursor-pointer text-sm font-medium"
                                         >
-                                            Master alerts
+                                            Toutes les notifications
                                         </Label>
                                         <p className="text-muted-foreground mt-0.5 text-[12px]">
                                             {!hasActiveNotificationChannel(
                                                 selectedMonitor,
                                                 hasPushDevices,
                                             )
-                                                ? "Enable a delivery channel below to use alerts."
+                                                ? "Active au moins un canal ci-dessous."
                                                 : selectedMonitor.notifications_enabled
-                                                  ? "External alerts are allowed for the active channels below."
-                                                  : "All external alerts are muted. Your channel settings are preserved."}
+                                                  ? "Les annonces sont envoyées sur les canaux actifs ci-dessous."
+                                                  : "Tout est coupé. Tes réglages sont conservés."}
                                         </p>
                                     </div>
                                 </div>
@@ -3077,7 +3097,7 @@ export function DashboardClient({
                                             checked,
                                         )
                                     }
-                                    aria-label={`Notifications for ${selectedMonitor.name}`}
+                                    aria-label={`Notifications de ${selectedMonitor.name}`}
                                 />
                             </div>
                         )}
@@ -3096,8 +3116,8 @@ export function DashboardClient({
 
                         <div className="border-border/80 bg-muted/25 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2">
                             <p className="text-muted-foreground text-[12px]">
-                                Message styles are account-wide and can be
-                                changed in Dashboard settings.
+                                Le style des messages se change dans les
+                                réglages du tableau de bord.
                             </p>
                             <div className="flex items-center gap-1.5">
                                 <Badge
@@ -3116,7 +3136,9 @@ export function DashboardClient({
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="webhook">Discord Webhook URL</Label>
+                            <Label htmlFor="webhook">
+                                Lien du webhook Discord
+                            </Label>
                             <SavedDiscordWebhookSelect
                                 key={selectedMonitor?.id}
                                 value={webhookInput}
@@ -3140,7 +3162,9 @@ export function DashboardClient({
                                     className="shrink-0 gap-2"
                                 >
                                     <Send className="h-4 w-4" />
-                                    {isTestingWebhook ? "Testing..." : "Test"}
+                                    {isTestingWebhook
+                                        ? "Test en cours…"
+                                        : "Tester"}
                                 </Button>
                             </div>
                         </div>
@@ -3152,11 +3176,11 @@ export function DashboardClient({
                                         htmlFor="active-mode"
                                         className="cursor-pointer text-sm font-medium"
                                     >
-                                        Enable Discord
+                                        Activer Discord
                                     </Label>
                                     <span className="text-muted-foreground text-[12px]">
-                                        Keep this webhook configured while
-                                        controlling the Discord channel.
+                                        Le webhook reste enregistré même si tu
+                                        désactives Discord.
                                     </span>
                                 </div>
                                 <Switch
@@ -3177,11 +3201,11 @@ export function DashboardClient({
                                         htmlFor="telegram-active-mode"
                                         className="cursor-pointer text-sm font-medium"
                                     >
-                                        Enable Telegram
+                                        Activer Telegram
                                     </Label>
                                     <span className="text-muted-foreground text-[12px]">
-                                        Send new item and monitor status
-                                        notifications to Telegram.
+                                        Reçois les nouvelles annonces sur
+                                        Telegram.
                                     </span>
                                 </div>
                                 <Switch
@@ -3219,9 +3243,9 @@ export function DashboardClient({
                                                 ),
                                                 {
                                                     success: checked
-                                                        ? "Telegram activated"
-                                                        : "Telegram deactivated",
-                                                    error: "Failed to toggle Telegram",
+                                                        ? "Telegram activé"
+                                                        : "Telegram désactivé",
+                                                    error: "Telegram n'a pas pu être modifié",
                                                 },
                                             );
                                         }
@@ -3239,12 +3263,12 @@ export function DashboardClient({
                                         htmlFor="push-active-mode"
                                         className="cursor-pointer text-sm font-medium"
                                     >
-                                        Enable app push
+                                        Activer sur mes appareils
                                     </Label>
                                     <span className="text-muted-foreground text-[12px]">
-                                        Send new item and monitor status
-                                        notifications to your devices with push
-                                        turned on.
+                                        Reçois les nouvelles annonces sur les
+                                        appareils où tu as activé les
+                                        notifications.
                                     </span>
                                 </div>
                                 <Switch
@@ -3279,9 +3303,9 @@ export function DashboardClient({
                                             ),
                                             {
                                                 success: checked
-                                                    ? "App push activated"
-                                                    : "App push deactivated",
-                                                error: "Failed to toggle app push",
+                                                    ? "Notifications sur tes appareils activées"
+                                                    : "Notifications sur tes appareils désactivées",
+                                                error: "Les notifications n'ont pas pu être modifiées",
                                             },
                                         );
                                     }}
@@ -3295,9 +3319,9 @@ export function DashboardClient({
                             variant="outline"
                             onClick={() => setIsWebhookOpen(false)}
                         >
-                            Close
+                            Fermer
                         </Button>
-                        <Button onClick={handleSaveWebhook}>Save</Button>
+                        <Button onClick={handleSaveWebhook}>Enregistrer</Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>

@@ -7,7 +7,7 @@ export function MonitorItemCount() {
 
     return (
         <span key={itemCount} className="number-pop inline-block tabular-nums">
-            {itemCount.toLocaleString()} items
+            {itemCount.toLocaleString()} annonces
         </span>
     );
 }

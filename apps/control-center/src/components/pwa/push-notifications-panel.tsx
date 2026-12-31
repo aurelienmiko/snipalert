@@ -60,9 +60,11 @@ export function PushNotificationsPanel({
     if (!state?.configured) {
         return state && !hideWhenUnavailable ? (
             <div className="border-border/80 bg-muted/25 rounded-lg border p-3">
-                <Label className="text-sm">App push</Label>
+                <Label className="text-sm">
+                    Notifications sur téléphone et ordinateur
+                </Label>
                 <p className="text-muted-foreground mt-1 text-[12px]">
-                    Push notifications are not set up on this SnipAlert instance.
+                    Les notifications ne sont pas encore disponibles.
                 </p>
             </div>
         ) : null;
@@ -81,12 +83,12 @@ export function PushNotificationsPanel({
             const next = await subscribeThisDevice(state.publicKey);
             setState({ ...state, devices: next });
             setThisEndpoint((await currentSubscription())?.endpoint ?? null);
-            toast.success("Push notifications are on for this device");
+            toast.success("Notifications activées sur cet appareil");
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Could not turn on push notifications",
+                    : "Les notifications n'ont pas pu être activées",
             );
         } finally {
             if ("Notification" in window)
@@ -101,12 +103,12 @@ export function PushNotificationsPanel({
             const next = await unsubscribeThisDevice();
             if (next) setState({ ...state, devices: next });
             setThisEndpoint(null);
-            toast.success("Push notifications are off for this device");
+            toast.success("Notifications désactivées sur cet appareil");
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Could not turn off push notifications",
+                    : "Les notifications n'ont pas pu être désactivées",
             );
         } finally {
             setBusy(null);
@@ -120,7 +122,7 @@ export function PushNotificationsPanel({
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Could not remove device",
+                    : "L'appareil n'a pas pu être retiré",
             );
         }
     };
@@ -129,12 +131,14 @@ export function PushNotificationsPanel({
         setBusy("test");
         try {
             await sendTestPush();
-            toast.success("Test sent. It should arrive in a few seconds.");
+            toast.success(
+                "Test envoyé. Il devrait arriver dans quelques secondes.",
+            );
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
-                    : "Could not send a test",
+                    : "Le test n'a pas pu être envoyé",
             );
         } finally {
             setBusy(null);
@@ -143,17 +147,19 @@ export function PushNotificationsPanel({
 
     let hint: string;
     if (thisDeviceOn) {
-        hint = "On for this device. New listings arrive as notifications.";
+        hint =
+            "Activé sur cet appareil. Les nouvelles annonces arrivent en notification.";
     } else if (support === "needs-install") {
         hint =
-            "On iPhone and iPad, add SnipAlert to your Home Screen first (Share, then Add to Home Screen) and open it from there.";
+            "Sur iPhone et iPad, ajoute d'abord SnipAlert à l'écran d'accueil (Partager, puis Sur l'écran d'accueil) et ouvre-le depuis là.";
     } else if (support === "unsupported") {
-        hint = "This browser does not support push notifications.";
+        hint = "Ce navigateur ne gère pas les notifications.";
     } else if (permission === "denied") {
         hint =
-            "Notifications are blocked for SnipAlert. Allow them in your browser or system settings, then try again.";
+            "Les notifications de SnipAlert sont bloquées. Autorise-les dans les réglages de ton appareil, puis réessaie.";
     } else {
-        hint = "Get new listings as notifications on this phone or computer.";
+        hint =
+            "Reçois les nouvelles annonces en notification sur cet appareil.";
     }
 
     return (
@@ -163,7 +169,9 @@ export function PushNotificationsPanel({
         >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
-                    <Label className="text-sm">App push</Label>
+                    <Label className="text-sm">
+                        Notifications sur téléphone et ordinateur
+                    </Label>
                     <p className="text-muted-foreground flex items-start gap-1.5 text-[12px]">
                         {thisDeviceOn && (
                             <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-500" />
@@ -181,7 +189,7 @@ export function PushNotificationsPanel({
                             className="gap-2"
                         >
                             <Send className="h-4 w-4" />
-                            {busy === "test" ? "Sending..." : "Test"}
+                            {busy === "test" ? "Envoi…" : "Tester"}
                         </Button>
                     )}
                     {thisDeviceOn ? (
@@ -191,7 +199,7 @@ export function PushNotificationsPanel({
                             onClick={turnOff}
                             disabled={busy !== null}
                         >
-                            {busy === "off" ? "Turning off..." : "Turn off"}
+                            {busy === "off" ? "Désactivation…" : "Désactiver"}
                         </Button>
                     ) : (
                         support === "supported" &&
@@ -204,7 +212,7 @@ export function PushNotificationsPanel({
                                 className="gap-2"
                             >
                                 <BellRing className="h-4 w-4" />
-                                {busy === "on" ? "Turning on..." : "Turn on"}
+                                {busy === "on" ? "Activation…" : "Activer"}
                             </Button>
                         )
                     )}
@@ -212,7 +220,10 @@ export function PushNotificationsPanel({
             </div>
 
             {devices.length > 0 && (
-                <ul className="grid gap-1.5" aria-label="Devices with push">
+                <ul
+                    className="grid gap-1.5"
+                    aria-label="Appareils avec notifications"
+                >
                     {devices.map((device) => (
                         <li
                             key={device.endpoint}
@@ -223,7 +234,7 @@ export function PushNotificationsPanel({
                                 {device.label}
                                 <span className="text-muted-foreground">
                                     {device.endpoint === thisEndpoint
-                                        ? "(this device)"
+                                        ? "(cet appareil)"
                                         : `added ${new Date(
                                               device.createdAt,
                                           ).toLocaleDateString()}`}
@@ -235,8 +246,8 @@ export function PushNotificationsPanel({
                                     variant="ghost"
                                     size="icon"
                                     className="h-7 w-7"
-                                    title={`Remove ${device.label}`}
-                                    aria-label={`Remove ${device.label}`}
+                                    title={`Retirer ${device.label}`}
+                                    aria-label={`Retirer ${device.label}`}
                                     onClick={() => remove(device.endpoint)}
                                 >
                                     <X className="h-3.5 w-3.5" />

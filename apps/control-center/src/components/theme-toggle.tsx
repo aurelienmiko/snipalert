@@ -24,8 +24,8 @@ export function ThemeToggle({ className, compact = false }: ThemeToggleProps) {
                     : "h-9 w-full justify-between rounded-xl px-3",
                 className,
             )}
-            aria-label="Toggle color theme"
-            title="Toggle color theme"
+            aria-label="Changer de thème"
+            title="Changer de thème"
         >
             <span className="flex items-center gap-2">
                 <SunMedium
@@ -38,8 +38,8 @@ export function ThemeToggle({ className, compact = false }: ThemeToggleProps) {
                 />
                 {!compact && (
                     <span className="text-xs font-medium">
-                        <span className="dark:hidden">Light Mode</span>
-                        <span className="hidden dark:inline">Dark Mode</span>
+                        <span className="dark:hidden">Thème clair</span>
+                        <span className="hidden dark:inline">Thème sombre</span>
                     </span>
                 )}
             </span>

@@ -156,7 +156,7 @@ export function CategoryPicker({
                                     ? "border-primary bg-primary text-primary-foreground"
                                     : "border-border bg-background hover:border-primary/40 text-transparent",
                             )}
-                            aria-label={`Toggle ${node.label}`}
+                            aria-label={`Choisir ${node.label}`}
                         >
                             <Check className="h-3 w-3" />
                         </button>
@@ -168,8 +168,8 @@ export function CategoryPicker({
                                 className="text-muted-foreground hover:bg-background hover:text-foreground flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors"
                                 aria-label={
                                     isExpanded
-                                        ? `Collapse ${node.label}`
-                                        : `Expand ${node.label}`
+                                        ? `Replier ${node.label}`
+                                        : `Déplier ${node.label}`
                                 }
                             >
                                 <ChevronRight
@@ -224,15 +224,15 @@ export function CategoryPicker({
                     <div className="flex items-center justify-between gap-3">
                         <div>
                             <div className="text-foreground text-[13px] font-semibold">
-                                Vinted Categories
+                                Catégories Vinted
                             </div>
                             <div className="text-muted-foreground text-[11px]">
-                                Drill down through the full{" "}
-                                {region.toUpperCase()} category tree.
+                                Ouvre les catégories {region.toUpperCase()} pour
+                                affiner ton choix.
                             </div>
                         </div>
                         <div className="border-border/80 bg-background text-muted-foreground rounded-full border px-2.5 py-1 text-[11px] font-medium">
-                            {selected.length} selected
+                            {selected.length} sélectionnées
                         </div>
                     </div>
                 </div>
@@ -257,7 +257,7 @@ export function CategoryPicker({
                                         )
                                     }
                                     className="text-muted-foreground hover:bg-background hover:text-foreground rounded-full p-0.5 transition-colors"
-                                    aria-label={`Remove ${item.label}`}
+                                    aria-label={`Retirer ${item.label}`}
                                 >
                                     <X className="h-3 w-3" />
                                 </button>
@@ -270,13 +270,13 @@ export function CategoryPicker({
                     {loading ? (
                         <div className="text-muted-foreground flex items-center gap-2 px-4 py-6 text-[13px]">
                             <Loader2 className="h-4 w-4 animate-spin" />
-                            Loading categories...
+                            Chargement des catégories…
                         </div>
                     ) : categories.length > 0 ? (
                         <div>{renderTree(categories)}</div>
                     ) : (
                         <div className="text-muted-foreground px-4 py-6 text-[13px]">
-                            No categories available for this region.
+                            Aucune catégorie disponible pour ce pays.
                         </div>
                     )}
                 </div>

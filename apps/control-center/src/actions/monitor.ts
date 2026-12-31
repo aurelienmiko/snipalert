@@ -1375,27 +1375,27 @@ export async function testDiscordWebhook(url: string) {
 
     try {
         const payload = {
-            username: "SnipAlert Monitor",
+            username: "SnipAlert",
             avatar_url:
                 "https://cdn-icons-png.flaticon.com/512/8266/8266540.png",
             embeds: [
                 {
                     author: {
-                        name: "SnipAlert notification test",
+                        name: "Test de notification SnipAlert",
                     },
-                    title: "Discord webhook connected",
+                    title: "Webhook Discord connecté",
                     description:
-                        "New matches will arrive here with the listing image, price, size, condition, seller details, and direct links.",
+                        "Les nouvelles annonces arriveront ici avec la photo, le prix, la taille, l'état, le vendeur et le lien direct.",
                     color: 0x007782,
                     fields: [
                         {
-                            name: "Delivery",
+                            name: "Envoi",
                             value: "**Ready**",
                             inline: true,
                         },
                         {
-                            name: "Content",
-                            value: "Structured item cards",
+                            name: "Contenu",
+                            value: "Fiches d'annonce",
                             inline: true,
                         },
                     ],
@@ -1425,7 +1425,7 @@ export async function testDiscordWebhook(url: string) {
             error:
                 error instanceof Error
                     ? error.message
-                    : "Failed to send webhook",
+                    : "Le message n'a pas pu être envoyé",
         };
     }
 }

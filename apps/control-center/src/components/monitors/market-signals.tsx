@@ -35,10 +35,10 @@ export function MarketSignals({ item }: { item: MarketSignalFields }) {
             ? TrendingDown
             : TrendingUp;
     const label = comparison
-        ? `${comparison.label}${hasRisk ? " · check first" : ""}`
+        ? `${comparison.label}${hasRisk ? " · à vérifier" : ""}`
         : risks.length === 1
           ? riskSignalLabel(risks[0])
-          : `${risks.length} risk hints`;
+          : `${risks.length} signaux d'arnaque`;
 
     return (
         <Popover.Root>
@@ -62,7 +62,7 @@ export function MarketSignals({ item }: { item: MarketSignalFields }) {
             <Popover.Portal>
                 <Popover.Content
                     data-testid="market-evidence"
-                    aria-label="Market price details"
+                    aria-label="Détail du prix du marché"
                     align="start"
                     sideOffset={6}
                     collisionPadding={12}

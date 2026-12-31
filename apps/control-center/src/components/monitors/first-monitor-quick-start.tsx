@@ -191,9 +191,9 @@ export function FirstMonitorQuickStart({
                         </DialogTitle>
                         <DialogDescription className="max-w-2xl leading-6">
                             Choose a popular search. We configure it with
-                            SnipAlert&apos;s Free Proxy Pool — you can edit every
-                            detail later. The demo runs for 30 minutes and can
-                            be extended at any time.
+                            SnipAlert&apos;s Free Proxy Pool — you can edit
+                            every detail later. The demo runs for 30 minutes and
+                            can be extended at any time.
                         </DialogDescription>
                     </DialogHeader>
                 </div>

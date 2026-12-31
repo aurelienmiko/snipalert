@@ -62,14 +62,14 @@ test("the United States is a monitor region on vinted.com priced in USD", () => 
     const region = REGIONS.find((candidate) => candidate.code === "us");
     assert.deepEqual(region, {
         code: "us",
-        label: "United States",
+        label: "États-Unis",
         flag: "🇺🇸",
         domain: "vinted.com",
         currencyCode: "USD",
     });
     assert.equal(getRegionDomain("us"), "vinted.com");
     assert.equal(getRegionCurrencyCode("us"), "USD");
-    assert.equal(getRegionLabel("us"), "🇺🇸 United States");
+    assert.equal(getRegionLabel("us"), "🇺🇸 États-Unis");
     assert.deepEqual(getRegionFlags("de,us"), ["🇩🇪", "🇺🇸"]);
     assert.equal(getStatusLocaleForRegion("us"), "en");
 });

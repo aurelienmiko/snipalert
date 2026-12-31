@@ -20,7 +20,7 @@ function DeleteButton() {
     const { pending } = useFormStatus();
     return (
         <Button type="submit" variant="destructive" disabled={pending}>
-            {pending ? "Deleting…" : "Delete monitor"}
+            {pending ? "Suppression…" : "Supprimer l'alerte"}
         </Button>
     );
 }
@@ -40,9 +40,9 @@ export function MonitorActionsMenu({
     async function copyId() {
         try {
             await navigator.clipboard.writeText(String(monitorId));
-            toast.success("Monitor ID copied");
+            toast.success("Numéro de l'alerte copié");
         } catch {
-            toast.error(`Couldn’t copy monitor ID ${monitorId}`);
+            toast.error(`Le numéro ${monitorId} n'a pas pu être copié`);
         }
     }
 
@@ -54,7 +54,7 @@ export function MonitorActionsMenu({
                         ref={trigger}
                         variant="ghost"
                         size="icon-sm"
-                        aria-label="More monitor actions"
+                        aria-label="Plus d'actions"
                     >
                         <Ellipsis className="size-4" />
                     </Button>
@@ -74,7 +74,7 @@ export function MonitorActionsMenu({
                             className="data-[highlighted]:bg-accent flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm outline-none"
                         >
                             <Copy className="size-3.5" />
-                            Copy ID
+                            Copier le numéro
                             <span className="text-muted-foreground ml-auto pl-2 text-xs tabular-nums">
                                 {monitorId}
                             </span>
@@ -85,7 +85,7 @@ export function MonitorActionsMenu({
                             className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-red-600 outline-none data-[highlighted]:bg-red-500/10 dark:text-red-400"
                         >
                             <Trash2 className="size-3.5" />
-                            Delete monitor
+                            Supprimer l&apos;alerte
                         </DropdownMenu.Item>
                     </DropdownMenu.Content>
                 </DropdownMenu.Portal>
@@ -99,17 +99,17 @@ export function MonitorActionsMenu({
                 }}
             >
                 <DialogHeader>
-                    <DialogTitle>Delete monitor?</DialogTitle>
+                    <DialogTitle>Supprimer cette alerte ?</DialogTitle>
                     <DialogDescription className="[overflow-wrap:anywhere]">
-                        This will permanently delete “{monitorName}” and its
-                        saved items.
+                        L&apos;alerte « {monitorName} » et ses annonces
+                        enregistrées seront supprimées définitivement.
                     </DialogDescription>
                 </DialogHeader>
                 <form action={deleteAction}>
                     <DialogFooter>
                         <DialogClose asChild>
                             <Button type="button" variant="outline">
-                                Cancel
+                                Annuler
                             </Button>
                         </DialogClose>
                         <DeleteButton />

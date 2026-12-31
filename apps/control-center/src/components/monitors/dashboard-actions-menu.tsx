@@ -37,7 +37,7 @@ export function DashboardActionsMenu({
                     type="button"
                     variant="outline"
                     size="icon-sm"
-                    aria-label="Monitor actions"
+                    aria-label="Actions sur les alertes"
                     className="sm:hidden"
                 >
                     <Ellipsis className="size-4" />
@@ -65,7 +65,7 @@ export function DashboardActionsMenu({
                             className={itemClassName}
                         >
                             <PlayCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
-                            Start all
+                            Tout démarrer
                         </DropdownMenu.Item>
                     )}
                     {onStopAll && (
@@ -74,7 +74,7 @@ export function DashboardActionsMenu({
                             className={itemClassName}
                         >
                             <StopCircle className="size-4 text-red-600 dark:text-red-400" />
-                            Stop all
+                            Tout arrêter
                         </DropdownMenu.Item>
                     )}
                     {onSelectMonitors && (
@@ -83,7 +83,7 @@ export function DashboardActionsMenu({
                             className={itemClassName}
                         >
                             <ListChecks className="text-muted-foreground size-4" />
-                            Select monitors
+                            Sélectionner des alertes
                         </DropdownMenu.Item>
                     )}
                     {(onStartAll || onStopAll || onSelectMonitors) && (
@@ -96,7 +96,7 @@ export function DashboardActionsMenu({
                         className={itemClassName}
                     >
                         <Settings className="text-muted-foreground size-4" />
-                        Dashboard settings
+                        Réglages du tableau de bord
                     </DropdownMenu.Item>
                 </DropdownMenu.Content>
             </DropdownMenu.Portal>

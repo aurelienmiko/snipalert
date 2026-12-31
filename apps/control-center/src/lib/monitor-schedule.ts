@@ -113,6 +113,6 @@ export function minuteOfDayToTime(value: number) {
 
 export function formatQuietHours(settings: QuietHoursSettings) {
     const window = `${minuteOfDayToTime(settings.startMinute)}–${minuteOfDayToTime(settings.endMinute)}`;
-    if (settings.mode === "pause") return `Paused ${window}`;
-    return `Slowed to ${formatQueryDelay(settings.delayMs)} ${window}`;
+    if (settings.mode === "pause") return `En pause ${window}`;
+    return `Ralentie à ${formatQueryDelay(settings.delayMs)} ${window}`;
 }

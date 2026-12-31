@@ -23,9 +23,9 @@ const estimate = {
 
 test("describes an estimate and trusts the stored verdict", () => {
     const comparison = marketComparison(estimate);
-    assert.equal(comparison?.label, "40% below market");
+    assert.equal(comparison?.label, "40 % sous le marché");
     assert.equal(comparison?.isDeal, true);
-    assert.match(comparison?.detail ?? "", /Based on 14 listings/);
+    assert.match(comparison?.detail ?? "", /Calculé sur 14 annonces/);
     assert.equal(
         marketComparison({ ...estimate, market_deal: false })?.isDeal,
         false,
@@ -40,7 +40,7 @@ test("shows only a range when the exact product is unknown", () => {
         ...estimate,
         market_confidence: "medium",
     });
-    assert.match(rough?.label ?? "", /^Similar: .*42.*60/);
+    assert.match(rough?.label ?? "", /^Similaires : .*42.*60/);
     assert.equal(rough?.isDeal, false);
     assert.doesNotMatch(rough?.label ?? "", /%/);
 });

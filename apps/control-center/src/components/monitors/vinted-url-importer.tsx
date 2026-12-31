@@ -53,7 +53,7 @@ export function VintedUrlImporter({
                       `${result.value.preservedParameterNames.length} additional ${
                           result.value.preservedParameterNames.length === 1
                               ? "filter"
-                              : "filters"
+                              : "filtres"
                       } preserved`,
                   ]
                 : []),
@@ -117,18 +117,16 @@ export function VintedUrlImporter({
                         htmlFor={inputId}
                         className="text-[13px] font-semibold"
                     >
-                        Import Vinted search
+                        Importer une recherche Vinted
                     </Label>
                     <p className="text-muted-foreground mt-0.5 text-[12px] leading-5">
                         {compact ? (
-                            "Import your Vinted catalog filters, then adjust them below."
+                            "Récupère les filtres d'une recherche Vinted, puis ajuste-les."
                         ) : (
                             <>
-                                Paste a Vinted catalog URL to replace the
-                                region, search, price, category, brand, color,
-                                condition, size, and platform filters below.
-                                Additional safe Vinted filters are retained
-                                automatically.
+                                Colle le lien d&apos;une recherche Vinted : il
+                                remplace le pays, les mots-clés et tous les
+                                filtres ci-dessous.
                             </>
                         )}
                     </p>
@@ -149,7 +147,7 @@ export function VintedUrlImporter({
                         if (summary) setSummary("");
                     }}
                     onKeyDown={handleKeyDown}
-                    placeholder="https://www.vinted.de/catalog?"
+                    placeholder="https://www.vinted.fr/catalog?"
                     aria-invalid={Boolean(error)}
                     aria-describedby={`${inputId}-help`}
                     className={cn("min-w-0 flex-1", compact && "h-8")}
@@ -163,7 +161,7 @@ export function VintedUrlImporter({
                     data-testid="import-vinted-url"
                 >
                     <WandSparkles className="size-4" />
-                    Import filters
+                    Importer les filtres
                 </Button>
             </div>
 
@@ -183,8 +181,8 @@ export function VintedUrlImporter({
                     </p>
                 ) : (
                     <p className="text-muted-foreground text-[11px]">
-                        Alerts, proxy settings, seller quality, anti-keywords,
-                        and strict item locations stay unchanged.
+                        Tes notifications, les mots à exclure, la note du
+                        vendeur et le pays de l&apos;article ne changent pas.
                     </p>
                 )}
             </div>
@@ -196,7 +194,7 @@ export function VintedUrlImporter({
                 >
                     <div className="min-w-0">
                         <p className="text-foreground text-[11px] font-semibold">
-                            Additional Vinted filters
+                            Autres filtres Vinted
                         </p>
                         <code className="text-muted-foreground mt-0.5 block text-[10px] break-all">
                             {extraParamsDisplay}
@@ -206,8 +204,8 @@ export function VintedUrlImporter({
                         type="button"
                         onClick={onClearExtraParams}
                         className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-7 shrink-0 items-center justify-center rounded-md transition-colors"
-                        aria-label="Remove additional Vinted filters"
-                        title="Remove additional filters"
+                        aria-label="Retirer les autres filtres Vinted"
+                        title="Retirer les autres filtres"
                     >
                         <X className="size-3.5" />
                     </button>

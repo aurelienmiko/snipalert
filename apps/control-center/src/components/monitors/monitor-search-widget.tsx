@@ -26,27 +26,27 @@ export function MonitorSearchWidget({
     children: ReactNode;
 }) {
     return (
-        <section aria-label="Find monitors" className="space-y-3">
+        <section aria-label="Chercher une alerte" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <SearchField
                     value={query}
                     onChange={onQueryChange}
-                    label="Search monitors"
-                    clearLabel="Clear monitor search"
-                    closeLabel="Close monitor search"
-                    placeholder="Search by name, query or region"
+                    label="Chercher une alerte"
+                    clearLabel="Effacer la recherche"
+                    closeLabel="Fermer la recherche"
+                    placeholder="Nom, mot-clé ou pays"
                     className="md:max-w-md md:flex-1"
                 />
                 <div
                     role="group"
-                    aria-label="Filter monitors by status"
+                    aria-label="Filtrer les alertes par état"
                     className="border-border/60 bg-card flex flex-wrap gap-0.5 rounded-lg border p-0.5 max-md:grow md:shrink-0"
                 >
                     {(
                         [
-                            ["all", "All", totalCount],
+                            ["all", "Toutes", totalCount],
                             ["active", "Active", activeCount],
-                            ["paused", "Paused", pausedCount],
+                            ["paused", "En pause", pausedCount],
                         ] as const
                     ).map(([value, label, count]) => (
                         <button

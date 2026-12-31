@@ -93,7 +93,7 @@ export function AntiKeywordInput({
                     onKeyDown={handleKeyDown}
                     onPaste={handlePaste}
                     maxLength={MAX_MONITOR_ANTI_KEYWORD_LENGTH}
-                    placeholder="e.g. damaged, fake, replica"
+                    placeholder="ex. cassé, pièces, copie"
                     className="flex-1"
                 />
                 <Button
@@ -102,8 +102,8 @@ export function AntiKeywordInput({
                     size="icon"
                     onClick={() => addKeywords(draft)}
                     disabled={!draft.trim()}
-                    title="Add anti keyword"
-                    aria-label="Add anti keyword"
+                    title="Ajouter un mot à exclure"
+                    aria-label="Ajouter un mot à exclure"
                 >
                     <Plus className="h-4 w-4" />
                 </Button>
@@ -113,9 +113,9 @@ export function AntiKeywordInput({
                     exceedsLimit ? "text-destructive" : "text-muted-foreground"
                 }`}
             >
-                {keywords.length} / {MAX_MONITOR_ANTI_KEYWORDS_COUNT} anti
-                keywords · {serialized.length} /{" "}
-                {MAX_MONITOR_ANTI_KEYWORDS_LENGTH} characters
+                {keywords.length} / {MAX_MONITOR_ANTI_KEYWORDS_COUNT} mots
+                exclus · {serialized.length} /{" "}
+                {MAX_MONITOR_ANTI_KEYWORDS_LENGTH} caractères
             </p>
             {keywords.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
@@ -130,8 +130,8 @@ export function AntiKeywordInput({
                                 type="button"
                                 onClick={() => removeKeyword(keyword)}
                                 className="text-muted-foreground hover:text-foreground inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors"
-                                aria-label={`Remove ${keyword}`}
-                                title={`Remove ${keyword}`}
+                                aria-label={`Retirer ${keyword}`}
+                                title={`Retirer ${keyword}`}
                             >
                                 <X className="h-3 w-3" />
                             </button>

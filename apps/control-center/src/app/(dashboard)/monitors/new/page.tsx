@@ -118,7 +118,7 @@ export default function NewMonitorPage() {
     const [selectedStatuses, setSelectedStatuses] = useState<string[]>([]);
     const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
     const [vintedExtraParams, setVintedExtraParams] = useState("");
-    const [selectedRegion, setSelectedRegion] = useState<string>("de");
+    const [selectedRegion, setSelectedRegion] = useState<string>("fr");
     const [selectedAllowedCountries, setSelectedAllowedCountries] = useState<
         string[]
     >([]);
@@ -239,11 +239,11 @@ export default function NewMonitorPage() {
             setName(
                 (current) =>
                     current ||
-                    `${parsed.value.query || "Vinted catalog"} ${parsed.value.region.toUpperCase()}`,
+                    `${parsed.value.query || "Recherche Vinted"} ${parsed.value.region.toUpperCase()}`,
             );
             setPresetsOpen(false);
             toast.success(
-                "Vinted search imported. Review the settings before creating.",
+                "Recherche Vinted importée. Vérifie les réglages avant de créer l'alerte.",
             );
         }, 0);
         return () => window.clearTimeout(timer);
@@ -262,7 +262,7 @@ export default function NewMonitorPage() {
 
     const handleTestWebhook = async () => {
         if (!webhookUrl) {
-            toast.error("Please enter a webhook URL first");
+            toast.error("Colle d'abord l'adresse du webhook");
             return;
         }
         setIsTestingWebhook(true);
@@ -272,7 +272,7 @@ export default function NewMonitorPage() {
         if (result.error) {
             toast.error(result.error);
         } else {
-            toast.success("Test webhook sent successfully!");
+            toast.success("Message de test envoyé !");
         }
     };
 
@@ -300,9 +300,9 @@ export default function NewMonitorPage() {
     const handleCopyPreviewUrl = async () => {
         try {
             await navigator.clipboard.writeText(previewUrl);
-            toast.success("Preview URL copied");
+            toast.success("Lien copié");
         } catch {
-            toast.error("Failed to copy preview URL");
+            toast.error("Le lien n'a pas pu être copié");
         }
     };
 
@@ -318,21 +318,21 @@ export default function NewMonitorPage() {
 
         try {
             await toast.promise(createPromise, {
-                loading: "Creating monitor...",
+                loading: "Création de l'alerte…",
                 success: (result) =>
                     result.rewardNotice
                         ? `${result.rewardNotice.title}: ${result.rewardNotice.message}`
                         : result.started
-                          ? "Monitor created"
+                          ? "Alerte créée"
                           : result.pauseReason === "own-proxy-limit"
-                            ? "Monitor saved paused because your own proxy monitor limit is reached."
+                            ? "Alerte enregistrée en pause : tu as atteint ta limite avec tes propres proxies."
                             : result.pauseReason === "free-proxy-limit"
-                              ? "Monitor saved paused because your Free Proxy Pool monitor limit is reached"
-                              : "Monitor saved paused because your active monitor limit is reached",
+                              ? "Alerte enregistrée en pause : tu as atteint ta limite avec les proxies gratuits"
+                              : "Alerte enregistrée en pause : tu as atteint le nombre d'alertes actives de ton abonnement",
                 error: (error) =>
                     error instanceof Error
                         ? error.message
-                        : "Failed to create monitor",
+                        : "L'alerte n'a pas pu être créée",
             });
 
             const result = await createPromise;
@@ -344,7 +344,7 @@ export default function NewMonitorPage() {
             setCreateError(
                 error instanceof Error
                     ? error.message
-                    : "Monitor could not be created. Review your settings and try again.",
+                    : "L'alerte n'a pas pu être créée. Vérifie tes réglages et réessaie.",
             );
         }
     };
@@ -378,7 +378,7 @@ export default function NewMonitorPage() {
         let cancelled = false;
         Promise.all([
             fetch("/api/proxy-groups").then((res) => {
-                if (!res.ok) throw new Error("Proxy settings unavailable");
+                if (!res.ok) throw new Error("Réglages de proxy indisponibles");
                 return res.json();
             }),
             fetch("/api/telegram/connection")
@@ -476,30 +476,31 @@ export default function NewMonitorPage() {
     const notificationChannelCount =
         Number(Boolean(webhookUrl)) + Number(telegramEnabled);
     const selectedProxySummary = loading
-        ? "Loading"
+        ? "Chargement"
         : selectedProxyGroup === "free"
-          ? "Free pool"
+          ? "Proxies gratuits"
           : selectedProxyGroup === "server"
-            ? "Server"
+            ? "Serveur"
             : (proxyGroups.find(
                   (group) => String(group.id) === selectedProxyGroup,
-              )?.name ?? "Select source");
+              )?.name ?? "Choisir");
 
     if (maintenance.enabled) {
         return (
             <div className="mx-auto max-w-4xl space-y-4">
                 <div className="flex items-center gap-3">
                     <Button asChild variant="outline" size="icon-sm">
-                        <Link href="/dashboard" aria-label="Back to monitors">
+                        <Link href="/dashboard" aria-label="Retour aux alertes">
                             <ArrowLeft aria-hidden="true" className="size-4" />
                         </Link>
                     </Button>
                     <div>
                         <h1 className="text-2xl font-semibold tracking-tight">
-                            Create Monitor
+                            Créer une alerte
                         </h1>
                         <p className="text-muted-foreground mt-0.5 text-sm">
-                            Choose your Vinted search, filters and item alerts.
+                            Choisis ta recherche, tes filtres et tes
+                            notifications.
                         </p>
                     </div>
                 </div>
@@ -515,17 +516,18 @@ export default function NewMonitorPage() {
                             </span>
                             <div>
                                 <h2 className="text-base font-semibold">
-                                    Monitor creation is temporarily unavailable
+                                    La création d&apos;alertes est momentanément
+                                    indisponible
                                 </h2>
                                 <p className="text-muted-foreground mt-1 max-w-2xl text-sm leading-6">
-                                    SnipAlert is currently under maintenance.
-                                    New monitors cannot be created until
-                                    maintenance is complete.
+                                    SnipAlert est en maintenance. Tu pourras
+                                    créer une alerte dès qu&apos;elle sera
+                                    terminée.
                                 </p>
                             </div>
                         </div>
                         <Button asChild variant="outline" className="shrink-0">
-                            <Link href="/dashboard">Back to monitors</Link>
+                            <Link href="/dashboard">Retour aux alertes</Link>
                         </Button>
                     </CardContent>
                 </Card>
@@ -537,21 +539,21 @@ export default function NewMonitorPage() {
         <div className="mx-auto max-w-4xl space-y-4">
             <div className="flex items-center gap-3">
                 <Button asChild variant="outline" size="icon-sm">
-                    <Link href="/dashboard" aria-label="Back to monitors">
+                    <Link href="/dashboard" aria-label="Retour aux alertes">
                         <ArrowLeft aria-hidden="true" className="size-4" />
                     </Link>
                 </Button>
                 <div>
                     <h1 className="text-2xl font-semibold tracking-tight">
-                        Create Monitor
+                        Créer une alerte
                     </h1>
                     <p className="text-muted-foreground mt-0.5 text-sm">
-                        Choose your Vinted search, filters and item alerts.
+                        Choisis ta recherche, tes filtres et tes notifications.
                     </p>
                 </div>
             </div>
 
-            <MonitorSectionNav />
+            <MonitorSectionNav showProxies={userRole === "admin"} />
 
             {settingsLoadFailed && (
                 <div
@@ -559,8 +561,8 @@ export default function NewMonitorPage() {
                     className="border-destructive/25 bg-destructive/5 flex flex-wrap items-center gap-3 rounded-lg border px-3 py-2 text-sm"
                 >
                     <p className="min-w-0 flex-1">
-                        Proxy settings couldn’t be loaded. Try again before
-                        creating a monitor.
+                        Les réglages n&apos;ont pas pu être chargés. Réessaie
+                        avant de créer une alerte.
                     </p>
                     <Button
                         type="button"
@@ -572,7 +574,7 @@ export default function NewMonitorPage() {
                             setLoadAttempt((attempt) => attempt + 1);
                         }}
                     >
-                        {loading ? "Retrying…" : "Retry"}
+                        {loading ? "Nouvel essai…" : "Réessayer"}
                     </Button>
                 </div>
             )}
@@ -613,11 +615,11 @@ export default function NewMonitorPage() {
                                     </span>
                                     <div className="min-w-0">
                                         <p className="text-xs font-semibold">
-                                            Quick presets
+                                            Modèles prêts à l&apos;emploi
                                         </p>
                                         <p className="text-muted-foreground truncate text-[11px]">
-                                            Fill the filters instantly, then
-                                            tweak anything below.
+                                            Remplis les filtres en un clic, puis
+                                            ajuste ce que tu veux.
                                         </p>
                                     </div>
                                 </div>
@@ -643,7 +645,7 @@ export default function NewMonitorPage() {
                                             className="h-7 gap-1 px-2 text-xs"
                                             onClick={handleClearPreset}
                                         >
-                                            <X className="size-3" /> Clear
+                                            <X className="size-3" /> Effacer
                                         </Button>
                                     </div>
                                 )}
@@ -669,19 +671,19 @@ export default function NewMonitorPage() {
                         <FormSection
                             compact
                             id="monitor-basics"
-                            title="Basics"
-                            description="Name, keywords, polling delay, and target Vinted region."
+                            title="L'essentiel"
+                            description="Nom, mots-clés et pays Vinted."
                             icon={Settings2}
                             summary={selectedRegion.toUpperCase()}
                         >
                             <div className="space-y-2">
                                 <Label htmlFor="name" className="text-[13px]">
-                                    Monitor Name
+                                    Nom de l&apos;alerte
                                 </Label>
                                 <Input
                                     name="name"
                                     id="name"
-                                    placeholder="e.g. Nike Jackets DE"
+                                    placeholder="ex. iPhone 13 128 Go"
                                     value={name}
                                     onChange={(event) =>
                                         setName(event.target.value)
@@ -689,8 +691,8 @@ export default function NewMonitorPage() {
                                     required
                                 />
                                 <p className="text-muted-foreground text-[12px]">
-                                    Internal name for this monitor in the
-                                    dashboard and notifications.
+                                    Il apparaît sur ton tableau de bord et dans
+                                    tes notifications.
                                 </p>
                             </div>
 
@@ -708,15 +710,15 @@ export default function NewMonitorPage() {
                                         htmlFor="query"
                                         className="text-[13px]"
                                     >
-                                        Search Queries{" "}
+                                        Mots-clés{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <Input
                                         name="query"
                                         id="query"
-                                        placeholder="e.g. ps1, playstation 1, ps one"
+                                        placeholder="ex. ps1, playstation 1, ps one"
                                         value={query}
                                         maxLength={MAX_MONITOR_QUERY_LENGTH}
                                         onChange={(event) =>
@@ -724,9 +726,9 @@ export default function NewMonitorPage() {
                                         }
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        Separate alternative searches with
-                                        commas. SnipAlert rotates them without
-                                        increasing the polling rate
+                                        Sépare plusieurs recherches par des
+                                        virgules. SnipAlert les vérifie à tour
+                                        de rôle
                                         {queryAlternativeCount > 1
                                             ? ` (${queryAlternativeCount} searches)`
                                             : ""}
@@ -737,7 +739,7 @@ export default function NewMonitorPage() {
 
                             <ActiveFilterField
                                 active={titleOnly}
-                                summary="Titles only"
+                                summary="Titres seulement"
                                 testId="title-only-filter-field"
                             >
                                 <div className="space-y-2">
@@ -752,11 +754,12 @@ export default function NewMonitorPage() {
                                                 htmlFor="title-only-switch"
                                                 className="text-[13px]"
                                             >
-                                                Match title only
+                                                Chercher dans le titre seulement
                                             </Label>
                                             <p className="text-muted-foreground text-[12px]">
-                                                Skip items whose search terms
-                                                only appear in the description.
+                                                Ignore les annonces où tes
+                                                mots-clés n&apos;apparaissent
+                                                que dans la description.
                                             </p>
                                         </div>
                                         <Switch
@@ -772,7 +775,7 @@ export default function NewMonitorPage() {
                                 active={antiKeywordCount > 0}
                                 summary={formatFilterCount(
                                     antiKeywordCount,
-                                    "anti keyword",
+                                    "mot exclu",
                                 )}
                                 testId="anti-keywords-filter-field"
                             >
@@ -781,9 +784,9 @@ export default function NewMonitorPage() {
                                         htmlFor="anti_keywords"
                                         className="text-[13px]"
                                     >
-                                        Anti Keywords{" "}
+                                        Mots à exclure{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <AntiKeywordInput
@@ -799,10 +802,9 @@ export default function NewMonitorPage() {
                                         onCountChange={setAntiKeywordCount}
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        New items matching any anti keyword in
-                                        title or description will be skipped.
-                                        Duplicate entries are removed
-                                        automatically.
+                                        Les annonces qui contiennent un de ces
+                                        mots dans le titre ou la description
+                                        sont ignorées.
                                     </p>
                                 </div>
                             </ActiveFilterField>
@@ -813,7 +815,7 @@ export default function NewMonitorPage() {
                                         htmlFor="query_delay_ms"
                                         className="text-[13px]"
                                     >
-                                        Query Delay
+                                        Délai entre deux vérifications
                                     </Label>
                                     <Input
                                         type="number"
@@ -828,9 +830,8 @@ export default function NewMonitorPage() {
                                         required
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        Time between Vinted catalog checks in
-                                        milliseconds. Between Min.{" "}
-                                        {MIN_QUERY_DELAY_MS} ms. - Max.{" "}
+                                        En millisecondes. Minimum{" "}
+                                        {MIN_QUERY_DELAY_MS} ms, maximum{" "}
                                         {MAX_QUERY_DELAY_MS} ms.
                                     </p>
                                 </div>
@@ -843,9 +844,7 @@ export default function NewMonitorPage() {
                             )}
 
                             <div className="space-y-2">
-                                <Label className="text-[13px]">
-                                    Country / Region
-                                </Label>
+                                <Label className="text-[13px]">Pays</Label>
                                 <RegionPicker
                                     selected={selectedRegion}
                                     onChange={handleRegionChange}
@@ -856,8 +855,7 @@ export default function NewMonitorPage() {
                                     value={selectedRegion}
                                 />
                                 <p className="text-muted-foreground text-[12px]">
-                                    Select which Vinted country to monitor.
-                                    Default is Germany (vinted.de).
+                                    Le site Vinted à surveiller.
                                 </p>
                             </div>
                         </FormSection>
@@ -865,14 +863,14 @@ export default function NewMonitorPage() {
                         <FormSection
                             compact
                             id="monitor-filters"
-                            title="Filters"
-                            description="Optional item filters for narrowing the catalog results."
+                            title="Filtres"
+                            description="Pour ne recevoir que les annonces qui t'intéressent."
                             defaultOpen={false}
                             icon={SlidersHorizontal}
                             summary={
                                 activeFilterCount > 0
                                     ? `${activeFilterCount} active`
-                                    : "Optional"
+                                    : "Facultatif"
                             }
                         >
                             <ActiveFilterField
@@ -886,9 +884,9 @@ export default function NewMonitorPage() {
                             >
                                 <div className="space-y-2">
                                     <Label className="text-[13px]">
-                                        Strict Item Location Filter{" "}
+                                        Pays de l&apos;article{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <CountryFilterPicker
@@ -903,9 +901,9 @@ export default function NewMonitorPage() {
                                         )}
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        Only items located in these countries
-                                        will be sent/saved. Leave empty to allow
-                                        all countries.
+                                        Tu ne reçois que les articles situés
+                                        dans ces pays. Laisse vide pour tous les
+                                        accepter.
                                     </p>
                                 </div>
                             </ActiveFilterField>
@@ -921,9 +919,9 @@ export default function NewMonitorPage() {
                             >
                                 <div className="space-y-2">
                                     <Label className="text-[13px]">
-                                        Category Filter{" "}
+                                        Catégorie{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <CategoryPicker
@@ -940,9 +938,10 @@ export default function NewMonitorPage() {
                                         value={selectedCategories.join(",")}
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        Limit results to specific Vinted
-                                        categories. Select only Video games &
-                                        consoles to unlock the Platform filter.
+                                        Limite les résultats à certaines
+                                        catégories. Choisis uniquement Jeux
+                                        vidéo et consoles pour débloquer le
+                                        filtre Plateforme.
                                     </p>
                                 </div>
                             </ActiveFilterField>
@@ -968,7 +967,7 @@ export default function NewMonitorPage() {
                                             htmlFor="price_min"
                                             className="text-[13px]"
                                         >
-                                            Min Price
+                                            Prix minimum
                                         </Label>
                                         <div className="relative">
                                             <span className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs font-medium">
@@ -993,7 +992,7 @@ export default function NewMonitorPage() {
                                             htmlFor="price_max"
                                             className="text-[13px]"
                                         >
-                                            Max Price
+                                            Prix maximum
                                         </Label>
                                         <div className="relative">
                                             <span className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs font-medium">
@@ -1002,7 +1001,7 @@ export default function NewMonitorPage() {
                                             <Input
                                                 type="number"
                                                 name="price_max"
-                                                placeholder="Any"
+                                                placeholder="Aucun"
                                                 className="pr-14"
                                                 value={priceMax}
                                                 onChange={(event) =>
@@ -1015,9 +1014,8 @@ export default function NewMonitorPage() {
                                     </div>
                                 </div>
                                 <p className="text-muted-foreground mt-2 text-xs">
-                                    Price limits use the selected Vinted
-                                    market&apos;s currency (
-                                    {selectedCurrencyCode}).
+                                    Les prix sont dans la monnaie du pays choisi
+                                    ({selectedCurrencyCode}).
                                 </p>
                             </ActiveFilterField>
 
@@ -1031,9 +1029,9 @@ export default function NewMonitorPage() {
                             >
                                 <div className="space-y-2">
                                     <Label className="text-[13px]">
-                                        Brand Filter{" "}
+                                        Marque{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <BrandPicker
@@ -1048,9 +1046,9 @@ export default function NewMonitorPage() {
                                         value={selectedBrands.join(",")}
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        Only listings assigned to one of these
-                                        Vinted brands are included. Listings
-                                        without a brand are excluded.
+                                        Tu ne reçois que les annonces de ces
+                                        marques. Celles sans marque sont
+                                        ignorées.
                                     </p>
                                 </div>
                             </ActiveFilterField>
@@ -1065,9 +1063,9 @@ export default function NewMonitorPage() {
                             >
                                 <div className="space-y-2">
                                     <Label className="text-[13px]">
-                                        Color Filter{" "}
+                                        Couleur{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <ColorPicker
@@ -1080,7 +1078,8 @@ export default function NewMonitorPage() {
                                         value={selectedColors.join(",")}
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        Limit results to specific colors.
+                                        Limite les résultats à certaines
+                                        couleurs.
                                     </p>
                                 </div>
                             </ActiveFilterField>
@@ -1096,9 +1095,9 @@ export default function NewMonitorPage() {
                                 >
                                     <div className="space-y-2">
                                         <Label className="text-[13px]">
-                                            Platform Filter{" "}
+                                            Plateforme{" "}
                                             <span className="text-muted-foreground font-normal">
-                                                (optional)
+                                                (facultatif)
                                             </span>
                                         </Label>
                                         <PlatformPicker
@@ -1113,9 +1112,8 @@ export default function NewMonitorPage() {
                                             value={selectedPlatforms.join(",")}
                                         />
                                         <p className="text-muted-foreground text-[12px]">
-                                            Available for Video games &
-                                            consoles. This is separate from
-                                            Brand.
+                                            Pour les jeux vidéo et consoles. Ce
+                                            filtre est distinct de la marque.
                                         </p>
                                     </div>
                                 </ActiveFilterField>
@@ -1131,9 +1129,9 @@ export default function NewMonitorPage() {
                             >
                                 <div className="space-y-2">
                                     <Label className="text-[13px]">
-                                        Condition Filter{" "}
+                                        État{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <StatusPicker
@@ -1150,8 +1148,8 @@ export default function NewMonitorPage() {
                                         value={selectedStatuses.join(",")}
                                     />
                                     <p className="text-muted-foreground text-[12px]">
-                                        Pick one or more item conditions. Leave
-                                        empty to allow all conditions.
+                                        Choisis un ou plusieurs états. Laisse
+                                        vide pour tous les accepter.
                                     </p>
                                 </div>
                             </ActiveFilterField>
@@ -1166,9 +1164,9 @@ export default function NewMonitorPage() {
                             >
                                 <div className="space-y-2.5">
                                     <Label className="text-[13px]">
-                                        Size Filter{" "}
+                                        Taille{" "}
                                         <span className="text-muted-foreground font-normal">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <SizePicker
@@ -1196,26 +1194,26 @@ export default function NewMonitorPage() {
                             compact
                             id="monitor-notifications"
                             title="Notifications"
-                            description="Choose where new item alerts should be sent."
+                            description="Choisis où recevoir les nouvelles annonces."
                             defaultOpen={false}
                             icon={Bell}
                             summary={
                                 notificationChannelCount > 0
                                     ? `${notificationChannelCount} active`
-                                    : "Not configured"
+                                    : "Non configuré"
                             }
                         >
                             <GuideHelpLink href="/guide/notifications#discord">
-                                Discord and Telegram setup guide
+                                Guide Discord et Telegram
                             </GuideHelpLink>
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="discord_webhook"
                                     className="text-[13px]"
                                 >
-                                    Discord Webhook{" "}
+                                    Webhook Discord{" "}
                                     <span className="text-muted-foreground font-normal">
-                                        (optional)
+                                        (facultatif)
                                     </span>
                                 </Label>
                                 <SavedDiscordWebhookSelect
@@ -1244,8 +1242,8 @@ export default function NewMonitorPage() {
                                     >
                                         <Send className="h-4 w-4" />
                                         {isTestingWebhook
-                                            ? "Testing..."
-                                            : "Test"}
+                                            ? "Test en cours…"
+                                            : "Tester"}
                                     </Button>
                                 </div>
                             </div>
@@ -1259,12 +1257,12 @@ export default function NewMonitorPage() {
                                 <div className="border-border/80 bg-muted/30 flex items-center justify-between rounded-lg border p-3">
                                     <div className="space-y-0.5">
                                         <Label className="text-[13px]">
-                                            Telegram Notifications
+                                            Notifications Telegram
                                         </Label>
                                         <p className="text-muted-foreground text-[12px]">
                                             {hasTelegramConnection
-                                                ? "Send alerts for this monitor to your connected Telegram chat."
-                                                : "Connect Telegram in Dashboard settings (gear icon) first."}
+                                                ? "Envoie les annonces de cette alerte sur ton Telegram."
+                                                : "Connecte d'abord Telegram dans les réglages du tableau de bord (icône engrenage)."}
                                         </p>
                                     </div>
                                     <Switch
@@ -1282,8 +1280,8 @@ export default function NewMonitorPage() {
                             <FormSection
                                 compact
                                 id="monitor-proxy-source"
-                                title="Proxy Source"
-                                description="Select the connection pool used for Vinted checks."
+                                title="Source des proxies"
+                                description="Les connexions utilisées pour vérifier Vinted."
                                 icon={Network}
                                 summary={selectedProxySummary}
                             >
@@ -1292,7 +1290,7 @@ export default function NewMonitorPage() {
                                         htmlFor="proxy_group_id"
                                         className="text-[13px]"
                                     >
-                                        Proxy Source
+                                        Source des proxies
                                     </Label>
                                     {loading ? (
                                         <div className="bg-muted h-10 animate-pulse rounded-md" />
@@ -1331,11 +1329,11 @@ export default function NewMonitorPage() {
                                                             !isFreeProxyAvailableForRegion
                                                         }
                                                     >
-                                                        Free Proxy Pool (
+                                                        Proxies gratuits (
                                                         {
                                                             selectedRegionFreeProxyCount
                                                         }{" "}
-                                                        safe
+                                                        fiables
                                                         {isFreeProxyAvailableForRegion
                                                             ? isFreeProxyReadyForRegion
                                                                 ? ""
@@ -1345,7 +1343,7 @@ export default function NewMonitorPage() {
                                                     </option>
                                                 )}
                                                 <option value="server">
-                                                    Server Proxies
+                                                    Proxies du serveur
                                                 </option>
                                                 {proxyGroups.map((g) => (
                                                     <option
@@ -1358,8 +1356,8 @@ export default function NewMonitorPage() {
                                                 ))}
                                             </select>
                                             <p className="text-muted-foreground text-[12px]">
-                                                Use server proxies or select
-                                                your own group.
+                                                Utilise les proxies du serveur
+                                                ou ton propre groupe.
                                             </p>
                                         </>
                                     )}
@@ -1376,22 +1374,22 @@ export default function NewMonitorPage() {
                         <FormSection
                             compact
                             id="monitor-preview"
-                            title="Preview"
-                            description="Generated Vinted catalog URL for the current setup."
+                            title="Aperçu"
+                            description="La recherche Vinted qui correspond à tes réglages."
                             defaultOpen={false}
                             icon={Eye}
-                            summary="Vinted URL"
+                            summary="Lien Vinted"
                         >
                             <div className="space-y-2">
                                 <Label className="text-[13px]">
-                                    Monitor URL Preview
+                                    Lien de la recherche
                                 </Label>
                                 <div className="border-border/70 bg-muted/20 rounded-xl border p-3">
                                     <div className="flex items-center justify-between gap-3">
                                         <p className="text-muted-foreground text-[12px]">
                                             {queryAlternativeCount > 1
-                                                ? `Showing the first of ${queryAlternativeCount} rotating search URLs.`
-                                                : "This is the exact Vinted catalog URL for the current filter setup."}
+                                                ? `Première de tes ${queryAlternativeCount} recherches.`
+                                                : "C'est exactement la recherche que SnipAlert surveille."}
                                         </p>
                                         <a
                                             href={previewUrl}
@@ -1399,7 +1397,7 @@ export default function NewMonitorPage() {
                                             rel="noreferrer"
                                             className="border-input bg-background text-foreground hover:bg-muted inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-[12px] font-medium transition-colors"
                                         >
-                                            Test URL
+                                            Ouvrir
                                             <ExternalLink className="h-3.5 w-3.5" />
                                         </a>
                                     </div>
@@ -1413,8 +1411,8 @@ export default function NewMonitorPage() {
                                             type="button"
                                             onClick={handleCopyPreviewUrl}
                                             className="border-border/70 bg-background text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md border transition-colors"
-                                            aria-label="Copy preview URL"
-                                            title="Copy URL"
+                                            aria-label="Copier le lien de la recherche"
+                                            title="Copier le lien"
                                         >
                                             <Copy className="h-3.5 w-3.5" />
                                         </button>
@@ -1472,7 +1470,7 @@ export default function NewMonitorPage() {
                                         className="size-3.5"
                                     />
                                 )}{" "}
-                                {isCreating ? "Creating…" : "Create Monitor"}
+                                {isCreating ? "Création…" : "Créer une alerte"}
                             </Button>
                         </div>
                     </form>
