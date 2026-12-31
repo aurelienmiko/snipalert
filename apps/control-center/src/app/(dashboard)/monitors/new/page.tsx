@@ -36,7 +36,6 @@ import {
     getFreeProxyRegionHealth,
     type FreeProxyOption,
 } from "@/components/monitors/monitor-form-sections";
-import { QuietHoursSection } from "@/components/monitors/quiet-hours-section";
 import { VintedUrlImporter } from "@/components/monitors/vinted-url-importer";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -455,12 +454,8 @@ export default function NewMonitorPage() {
     const isFreeProxyReadyForRegion = Boolean(
         freeProxy.enabled && selectedRegionFreeProxyHealth?.healthy,
     );
-    const advancedCount = [
-        titleOnly,
-        selectedAllowedCountries.length > 0,
-        sellerQualityEnabled,
-    ].filter(Boolean).length;
     const activeFilterCount = [
+        selectedAllowedCountries.length > 0,
         selectedCategories.length > 0,
         selectedBrands.length > 0,
         selectedColors.length > 0,
@@ -743,6 +738,40 @@ export default function NewMonitorPage() {
                             </ActiveFilterField>
 
                             <ActiveFilterField
+                                active={titleOnly}
+                                summary="Titres seulement"
+                                testId="title-only-filter-field"
+                            >
+                                <div className="space-y-2">
+                                    <input
+                                        type="hidden"
+                                        name="title_only"
+                                        value={titleOnly ? "true" : "false"}
+                                    />
+                                    <div className="border-border/80 bg-muted/30 flex items-center justify-between gap-4 rounded-lg border p-3">
+                                        <div className="space-y-0.5">
+                                            <Label
+                                                htmlFor="title-only-switch"
+                                                className="text-[13px]"
+                                            >
+                                                Chercher dans le titre seulement
+                                            </Label>
+                                            <p className="text-muted-foreground text-[12px]">
+                                                Ignore les annonces où tes
+                                                mots-clés n&apos;apparaissent
+                                                que dans la description.
+                                            </p>
+                                        </div>
+                                        <Switch
+                                            id="title-only-switch"
+                                            checked={titleOnly}
+                                            onCheckedChange={setTitleOnly}
+                                        />
+                                    </div>
+                                </div>
+                            </ActiveFilterField>
+
+                            <ActiveFilterField
                                 active={Boolean(priceFilterSummary)}
                                 summary={priceFilterSummary}
                                 testId="price-filter-field"
@@ -843,6 +872,16 @@ export default function NewMonitorPage() {
                                     </p>
                                 </div>
                             </ActiveFilterField>
+
+                            <SellerQualityFilter
+                                idPrefix="new-monitor"
+                                enabled={sellerQualityEnabled}
+                                rating={minSellerRating}
+                                ratingCount={minSellerRatingCount}
+                                onEnabledChange={setSellerQualityEnabled}
+                                onRatingChange={setMinSellerRating}
+                                onRatingCountChange={setMinSellerRatingCount}
+                            />
 
                             <div className="space-y-2">
                                 <Label className="text-[13px]">Pays</Label>
@@ -1078,6 +1117,40 @@ export default function NewMonitorPage() {
                                     />
                                 </div>
                             </ActiveFilterField>
+                            <ActiveFilterField
+                                active={selectedAllowedCountries.length > 0}
+                                summary={formatFilterCount(
+                                    selectedAllowedCountries.length,
+                                    "pays",
+                                    "pays",
+                                )}
+                                testId="location-filter-field"
+                            >
+                                <div className="space-y-2">
+                                    <Label className="text-[13px]">
+                                        Pays de l&apos;article{" "}
+                                        <span className="text-muted-foreground font-normal">
+                                            (facultatif)
+                                        </span>
+                                    </Label>
+                                    <CountryFilterPicker
+                                        selected={selectedAllowedCountries}
+                                        onChange={setSelectedAllowedCountries}
+                                    />
+                                    <input
+                                        type="hidden"
+                                        name="allowed_countries"
+                                        value={selectedAllowedCountries.join(
+                                            ",",
+                                        )}
+                                    />
+                                    <p className="text-muted-foreground text-[12px]">
+                                        Tu ne reçois que les articles situés
+                                        dans ces pays. Laisse vide pour tous les
+                                        accepter.
+                                    </p>
+                                </div>
+                            </ActiveFilterField>
                         </FormSection>
 
                         <FormSection
@@ -1166,99 +1239,15 @@ export default function NewMonitorPage() {
                             <DealAlertField />
                         </FormSection>
 
-                        <FormSection
-                            compact
-                            id="monitor-advanced"
-                            title="Options avancées"
-                            description="Tu peux créer ton alerte sans y toucher."
-                            defaultOpen={false}
-                            icon={Settings2}
-                            summary={
-                                advancedCount > 0
-                                    ? `${advancedCount} ${advancedCount === 1 ? "active" : "actives"}`
-                                    : "Facultatif"
-                            }
-                        >
-                            <ActiveFilterField
-                                active={titleOnly}
-                                summary="Titres seulement"
-                                testId="title-only-filter-field"
+                        {userRole === "admin" ? (
+                            <FormSection
+                                compact
+                                id="monitor-advanced"
+                                title="Réglages administrateur"
+                                description="Tes clients ne voient pas cette partie."
+                                defaultOpen={false}
+                                icon={Settings2}
                             >
-                                <div className="space-y-2">
-                                    <input
-                                        type="hidden"
-                                        name="title_only"
-                                        value={titleOnly ? "true" : "false"}
-                                    />
-                                    <div className="border-border/80 bg-muted/30 flex items-center justify-between gap-4 rounded-lg border p-3">
-                                        <div className="space-y-0.5">
-                                            <Label
-                                                htmlFor="title-only-switch"
-                                                className="text-[13px]"
-                                            >
-                                                Chercher dans le titre seulement
-                                            </Label>
-                                            <p className="text-muted-foreground text-[12px]">
-                                                Ignore les annonces où tes
-                                                mots-clés n&apos;apparaissent
-                                                que dans la description.
-                                            </p>
-                                        </div>
-                                        <Switch
-                                            id="title-only-switch"
-                                            checked={titleOnly}
-                                            onCheckedChange={setTitleOnly}
-                                        />
-                                    </div>
-                                </div>
-                            </ActiveFilterField>
-
-                            <ActiveFilterField
-                                active={selectedAllowedCountries.length > 0}
-                                summary={formatFilterCount(
-                                    selectedAllowedCountries.length,
-                                    "pays",
-                                    "pays",
-                                )}
-                                testId="location-filter-field"
-                            >
-                                <div className="space-y-2">
-                                    <Label className="text-[13px]">
-                                        Pays de l&apos;article{" "}
-                                        <span className="text-muted-foreground font-normal">
-                                            (facultatif)
-                                        </span>
-                                    </Label>
-                                    <CountryFilterPicker
-                                        selected={selectedAllowedCountries}
-                                        onChange={setSelectedAllowedCountries}
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="allowed_countries"
-                                        value={selectedAllowedCountries.join(
-                                            ",",
-                                        )}
-                                    />
-                                    <p className="text-muted-foreground text-[12px]">
-                                        Tu ne reçois que les articles situés
-                                        dans ces pays. Laisse vide pour tous les
-                                        accepter.
-                                    </p>
-                                </div>
-                            </ActiveFilterField>
-
-                            <SellerQualityFilter
-                                idPrefix="new-monitor"
-                                enabled={sellerQualityEnabled}
-                                rating={minSellerRating}
-                                ratingCount={minSellerRatingCount}
-                                onEnabledChange={setSellerQualityEnabled}
-                                onRatingChange={setMinSellerRating}
-                                onRatingCountChange={setMinSellerRatingCount}
-                            />
-
-                            {userRole === "admin" ? (
                                 <div className="space-y-2">
                                     <Label
                                         htmlFor="query_delay_ms"
@@ -1284,17 +1273,7 @@ export default function NewMonitorPage() {
                                         {MAX_QUERY_DELAY_MS} ms.
                                     </p>
                                 </div>
-                            ) : (
-                                <input
-                                    type="hidden"
-                                    name="query_delay_ms"
-                                    value={DEFAULT_QUERY_DELAY_MS}
-                                />
-                            )}
 
-                            <QuietHoursSection compact />
-
-                            {userRole === "admin" ? (
                                 <FormSection
                                     compact
                                     id="monitor-proxy-source"
@@ -1385,78 +1364,88 @@ export default function NewMonitorPage() {
                                         )}
                                     </div>
                                 </FormSection>
-                            ) : (
+
+                                <FormSection
+                                    compact
+                                    id="monitor-preview"
+                                    title="Aperçu"
+                                    description="La recherche Vinted qui correspond à tes réglages."
+                                    defaultOpen={false}
+                                    icon={Eye}
+                                    summary="Lien Vinted"
+                                >
+                                    <div className="space-y-2">
+                                        <Label className="text-[13px]">
+                                            Lien de la recherche
+                                        </Label>
+                                        <div className="border-border/70 bg-muted/20 rounded-xl border p-3">
+                                            <div className="flex items-center justify-between gap-3">
+                                                <p className="text-muted-foreground text-[12px]">
+                                                    {queryAlternativeCount > 1
+                                                        ? `Première de tes ${queryAlternativeCount} recherches.`
+                                                        : "C'est exactement la recherche que SnipAlert surveille."}
+                                                </p>
+                                                <a
+                                                    href={previewUrl}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="border-input bg-background text-foreground hover:bg-muted inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-[12px] font-medium transition-colors"
+                                                >
+                                                    Ouvrir
+                                                    <ExternalLink className="h-3.5 w-3.5" />
+                                                </a>
+                                            </div>
+                                            <div className="relative mt-3">
+                                                <div className="border-border/70 bg-background overflow-x-auto rounded-lg border px-3 py-3 pr-12">
+                                                    <code className="text-foreground/90 block text-[11px] break-all whitespace-pre-wrap">
+                                                        {previewUrl}
+                                                    </code>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={
+                                                        handleCopyPreviewUrl
+                                                    }
+                                                    className="border-border/70 bg-background text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md border transition-colors"
+                                                    aria-label="Copier le lien de la recherche"
+                                                    title="Copier le lien"
+                                                >
+                                                    <Copy className="h-3.5 w-3.5" />
+                                                </button>
+                                            </div>
+                                            {selectedCategoryLabels.length >
+                                                0 && (
+                                                <div className="mt-3 flex flex-wrap gap-1.5">
+                                                    {selectedCategoryLabels.map(
+                                                        (label) => (
+                                                            <span
+                                                                key={label}
+                                                                className="border-border/70 bg-background text-muted-foreground inline-flex items-center rounded-full border px-2 py-1 text-[11px]"
+                                                            >
+                                                                {label}
+                                                            </span>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                </FormSection>
+                            </FormSection>
+                        ) : (
+                            <>
+                                <input
+                                    type="hidden"
+                                    name="query_delay_ms"
+                                    value={DEFAULT_QUERY_DELAY_MS}
+                                />
                                 <input
                                     type="hidden"
                                     name="proxy_group_id"
                                     value="server"
                                 />
-                            )}
-
-                            <FormSection
-                                compact
-                                id="monitor-preview"
-                                title="Aperçu"
-                                description="La recherche Vinted qui correspond à tes réglages."
-                                defaultOpen={false}
-                                icon={Eye}
-                                summary="Lien Vinted"
-                            >
-                                <div className="space-y-2">
-                                    <Label className="text-[13px]">
-                                        Lien de la recherche
-                                    </Label>
-                                    <div className="border-border/70 bg-muted/20 rounded-xl border p-3">
-                                        <div className="flex items-center justify-between gap-3">
-                                            <p className="text-muted-foreground text-[12px]">
-                                                {queryAlternativeCount > 1
-                                                    ? `Première de tes ${queryAlternativeCount} recherches.`
-                                                    : "C'est exactement la recherche que SnipAlert surveille."}
-                                            </p>
-                                            <a
-                                                href={previewUrl}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="border-input bg-background text-foreground hover:bg-muted inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-[12px] font-medium transition-colors"
-                                            >
-                                                Ouvrir
-                                                <ExternalLink className="h-3.5 w-3.5" />
-                                            </a>
-                                        </div>
-                                        <div className="relative mt-3">
-                                            <div className="border-border/70 bg-background overflow-x-auto rounded-lg border px-3 py-3 pr-12">
-                                                <code className="text-foreground/90 block text-[11px] break-all whitespace-pre-wrap">
-                                                    {previewUrl}
-                                                </code>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                onClick={handleCopyPreviewUrl}
-                                                className="border-border/70 bg-background text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md border transition-colors"
-                                                aria-label="Copier le lien de la recherche"
-                                                title="Copier le lien"
-                                            >
-                                                <Copy className="h-3.5 w-3.5" />
-                                            </button>
-                                        </div>
-                                        {selectedCategoryLabels.length > 0 && (
-                                            <div className="mt-3 flex flex-wrap gap-1.5">
-                                                {selectedCategoryLabels.map(
-                                                    (label) => (
-                                                        <span
-                                                            key={label}
-                                                            className="border-border/70 bg-background text-muted-foreground inline-flex items-center rounded-full border px-2 py-1 text-[11px]"
-                                                        >
-                                                            {label}
-                                                        </span>
-                                                    ),
-                                                )}
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                            </FormSection>
-                        </FormSection>
+                            </>
+                        )}
 
                         <div className="space-y-3 border-t pt-4">
                             {createError && (

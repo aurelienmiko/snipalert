@@ -6,13 +6,13 @@ import { PLANS, PREMIUM_PRICE_LABEL } from "@/lib/plans";
 import { MarginCalculator } from "@/components/marketing/margin-calculator";
 import { PhoneNotifications } from "@/components/marketing/phone-notifications";
 import {
-    Bell,
     BellRing,
     Check,
     Footprints,
     Gamepad2,
     Globe,
     Plus,
+    Radio,
     Search,
     Shirt,
     SlidersHorizontal,
@@ -139,9 +139,9 @@ const classics = [
         copy: "Vinted France, mais aussi Belgique, Italie, Espagne, Allemagne et 17 autres pays.",
     },
     {
-        icon: Bell,
-        title: "Tranquille la nuit",
-        copy: "Coupe les notifications aux heures où tu dors. Elles reprennent toutes seules.",
+        icon: Radio,
+        title: "Tout en direct",
+        copy: "Les annonces de toutes tes alertes arrivent dans un seul flux, sans recharger la page.",
     },
     {
         icon: Wallet,

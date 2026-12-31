@@ -533,7 +533,7 @@ export async function createPresetMonitor(input: {
                         price_max: preset.priceMax,
                         size_id: normalizedSizeIds.value,
                         catalog_ids: preset.catalogIds.join(",") || null,
-                        brand_ids: preset.brandIds.join(","),
+                        brand_ids: preset.brandIds.join(",") || null,
                         color_ids: preset.colorIds.join(",") || null,
                         status_ids: preset.statusIds.join(",") || null,
                         region,

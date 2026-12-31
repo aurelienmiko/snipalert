@@ -101,9 +101,7 @@ import {
     getRegionLabel,
     getRegionFlags,
     getRegionCurrencyCode,
-    getRegionTimezone,
     getStatusLocaleForRegionCodes,
-    REGIONS,
 } from "@/lib/regions";
 import { getStatusLabels } from "@/lib/statuses";
 import { getVideoGamePlatformLabels } from "@/lib/video-game-platforms";
@@ -112,13 +110,6 @@ import {
     MAX_QUERY_DELAY_MS,
     MIN_QUERY_DELAY_MS,
 } from "@/lib/monitor-delay";
-import {
-    DEFAULT_QUIET_HOURS_DELAY_MS,
-    DEFAULT_QUIET_HOURS_END_MINUTE,
-    DEFAULT_QUIET_HOURS_START_MINUTE,
-    DEFAULT_QUIET_HOURS_TIMEZONE,
-    minuteOfDayToTime,
-} from "@/lib/monitor-schedule";
 import { FirstMonitorQuickStart } from "@/components/monitors/first-monitor-quick-start";
 import { DEMO_MONITOR_DURATION_MS } from "@/lib/demo-monitor";
 import { cn } from "@/lib/utils";
@@ -414,23 +405,6 @@ export function DashboardClient({
     >(() => new Map());
     const [bulkApplyQueryDelay, setBulkApplyQueryDelay] = useState(false);
     const [bulkQueryDelayMs, setBulkQueryDelayMs] = useState("1500");
-    const [bulkApplyQuietHours, setBulkApplyQuietHours] = useState(false);
-    const [bulkQuietHoursEnabled, setBulkQuietHoursEnabled] = useState(false);
-    const [bulkQuietHoursStart, setBulkQuietHoursStart] = useState(
-        minuteOfDayToTime(DEFAULT_QUIET_HOURS_START_MINUTE),
-    );
-    const [bulkQuietHoursEnd, setBulkQuietHoursEnd] = useState(
-        minuteOfDayToTime(DEFAULT_QUIET_HOURS_END_MINUTE),
-    );
-    const [bulkQuietHoursMode, setBulkQuietHoursMode] = useState<
-        "pause" | "slow"
-    >("pause");
-    const [bulkQuietHoursDelayMs, setBulkQuietHoursDelayMs] = useState(
-        String(DEFAULT_QUIET_HOURS_DELAY_MS),
-    );
-    const [bulkQuietHoursTimezone, setBulkQuietHoursTimezone] = useState(
-        DEFAULT_QUIET_HOURS_TIMEZONE,
-    );
     const [dedupeMonitorAlerts, setDedupeMonitorAlerts] = useState(
         initialDedupeMonitorAlerts,
     );
@@ -747,8 +721,7 @@ export function DashboardClient({
         bulkNotificationsMode !== "unchanged" ||
         bulkDiscordMode !== "unchanged" ||
         bulkTelegramMode !== "unchanged" ||
-        bulkApplyQueryDelay ||
-        bulkApplyQuietHours;
+        bulkApplyQueryDelay;
 
     const toggleMonitorSelection = (monitorId: number) => {
         setSelectedMonitorIds((current) =>
@@ -783,17 +756,6 @@ export function DashboardClient({
         setBulkNotificationsMode("unchanged");
         setBulkApplyQueryDelay(false);
         setBulkQueryDelayMs(String(firstSelected.query_delay_ms));
-        setBulkApplyQuietHours(false);
-        setBulkQuietHoursEnabled(firstSelected.quiet_hours_enabled);
-        setBulkQuietHoursStart(
-            minuteOfDayToTime(firstSelected.quiet_hours_start_minute),
-        );
-        setBulkQuietHoursEnd(
-            minuteOfDayToTime(firstSelected.quiet_hours_end_minute),
-        );
-        setBulkQuietHoursMode(firstSelected.quiet_hours_mode);
-        setBulkQuietHoursDelayMs(String(firstSelected.quiet_hours_delay_ms));
-        setBulkQuietHoursTimezone(firstSelected.quiet_hours_timezone);
         setIsBulkEditOpen(true);
         void fetchTelegramConnection();
     };
@@ -804,18 +766,6 @@ export function DashboardClient({
         const input: BulkMonitorUpdateInput = {
             monitorIds: selectedMonitorIds,
             ...(bulkApplyQueryDelay ? { queryDelayMs: bulkQueryDelayMs } : {}),
-            ...(bulkApplyQuietHours
-                ? {
-                      quietHours: {
-                          enabled: bulkQuietHoursEnabled,
-                          start: bulkQuietHoursStart,
-                          end: bulkQuietHoursEnd,
-                          mode: bulkQuietHoursMode,
-                          delayMs: bulkQuietHoursDelayMs,
-                          timezone: bulkQuietHoursTimezone,
-                      },
-                  }
-                : {}),
             ...(bulkDiscordMode !== "unchanged"
                 ? {
                       discord: {
@@ -2462,214 +2412,6 @@ export function DashboardClient({
                                 )}
                             </div>
                         )}
-
-                        <div className="border-border/80 rounded-lg border p-4">
-                            <div className="flex items-start justify-between gap-4">
-                                <div>
-                                    <Label
-                                        htmlFor="bulk-apply-quiet-hours"
-                                        className="text-sm font-semibold"
-                                    >
-                                        Heures calmes
-                                    </Label>
-                                    <p className="text-muted-foreground mt-1 text-xs">
-                                        Applique les horaires ci-dessous.
-                                    </p>
-                                </div>
-                                <Switch
-                                    id="bulk-apply-quiet-hours"
-                                    checked={bulkApplyQuietHours}
-                                    onCheckedChange={setBulkApplyQuietHours}
-                                    aria-label="Appliquer les heures calmes"
-                                />
-                            </div>
-
-                            {bulkApplyQuietHours && (
-                                <div className="mt-4 space-y-4">
-                                    <div className="bg-muted/30 flex items-center justify-between gap-4 rounded-md p-3">
-                                        <div>
-                                            <Label
-                                                htmlFor="bulk-quiet-enabled"
-                                                className="text-xs font-medium"
-                                            >
-                                                Activer les heures calmes
-                                            </Label>
-                                            <p className="text-muted-foreground mt-1 text-xs">
-                                                Décoche pour désactiver les
-                                                heures calmes partout.
-                                            </p>
-                                        </div>
-                                        <Switch
-                                            id="bulk-quiet-enabled"
-                                            checked={bulkQuietHoursEnabled}
-                                            onCheckedChange={
-                                                setBulkQuietHoursEnabled
-                                            }
-                                        />
-                                    </div>
-
-                                    {bulkQuietHoursEnabled && (
-                                        <>
-                                            <div className="grid gap-4 sm:grid-cols-2">
-                                                <div className="space-y-2">
-                                                    <Label
-                                                        htmlFor="bulk-quiet-start"
-                                                        className="text-xs"
-                                                    >
-                                                        Début
-                                                    </Label>
-                                                    <Input
-                                                        id="bulk-quiet-start"
-                                                        type="time"
-                                                        value={
-                                                            bulkQuietHoursStart
-                                                        }
-                                                        onChange={(event) =>
-                                                            setBulkQuietHoursStart(
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                    />
-                                                </div>
-                                                <div className="space-y-2">
-                                                    <Label
-                                                        htmlFor="bulk-quiet-end"
-                                                        className="text-xs"
-                                                    >
-                                                        Fin
-                                                    </Label>
-                                                    <Input
-                                                        id="bulk-quiet-end"
-                                                        type="time"
-                                                        value={
-                                                            bulkQuietHoursEnd
-                                                        }
-                                                        onChange={(event) =>
-                                                            setBulkQuietHoursEnd(
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            <div className="space-y-2">
-                                                <Label
-                                                    htmlFor="bulk-quiet-mode"
-                                                    className="text-xs"
-                                                >
-                                                    Pendant les heures calmes
-                                                </Label>
-                                                <select
-                                                    id="bulk-quiet-mode"
-                                                    value={bulkQuietHoursMode}
-                                                    onChange={(event) =>
-                                                        setBulkQuietHoursMode(
-                                                            event.target
-                                                                .value as
-                                                                | "pause"
-                                                                | "slow",
-                                                        )
-                                                    }
-                                                    className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
-                                                >
-                                                    <option value="pause">
-                                                        Arrêter les
-                                                        vérifications
-                                                    </option>
-                                                    <option value="slow">
-                                                        Vérifier moins souvent
-                                                    </option>
-                                                </select>
-                                            </div>
-
-                                            {bulkQuietHoursMode === "slow" && (
-                                                <div className="space-y-2">
-                                                    <Label
-                                                        htmlFor="bulk-quiet-delay"
-                                                        className="text-xs"
-                                                    >
-                                                        Délai des heures calmes
-                                                        en millisecondes
-                                                    </Label>
-                                                    <Input
-                                                        id="bulk-quiet-delay"
-                                                        type="number"
-                                                        min={MIN_QUERY_DELAY_MS}
-                                                        max={MAX_QUERY_DELAY_MS}
-                                                        step={100}
-                                                        value={
-                                                            bulkQuietHoursDelayMs
-                                                        }
-                                                        onChange={(event) =>
-                                                            setBulkQuietHoursDelayMs(
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                    />
-                                                </div>
-                                            )}
-
-                                            <div className="space-y-2">
-                                                <Label
-                                                    htmlFor="bulk-quiet-timezone"
-                                                    className="text-xs"
-                                                >
-                                                    Fuseau horaire
-                                                </Label>
-                                                <select
-                                                    id="bulk-quiet-timezone"
-                                                    value={
-                                                        bulkQuietHoursTimezone
-                                                    }
-                                                    onChange={(event) =>
-                                                        setBulkQuietHoursTimezone(
-                                                            event.target.value,
-                                                        )
-                                                    }
-                                                    className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
-                                                >
-                                                    {!REGIONS.some(
-                                                        (region) =>
-                                                            getRegionTimezone(
-                                                                region.code,
-                                                            ) ===
-                                                            bulkQuietHoursTimezone,
-                                                    ) && (
-                                                        <option
-                                                            value={
-                                                                bulkQuietHoursTimezone
-                                                            }
-                                                        >
-                                                            {
-                                                                bulkQuietHoursTimezone
-                                                            }
-                                                        </option>
-                                                    )}
-                                                    {REGIONS.map((region) => (
-                                                        <option
-                                                            key={region.code}
-                                                            value={getRegionTimezone(
-                                                                region.code,
-                                                            )}
-                                                        >
-                                                            {region.flag}{" "}
-                                                            {region.label} —{" "}
-                                                            {getRegionTimezone(
-                                                                region.code,
-                                                            )}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                            </div>
-                                        </>
-                                    )}
-                                </div>
-                            )}
-                        </div>
                     </div>
 
                     <DialogFooter>

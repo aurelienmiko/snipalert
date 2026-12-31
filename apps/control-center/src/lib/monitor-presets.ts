@@ -10,6 +10,7 @@ export type MonitorOnboardingStatus =
 
 export type MonitorPresetKey =
     | "ralph-lauren"
+    | "iphone-17-pro"
     | "levis-501"
     | "carhartt"
     | "nike-dunk-low"
@@ -30,7 +31,7 @@ export type MonitorPreset = {
     brandIds: readonly string[];
     colorIds: readonly string[];
     statusIds: readonly string[];
-    icon: "shirt" | "sneaker" | "sparkles" | "tag" | "workwear";
+    icon: "phone" | "shirt" | "sneaker" | "sparkles" | "tag" | "workwear";
     accent: "violet" | "sky" | "amber" | "rose" | "emerald";
 };
 
@@ -41,6 +42,9 @@ const RESALE_ANTI_KEYWORDS = [
     "replika",
     "defekt",
     "beschädigt",
+    "contrefaçon",
+    "copie",
+    "abîmé",
 ] as const;
 const CLOTHING_SIZES = [
     "206",
@@ -100,6 +104,35 @@ export const MONITOR_PRESETS: readonly MonitorPreset[] = [
         accent: "violet",
     },
     {
+        key: "iphone-17-pro",
+        name: "iPhone 17 Pro",
+        eyebrow: "Téléphone recherché",
+        description: "Téléphones · 400 à 800 € · bon état et mieux",
+        query: "iPhone 17 Pro",
+        // The category and the minimum price already keep cases out. "Coque"
+        // would also drop phones that are sold with one.
+        antiKeywords: [
+            "fake",
+            "replica",
+            "contrefaçon",
+            "factice",
+            "dummy",
+            "boîte vide",
+            "pour pièces",
+            "bloqué icloud",
+        ],
+        priceMin: 400,
+        priceMax: 800,
+        sizeGroupKey: "",
+        sizeIds: [],
+        catalogIds: ["3661"],
+        brandIds: [],
+        colorIds: [],
+        statusIds: ["6", "1", "2", "3"],
+        icon: "phone",
+        accent: "sky",
+    },
+    {
         key: "levis-501",
         name: "Levi's 501",
         eyebrow: "Jean classique",
@@ -115,7 +148,7 @@ export const MONITOR_PRESETS: readonly MonitorPreset[] = [
         colorIds: ["9", "27", "1", "3"],
         statusIds: CLEAN_CONDITIONS,
         icon: "tag",
-        accent: "sky",
+        accent: "violet",
     },
     {
         key: "carhartt",

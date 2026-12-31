@@ -1,6 +1,14 @@
 "use client";
 
-import { Check, Footprints, Hammer, Shirt, Sparkles, Tag } from "lucide-react";
+import {
+    Check,
+    Footprints,
+    Hammer,
+    Shirt,
+    Smartphone,
+    Sparkles,
+    Tag,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
     MONITOR_PRESETS,
@@ -9,6 +17,7 @@ import {
 } from "@/lib/monitor-presets";
 
 const ICONS = {
+    phone: Smartphone,
     shirt: Shirt,
     sneaker: Footprints,
     sparkles: Sparkles,
