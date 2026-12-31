@@ -7,3 +7,8 @@
 	}
 	reverse_proxy control-center:3000
 }
+
+# Other hostnames, such as www or a former domain, that lead to the site.
+{$VINTRACK_REDIRECT_HOSTS:http://redirect.invalid} {
+	redir https://{$VINTRACK_SITE_ADDRESS:localhost}{uri} permanent
+}

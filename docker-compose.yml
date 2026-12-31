@@ -21,6 +21,7 @@ services:
       - caddy_config:/config
     environment:
       VINTRACK_SITE_ADDRESS: ${VINTRACK_SITE_ADDRESS:-vintrack.jakobaio.dev}
+      VINTRACK_REDIRECT_HOSTS: ${VINTRACK_REDIRECT_HOSTS:-http://redirect.invalid}
     depends_on:
       - control-center
     mem_limit: ${CADDY_MEM_LIMIT:-64m}
