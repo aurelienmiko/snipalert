@@ -2,23 +2,20 @@
 export const PREMIUM_PRICE_LABEL = "19,90 €";
 
 export const PLANS = {
-    free: { alerts: 1, minDelayMs: 300_000 },
-    premium: { alerts: 20, minDelayMs: 30_000 },
+    free: { alerts: 1, delayMs: 300_000 },
+    premium: { alerts: 20, delayMs: 10_000 },
 } as const;
 
-/** Slowest allowed check for a role; admins are not limited. */
-export function minimumDelayForRole(role: string | null | undefined) {
-    if (role === "admin") return 0;
-    return role === "premium"
-        ? PLANS.premium.minDelayMs
-        : PLANS.free.minDelayMs;
-}
-
+/**
+ * The check interval of an alert. Members get the speed of their plan, so a
+ * change of plan also reaches existing alerts. Admins choose their own.
+ */
 export function applyPlanDelay(
     role: string | null | undefined,
     requestedMs: number,
 ) {
-    return Math.max(requestedMs, minimumDelayForRole(role));
+    if (role === "admin") return requestedMs;
+    return PLANS[role === "premium" ? "premium" : "free"].delayMs;
 }
 
 /** Stripe keeps retrying a failed card while a subscription is past due. */

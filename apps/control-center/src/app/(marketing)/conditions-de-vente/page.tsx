@@ -55,7 +55,7 @@ export default async function TermsPage() {
                     </li>
                     <li>
                         <strong>Premium :</strong> {PLANS.premium.alerts}{" "}
-                        alertes actives, vérifiées toutes les 30 secondes, prix
+                        alertes actives, vérifiées toutes les 10 secondes, prix
                         du marché, signaux d&apos;arnaque, suivi des baisses de
                         prix, suivi des achats et des ventes.
                     </li>

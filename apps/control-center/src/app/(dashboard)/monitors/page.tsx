@@ -1,5 +1,6 @@
 import { getEffectiveMonitorLimits } from "@/lib/monitor-limits";
 import { auth } from "@/auth";
+import { applyPlanDelay } from "@/lib/plans";
 import { db } from "@/lib/db";
 import { getCategoryLabelsForRegion } from "@/lib/categories.server";
 import { getSizeLabelsForRegion } from "@/lib/sizes.server";
@@ -22,6 +23,7 @@ export const dynamic = "force-dynamic";
 export default async function MonitorsPage() {
     const session = await auth();
     if (!session?.user) redirect("/login");
+    const { role } = session.user;
 
     const [
         rawMonitors,
@@ -122,7 +124,7 @@ export default async function MonitorsPage() {
             id: m.id,
             name: m.name,
             query: m.query,
-            query_delay_ms: m.query_delay_ms,
+            query_delay_ms: applyPlanDelay(role, m.query_delay_ms),
             quiet_hours_enabled: m.quiet_hours_enabled,
             quiet_hours_start_minute: m.quiet_hours_start_minute,
             quiet_hours_end_minute: m.quiet_hours_end_minute,

@@ -172,10 +172,10 @@ test("an old subscription or a stale read cannot remove a paid plan", async () =
     assert.equal(stale.state.role, "premium");
 });
 
-test("plan intervals raise fast requests and leave admins alone", () => {
+test("members get the speed of their plan and admins their own", () => {
     assert.equal(plans.applyPlanDelay("free", 1500), 300_000);
-    assert.equal(plans.applyPlanDelay("premium", 1500), 30_000);
-    assert.equal(plans.applyPlanDelay("premium", 60_000), 60_000);
+    assert.equal(plans.applyPlanDelay("premium", 1500), 10_000);
+    assert.equal(plans.applyPlanDelay("premium", 300_000), 10_000);
     assert.equal(plans.applyPlanDelay("admin", 1500), 1500);
     assert.equal(plans.applyPlanDelay(null, 1500), 300_000);
 
@@ -186,7 +186,7 @@ test("plan intervals raise fast requests and leave admins alone", () => {
     assert.match(
         worker,
         new RegExp(
-            `WHEN 'premium' THEN ${plans.PLANS.premium.minDelayMs} ELSE ${plans.PLANS.free.minDelayMs} END`,
+            `WHEN 'premium' THEN ${plans.PLANS.premium.delayMs} ELSE ${plans.PLANS.free.delayMs} END`,
         ),
     );
 });

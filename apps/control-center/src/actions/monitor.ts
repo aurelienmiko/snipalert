@@ -125,7 +125,7 @@ async function isFreeProxyPoolAvailable(region: string) {
     );
 }
 
-/** Raises a requested interval to the fastest one the member's plan allows. */
+/** The check interval of the member's plan, or the requested one for admins. */
 async function planQueryDelay(userId: string, requestedMs: number) {
     const user = await db.user.findUnique({
         where: { id: userId },

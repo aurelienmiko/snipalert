@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Abonnement | SnipAlert" };
 
 const premium = [
     `${PLANS.premium.alerts} alertes actives`,
-    "Vérification toutes les 30 secondes",
+    "Alertes quasi instantanées, toutes les 10 secondes",
     "Prix du marché et signaux d'arnaque",
     "Suivi des baisses de prix",
     "Stock, ventes et marges",

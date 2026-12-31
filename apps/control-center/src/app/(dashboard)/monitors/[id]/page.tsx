@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { applyPlanDelay } from "@/lib/plans";
 import { LiveFeed } from "@/components/monitors/live-feed";
 import { Button } from "@/components/ui/button";
 import { toggleMonitorStatus, deleteMonitor } from "@/actions/monitor";
@@ -254,7 +255,12 @@ export default async function MonitorPage({
                             <span>{getRegionLabel(monitor.region)}</span>
                             <span className="flex items-center gap-1">
                                 <Timer className="size-3" />{" "}
-                                {formatQueryDelay(monitor.query_delay_ms)}
+                                {formatQueryDelay(
+                                    applyPlanDelay(
+                                        session.user.role,
+                                        monitor.query_delay_ms,
+                                    ),
+                                )}
                             </span>
                             {monitor.quiet_hours_enabled && (
                                 <span

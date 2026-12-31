@@ -100,6 +100,7 @@ const steps = [
 
 const comparison = [
     ["Quand ça cherche", "Quand tu y penses", "Jour et nuit"],
+    ["Vitesse", "Quand tu actualises", "Toutes les 10 s en Premium"],
     ["Prix du marché", "À comparer toi-même", "Estimé pour toi"],
     ["Annonces douteuses", "À repérer toi-même", "Signalées"],
     ["Tes marges", "Dans un tableur", "Calculées pour toi"],
@@ -108,8 +109,8 @@ const comparison = [
 const classics = [
     {
         icon: BellRing,
-        title: "Des alertes partout",
-        copy: "Sur ton téléphone, ton ordinateur, Telegram ou Discord, avec le prix, l'état et le lien direct.",
+        title: "Des alertes quasi instantanées",
+        copy: "Avec Premium, Vinted est vérifié toutes les 10 secondes. Tu es prévenu sur ton téléphone, ton ordinateur, Telegram ou Discord.",
         tone: "bg-[#ff6a2b] text-[#14161f]",
     },
     {
@@ -209,7 +210,7 @@ const plans = [
         copy: "Pour ne rien rater et arriver avant les autres.",
         items: [
             `${PLANS.premium.alerts} alertes actives`,
-            "Vérification toutes les 30 secondes",
+            "Alertes quasi instantanées, toutes les 10 secondes",
             "Prix du marché et signaux d'arnaque",
             "Suivi des baisses de prix",
             "Achats, ventes et marges",
@@ -398,8 +399,8 @@ export default async function Home() {
                     Créer mon alerte
                 </Link>
                 <p className="text-muted-foreground mt-4 text-[15px]">
-                    Sans connecter ton compte Vinted. iPhone, Android et
-                    ordinateur.
+                    Alertes quasi instantanées avec Premium. Sans connecter ton
+                    compte Vinted.
                 </p>
                 <DashboardExample />
             </section>

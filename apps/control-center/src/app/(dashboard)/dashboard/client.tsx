@@ -2414,52 +2414,54 @@ export function DashboardClient({
                                 )}
                         </div>
 
-                        <div className="border-border/80 rounded-lg border p-4">
-                            <div className="flex items-start justify-between gap-4">
-                                <div>
-                                    <Label
-                                        htmlFor="bulk-apply-query-delay"
-                                        className="text-sm font-semibold"
-                                    >
-                                        Délai entre deux vérifications
-                                    </Label>
-                                    <p className="text-muted-foreground mt-1 text-xs">
-                                        Le même délai pour toutes les alertes
-                                        choisies.
-                                    </p>
-                                </div>
-                                <Switch
-                                    id="bulk-apply-query-delay"
-                                    checked={bulkApplyQueryDelay}
-                                    onCheckedChange={setBulkApplyQueryDelay}
-                                    aria-label="Appliquer ce délai"
-                                />
-                            </div>
-
-                            {bulkApplyQueryDelay && (
-                                <div className="mt-4 space-y-2">
-                                    <Label
-                                        htmlFor="bulk-query-delay"
-                                        className="text-xs"
-                                    >
-                                        Délai en millisecondes
-                                    </Label>
-                                    <Input
-                                        id="bulk-query-delay"
-                                        type="number"
-                                        min={MIN_QUERY_DELAY_MS}
-                                        max={MAX_QUERY_DELAY_MS}
-                                        step={100}
-                                        value={bulkQueryDelayMs}
-                                        onChange={(event) =>
-                                            setBulkQueryDelayMs(
-                                                event.target.value,
-                                            )
-                                        }
+                        {showProxies && (
+                            <div className="border-border/80 rounded-lg border p-4">
+                                <div className="flex items-start justify-between gap-4">
+                                    <div>
+                                        <Label
+                                            htmlFor="bulk-apply-query-delay"
+                                            className="text-sm font-semibold"
+                                        >
+                                            Délai entre deux vérifications
+                                        </Label>
+                                        <p className="text-muted-foreground mt-1 text-xs">
+                                            Le même délai pour toutes les
+                                            alertes choisies.
+                                        </p>
+                                    </div>
+                                    <Switch
+                                        id="bulk-apply-query-delay"
+                                        checked={bulkApplyQueryDelay}
+                                        onCheckedChange={setBulkApplyQueryDelay}
+                                        aria-label="Appliquer ce délai"
                                     />
                                 </div>
-                            )}
-                        </div>
+
+                                {bulkApplyQueryDelay && (
+                                    <div className="mt-4 space-y-2">
+                                        <Label
+                                            htmlFor="bulk-query-delay"
+                                            className="text-xs"
+                                        >
+                                            Délai en millisecondes
+                                        </Label>
+                                        <Input
+                                            id="bulk-query-delay"
+                                            type="number"
+                                            min={MIN_QUERY_DELAY_MS}
+                                            max={MAX_QUERY_DELAY_MS}
+                                            step={100}
+                                            value={bulkQueryDelayMs}
+                                            onChange={(event) =>
+                                                setBulkQueryDelayMs(
+                                                    event.target.value,
+                                                )
+                                            }
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        )}
 
                         <div className="border-border/80 rounded-lg border p-4">
                             <div className="flex items-start justify-between gap-4">
