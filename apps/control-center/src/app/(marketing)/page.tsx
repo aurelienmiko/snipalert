@@ -55,7 +55,7 @@ const listings = [
         condition: "Bon état",
         price: "62 €",
         time: "il y a 2 min",
-        badge: "Similaires : 55 à 80 €",
+        badge: "Similaires : 55 à 80 €",
         tone: "bg-muted text-muted-foreground",
         icon: Footprints,
         tile: "bg-[#d3e4f7] text-[#28558c]",
@@ -120,7 +120,7 @@ const classics = [
     {
         icon: Search,
         title: "Ta recherche en un lien",
-        copy: "Copie le lien de ta recherche Vinted : les filtres se remplissent tout seuls.",
+        copy: "Copie le lien de ta recherche Vinted : les filtres se remplissent tout seuls.",
     },
     {
         icon: Star,
@@ -152,39 +152,39 @@ const classics = [
 
 const questions = [
     {
-        question: "C'est quoi un bot Vinted ?",
+        question: "C'est quoi un bot Vinted ?",
         answer: "C'est un programme qui fait une tâche répétitive à ta place sur Vinted. SnipAlert est un bot d'alerte : il surveille les nouvelles annonces et te prévient. Il n'achète rien et n'envoie aucun message à ta place.",
     },
     {
-        question: "L'alerte Vinted est-elle gratuite ?",
+        question: "L'alerte Vinted est-elle gratuite ?",
         answer: "Oui. L'offre Free te donne une alerte active, sans carte bancaire. Premium permet d'en avoir 20, vérifiées plus souvent.",
     },
     {
-        question: "Dois-je connecter mon compte Vinted ?",
+        question: "Dois-je connecter mon compte Vinted ?",
         answer: "Non. Les alertes fonctionnent sans accès à ton compte, et on ne te demande jamais ton mot de passe Vinted.",
     },
     {
-        question: "Est-ce que SnipAlert achète à ma place ?",
+        question: "Est-ce que SnipAlert achète à ma place ?",
         answer: "Non. Tu reçois l'alerte, tu regardes l'annonce et tu achètes toi-même sur Vinted. Tu ne te retrouves jamais avec un article que tu n'as pas choisi.",
     },
     {
-        question: "Comment est calculé le prix du marché ?",
+        question: "Comment est calculé le prix du marché ?",
         answer: "On compare l'annonce au prix médian demandé pour le même produit, en tenant compte de l'état. S'il n'y a pas assez d'annonces comparables, on ne donne pas de pourcentage plutôt que d'en inventer un.",
     },
     {
-        question: "Les faux et les arnaques sont-ils tous détectés ?",
+        question: "Les faux et les arnaques sont-ils tous détectés ?",
         answer: "Non, personne ne peut le promettre. SnipAlert signale les cas suspects, par exemple un prix anormalement bas ou un vendeur tout neuf. Regarde toujours les photos et les avis avant de payer.",
     },
     {
-        question: "Ça marche sur iPhone et Android ?",
+        question: "Ça marche sur iPhone et Android ?",
         answer: "Oui, et aussi sur ordinateur. Tu ajoutes SnipAlert à ton écran d'accueil en une minute, sans passer par l'App Store.",
     },
     {
-        question: "Je ne suis pas revendeur, ça me sert ?",
+        question: "Je ne suis pas revendeur, ça me sert ?",
         answer: "Oui. Une robe dans ta taille, un jeu introuvable, une poussette pas chère : tu dis ce que tu cherches et tu es prévenu quand l'annonce sort.",
     },
     {
-        question: "SnipAlert est-il lié à Vinted ?",
+        question: "SnipAlert est-il lié à Vinted ?",
         answer: "Non. C'est un service indépendant, ni affilié à Vinted ni approuvé par Vinted, dont les conditions d'utilisation limitent les outils automatisés.",
     },
 ];
@@ -386,7 +386,8 @@ export default async function Home() {
                 <h1
                     className={`${heading} mx-auto max-w-4xl text-[2.65rem] leading-none sm:text-6xl lg:text-7xl`}
                 >
-                    Alertes Vinted : les bonnes affaires avant tout le monde.
+                    Alertes Vinted&nbsp;: les bonnes affaires avant tout le
+                    monde.
                 </h1>
                 <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
                     Dis ce que tu cherches. Notre bot surveille les nouvelles
@@ -419,7 +420,7 @@ export default async function Home() {
                 </ul>
             </section>
 
-            <section className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-28 lg:grid-cols-2 lg:items-center lg:gap-16">
                 <div>
                     <h2 className={sectionTitle}>
                         Une notification pour chaque nouvelle annonce Vinted.
@@ -445,7 +446,7 @@ export default async function Home() {
             </section>
 
             <section id="fonctions" className="bg-muted scroll-mt-16">
-                <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+                <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-28">
                     <h2 className={sectionTitle}>
                         Tout ce que tu attends d&apos;un bon bot Vinted.
                     </h2>
@@ -454,17 +455,17 @@ export default async function Home() {
                             ({ icon: Icon, title, copy, tone = "bg-card" }) => (
                                 <div
                                     key={title}
-                                    className={`${tone} rounded-3xl p-6 sm:p-7`}
+                                    className={`${tone} rounded-3xl p-5 max-sm:grid max-sm:grid-cols-[2rem_1fr] max-sm:gap-x-4 sm:p-7`}
                                 >
                                     <Icon
                                         aria-hidden="true"
-                                        className="size-8"
+                                        className="size-8 max-sm:row-span-2 max-sm:size-7"
                                         strokeWidth={2.2}
                                     />
-                                    <h3 className="font-brand mt-5 text-[1.4rem] leading-tight font-extrabold tracking-[-0.03em] text-balance">
+                                    <h3 className="font-brand text-xl leading-tight font-extrabold tracking-[-0.03em] text-balance sm:mt-5 sm:text-[1.4rem]">
                                         {title}
                                     </h3>
-                                    <p className="mt-2.5 text-[16px] leading-relaxed">
+                                    <p className="mt-1.5 text-[16px] leading-relaxed sm:mt-2.5">
                                         {copy}
                                     </p>
                                 </div>
@@ -474,7 +475,7 @@ export default async function Home() {
                 </div>
             </section>
 
-            <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+            <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-28">
                 <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
                     <div>
                         <h2 className={sectionTitle}>
@@ -496,7 +497,7 @@ export default async function Home() {
             </section>
 
             <section className="bg-[#14161f] text-white">
-                <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16">
+                <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16">
                     <div>
                         <h2 className={sectionTitle}>
                             Un prix trop beau ? On te dit de te méfier.
@@ -529,7 +530,7 @@ export default async function Home() {
                 </div>
             </section>
 
-            <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+            <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-28">
                 <h2 className={sectionTitle}>
                     Prêt en quelques minutes. Ensuite, tu attends l&apos;alerte.
                 </h2>
@@ -551,7 +552,7 @@ export default async function Home() {
             </section>
 
             <section className="bg-muted">
-                <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+                <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-28">
                     <h2 className={sectionTitle}>
                         Pendant que tu actualises, un autre achète.
                     </h2>
@@ -605,7 +606,7 @@ export default async function Home() {
                 </div>
             </section>
 
-            <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+            <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-28">
                 <h2 className={`${sectionTitle} mb-10`}>
                     Achat-revente sur Vinted : vois ce que tu peux gagner.
                 </h2>
@@ -615,7 +616,7 @@ export default async function Home() {
             {readBillingConfig() && (
                 <section
                     id="tarifs"
-                    className="mx-auto max-w-6xl scroll-mt-16 px-4 pb-20 sm:px-6 sm:pb-28"
+                    className="mx-auto max-w-6xl scroll-mt-16 px-4 pb-14 sm:px-6 sm:pb-28"
                 >
                     <h2 className={sectionTitle}>
                         Commence gratuitement. Passe en Premium quand tu veux
@@ -673,21 +674,21 @@ export default async function Home() {
                 </section>
             )}
 
-            <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
+            <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-28">
                 <h2 className={sectionTitle}>
                     Bien chercher, acheter et revendre sur Vinted
                 </h2>
-                <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
                     {LANDING_PAGES.map((page) => (
                         <li key={page.slug}>
                             <Link
                                 href={`/${page.slug}`}
-                                className="bg-card hover:border-foreground/40 block h-full rounded-3xl border p-6 transition-colors"
+                                className="bg-card hover:border-foreground/40 block h-full rounded-3xl border p-5 transition-colors sm:p-6"
                             >
                                 <span className="font-brand block text-xl leading-tight font-extrabold tracking-[-0.02em]">
                                     {page.label}
                                 </span>
-                                <span className="text-muted-foreground mt-2 block text-[16px] leading-relaxed">
+                                <span className="text-muted-foreground mt-2 text-[16px] leading-relaxed max-sm:hidden sm:block">
                                     {page.description}
                                 </span>
                             </Link>
@@ -697,7 +698,7 @@ export default async function Home() {
             </section>
 
             <section className="bg-muted">
-                <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
+                <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-28">
                     <h2 className={sectionTitle}>Tes questions</h2>
                     <div className="mt-8 divide-y border-y">
                         {questions.map(({ question, answer }) => (
@@ -718,7 +719,7 @@ export default async function Home() {
                 </div>
             </section>
 
-            <section className="bg-[#ff6a2b] px-4 py-20 text-center text-[#14161f] sm:px-6 sm:py-28">
+            <section className="bg-[#ff6a2b] px-4 py-14 text-center text-[#14161f] sm:px-6 sm:py-28">
                 <h2
                     className={`${heading} mx-auto max-w-3xl text-4xl leading-[1.02] sm:text-6xl`}
                 >

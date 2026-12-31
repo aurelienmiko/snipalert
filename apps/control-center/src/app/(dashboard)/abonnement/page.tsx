@@ -144,7 +144,7 @@ export default async function SubscriptionPage({
                             <Button
                                 type="submit"
                                 size="lg"
-                                className="h-12 px-7 text-base font-bold"
+                                className="h-auto min-h-12 px-7 py-2 text-base font-bold whitespace-normal max-sm:w-full"
                             >
                                 S&apos;abonner pour {PREMIUM_PRICE_LABEL} par
                                 mois

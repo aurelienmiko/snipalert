@@ -61,7 +61,8 @@ export default async function LoginPage({
                 <section className="auth-panel bg-card w-full rounded-2xl border p-6 shadow-xl shadow-slate-950/5 sm:p-9">
                     <LogoMark className="mb-6 size-11 rounded-lg text-lg" />
                     <h1 className="text-3xl font-semibold tracking-tight text-balance">
-                        Connecte-toi à tes alertes
+                        <span className="whitespace-nowrap">Connecte-toi</span>{" "}
+                        à tes alertes
                     </h1>
                     <div className="mt-4 space-y-5">
                         {error ? (
@@ -140,10 +141,10 @@ export default async function LoginPage({
                     </div>
 
                     <Link
-                        href="/guides"
+                        href="/alerte-vinted"
                         className="ui-icon-shift text-muted-foreground hover:text-foreground mt-6 flex items-center justify-between gap-2 border-t pt-5 text-sm"
                     >
-                        Première fois ici ? Lis les guides
+                        Première fois ici ? Vois comment ça marche
                         <ArrowRight className="size-4" />
                     </Link>
                 </section>

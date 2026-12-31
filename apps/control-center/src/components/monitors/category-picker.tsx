@@ -231,8 +231,9 @@ export function CategoryPicker({
                                 affiner ton choix.
                             </div>
                         </div>
-                        <div className="border-border/80 bg-background text-muted-foreground rounded-full border px-2.5 py-1 text-[11px] font-medium">
-                            {selected.length} sélectionnées
+                        <div className="border-border/80 bg-background text-muted-foreground shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap">
+                            {selected.length}{" "}
+                            {selected.length > 1 ? "choisies" : "choisie"}
                         </div>
                     </div>
                 </div>

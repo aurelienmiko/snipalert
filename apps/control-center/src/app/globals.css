@@ -902,3 +902,16 @@ select:not([multiple]):not([size]) {
         gap: 0.5rem;
     }
 }
+
+/* Phones: iOS zooms into fields below 16px, and 11px text is hard to read. */
+@media (max-width: 40rem) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+        font-size: 1rem !important;
+    }
+    .text-\[10px\],
+    .text-\[11px\] {
+        font-size: 0.75rem;
+    }
+}

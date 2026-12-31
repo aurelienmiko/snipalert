@@ -62,7 +62,7 @@ export function DashboardShell({
                         href="#dashboard-content"
                         className="bg-primary text-primary-foreground fixed top-3 left-3 z-[60] -translate-y-24 rounded-lg px-4 py-3 text-sm font-medium focus:translate-y-0"
                     >
-                        Skip to content
+                        Aller au contenu
                     </a>
                     <Sidebar
                         user={user}

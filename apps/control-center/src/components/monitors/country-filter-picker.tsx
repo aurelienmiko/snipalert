@@ -28,7 +28,7 @@ export function CountryFilterPicker({
                         type="button"
                         key={region.code}
                         aria-pressed={isSelected}
-                        className={`focus-visible:ring-ring inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none ${
+                        className={`focus-visible:ring-ring inline-flex min-h-9 max-w-full min-w-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none sm:min-h-0 ${
                             isSelected
                                 ? "bg-primary text-primary-foreground border-primary"
                                 : "bg-background text-muted-foreground border-input hover:bg-muted"

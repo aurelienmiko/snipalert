@@ -16,7 +16,7 @@ export function MarketingHeader() {
                     aria-label="SnipAlert, accueil"
                 >
                     <LogoMark className="size-8" />
-                    <BrandName className="text-xl" />
+                    <BrandName className="text-lg min-[360px]:text-xl" />
                 </Link>
                 <div className="flex items-center gap-3 sm:gap-6">
                     <Link
@@ -28,12 +28,12 @@ export function MarketingHeader() {
                     {readBillingConfig() && (
                         <Link
                             href="/#tarifs"
-                            className="hover:text-primary text-[15px] font-semibold transition-colors"
+                            className="hover:text-primary py-2.5 text-[15px] font-semibold transition-colors"
                         >
                             Tarifs
                         </Link>
                     )}
-                    <Button asChild className="font-semibold">
+                    <Button asChild className="font-semibold max-[359px]:px-3">
                         <Link href="/login">Connexion</Link>
                     </Button>
                 </div>
