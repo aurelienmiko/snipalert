@@ -51,7 +51,7 @@ export default async function TermsPage() {
                 <ul>
                     <li>
                         <strong>Free :</strong> {PLANS.free.alerts} alerte
-                        active, vérifiée toutes les 5 minutes.
+                        active, vérifiée toutes les minutes.
                     </li>
                     <li>
                         <strong>Premium :</strong> {PLANS.premium.alerts}{" "}

@@ -3168,7 +3168,7 @@ const marketSignalsActiveSQL = `(u.market_signals_enabled AND EXISTS (
 // planDelayFloorSQL is the check interval of the member's plan in ms. Members
 // always get exactly this speed; admins (0) use the one they chose.
 // Keep it in step with apps/control-center/src/lib/plans.ts.
-const planDelayFloorSQL = `CASE u.role WHEN 'admin' THEN 0 WHEN 'premium' THEN 10000 ELSE 300000 END`
+const planDelayFloorSQL = `CASE u.role WHEN 'admin' THEN 0 WHEN 'premium' THEN 10000 ELSE 60000 END`
 
 func (s *Store) GetActiveMonitors() ([]model.Monitor, error) {
 	rows, err := s.db.Query(`

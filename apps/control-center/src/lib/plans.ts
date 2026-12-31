@@ -2,7 +2,7 @@
 export const PREMIUM_PRICE_LABEL = "19,90 €";
 
 export const PLANS = {
-    free: { alerts: 1, delayMs: 300_000 },
+    free: { alerts: 1, delayMs: 60_000 },
     premium: { alerts: 20, delayMs: 10_000 },
 } as const;
 

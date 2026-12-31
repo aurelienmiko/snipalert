@@ -197,7 +197,7 @@ const plans = [
         copy: "Pour essayer, sans carte bancaire.",
         items: [
             "1 alerte active",
-            "Vérification toutes les 5 minutes",
+            "Vérification toutes les minutes",
             "Notifications sur téléphone et ordinateur",
             "Messages sur Telegram et Discord",
         ],

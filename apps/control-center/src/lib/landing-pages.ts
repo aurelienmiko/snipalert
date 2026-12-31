@@ -48,7 +48,7 @@ export const LANDING_PAGES: LandingPage[] = [
             {
                 title: "À quelle vitesse arrive l'alerte ?",
                 paragraphs: [
-                    "Avec l'offre gratuite, SnipAlert vérifie Vinted toutes les 5 minutes. Avec Premium, les alertes sont instantanées et tu peux en avoir 20 en même temps.",
+                    "Avec l'offre gratuite, SnipAlert vérifie Vinted toutes les minutes. Avec Premium, les alertes sont instantanées et tu peux en avoir 20 en même temps.",
                     "La notification affiche le prix et l'état. Tu la touches, l'annonce s'ouvre sur Vinted et tu décides.",
                 ],
             },
@@ -104,7 +104,7 @@ export const LANDING_PAGES: LandingPage[] = [
         questions: [
             {
                 question: "Existe-t-il un bot Vinted gratuit ?",
-                answer: "Oui. L'offre Free de SnipAlert surveille une recherche Vinted toutes les 5 minutes, sans carte bancaire.",
+                answer: "Oui. L'offre Free de SnipAlert surveille une recherche Vinted toutes les minutes, sans carte bancaire.",
             },
             {
                 question: "Faut-il installer quelque chose ?",

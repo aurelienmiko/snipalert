@@ -66,7 +66,7 @@ export default async function SubscriptionPage({
                 <p className="text-muted-foreground mt-2">
                     {isPremium
                         ? "Toutes tes alertes tournent à pleine vitesse."
-                        : `Avec Free, tu as ${PLANS.free.alerts} alerte active, vérifiée toutes les 5 minutes.`}
+                        : `Avec Free, tu as ${PLANS.free.alerts} alerte active, vérifiée toutes les minutes.`}
                 </p>
             </div>
 

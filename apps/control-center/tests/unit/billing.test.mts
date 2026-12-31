@@ -173,11 +173,11 @@ test("an old subscription or a stale read cannot remove a paid plan", async () =
 });
 
 test("members get the speed of their plan and admins their own", () => {
-    assert.equal(plans.applyPlanDelay("free", 1500), 300_000);
+    assert.equal(plans.applyPlanDelay("free", 1500), 60_000);
     assert.equal(plans.applyPlanDelay("premium", 1500), 10_000);
     assert.equal(plans.applyPlanDelay("premium", 300_000), 10_000);
     assert.equal(plans.applyPlanDelay("admin", 1500), 1500);
-    assert.equal(plans.applyPlanDelay(null, 1500), 300_000);
+    assert.equal(plans.applyPlanDelay(null, 1500), 60_000);
 
     const worker = readFileSync(
         new URL("../../../worker/internal/database/store.go", import.meta.url),
