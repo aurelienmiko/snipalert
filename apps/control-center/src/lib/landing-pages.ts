@@ -22,7 +22,7 @@ export const LANDING_PAGES: LandingPage[] = [
     {
         slug: "alerte-vinted",
         label: "Alerte Vinted",
-        title: "Alerte Vinted : notification quasi instantanée | SnipAlert",
+        title: "Alerte Vinted : notification instantanée | SnipAlert",
         description:
             "Crée une alerte Vinted gratuite avec ta marque, ta taille et ton prix. Tu reçois une notification sur ton téléphone, Telegram ou Discord.",
         heading:
@@ -48,7 +48,7 @@ export const LANDING_PAGES: LandingPage[] = [
             {
                 title: "À quelle vitesse arrive l'alerte ?",
                 paragraphs: [
-                    "Avec l'offre gratuite, SnipAlert vérifie Vinted toutes les 5 minutes. Avec Premium, c'est toutes les 10 secondes, pour 20 alertes en même temps : l'alerte est quasi instantanée.",
+                    "Avec l'offre gratuite, SnipAlert vérifie Vinted toutes les 5 minutes. Avec Premium, les alertes sont instantanées et tu peux en avoir 20 en même temps.",
                     "La notification affiche le prix et l'état. Tu la touches, l'annonce s'ouvre sur Vinted et tu décides.",
                 ],
             },

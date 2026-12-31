@@ -100,7 +100,7 @@ const steps = [
 
 const comparison = [
     ["Quand ça cherche", "Quand tu y penses", "Jour et nuit"],
-    ["Vitesse", "Quand tu actualises", "Toutes les 10 s en Premium"],
+    ["Vitesse", "Quand tu actualises", "Instantané avec Premium"],
     ["Prix du marché", "À comparer toi-même", "Estimé pour toi"],
     ["Annonces douteuses", "À repérer toi-même", "Signalées"],
     ["Tes marges", "Dans un tableur", "Calculées pour toi"],
@@ -109,8 +109,8 @@ const comparison = [
 const classics = [
     {
         icon: BellRing,
-        title: "Des alertes quasi instantanées",
-        copy: "Avec Premium, Vinted est vérifié toutes les 10 secondes. Tu es prévenu sur ton téléphone, ton ordinateur, Telegram ou Discord.",
+        title: "Des alertes instantanées",
+        copy: "Avec Premium, tu es prévenu tout de suite sur ton téléphone, ton ordinateur, Telegram ou Discord.",
         tone: "bg-[#ff6a2b] text-[#14161f]",
     },
     {
@@ -210,7 +210,7 @@ const plans = [
         copy: "Pour ne rien rater et arriver avant les autres.",
         items: [
             `${PLANS.premium.alerts} alertes actives`,
-            "Alertes quasi instantanées, toutes les 10 secondes",
+            "Alertes instantanées",
             "Prix du marché et signaux d'arnaque",
             "Suivi des baisses de prix",
             "Achats, ventes et marges",
@@ -399,8 +399,8 @@ export default async function Home() {
                     Créer mon alerte
                 </Link>
                 <p className="text-muted-foreground mt-4 text-[15px]">
-                    Alertes quasi instantanées avec Premium. Sans connecter ton
-                    compte Vinted.
+                    Alertes instantanées avec Premium. Sans connecter ton compte
+                    Vinted.
                 </p>
                 <DashboardExample />
             </section>
