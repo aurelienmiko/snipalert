@@ -4,7 +4,7 @@ import {
     LegalSection,
 } from "@/components/marketing/legal-page";
 import { readLegalContact } from "@/lib/legal";
-import { PLANS, PREMIUM_PRICE_LABEL, WITHDRAWAL_DAYS } from "@/lib/plans";
+import { PLANS, PREMIUM_PRICE_LABEL } from "@/lib/plans";
 import { buildMarketingMetadata } from "@/lib/seo";
 import { connection } from "next/server";
 import Link from "next/link";
@@ -128,24 +128,16 @@ export default async function TermsPage() {
 
             <LegalSection title="6. Droit de rétractation">
                 <p>
-                    Si tu es un consommateur, tu as {WITHDRAWAL_DAYS} jours
-                    après la date de ton abonnement pour changer d&apos;avis,
-                    sans donner de raison. Tu es remboursé en entier, même si tu
-                    as déjà utilisé Premium.
+                    Un consommateur a 14 jours après la date de son abonnement
+                    pour se rétracter, sans donner de raison. Il suffit
+                    d&apos;écrire à <ContactLine email={email} /> avec
+                    l&apos;adresse e-mail du compte.
                 </p>
                 <p>
-                    Va dans{" "}
-                    <Link href="/login?returnTo=/abonnement">
-                        Abonnement, « Renoncer au contrat ici »
-                    </Link>
-                    , ou envoie une déclaration claire à{" "}
-                    <ContactLine email={email} />, par exemple : « Je vous
-                    notifie ma rétractation du contrat SnipAlert Premium
-                    souscrit le [date]. Nom, adresse e-mail du compte, date. »
-                </p>
-                <p>
-                    Le remboursement est fait au plus tard {WITHDRAWAL_DAYS}{" "}
-                    jours après ta demande, sur le moyen de paiement utilisé.
+                    Comme tu demandes à profiter de Premium tout de suite, les
+                    jours écoulés avant ta demande restent dus. Le reste du mois
+                    est remboursé sous 14 jours, sur le moyen de paiement
+                    utilisé.
                 </p>
             </LegalSection>
 

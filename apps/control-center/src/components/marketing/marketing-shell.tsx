@@ -121,7 +121,7 @@ export function MarketingFooter() {
                             ["Conditions de vente", "/conditions-de-vente"],
                             ["Confidentialité", "/confidentialite"],
                             [
-                                "Résilier ou renoncer au contrat",
+                                "Résilier mon contrat",
                                 "/login?returnTo=/abonnement",
                             ],
                         ].map(([label, href]) => (

@@ -2,13 +2,8 @@
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { logAuditEvent } from "@/lib/audit";
-import {
-    getStripe,
-    readBillingConfig,
-    refundAndCancel,
-} from "@/lib/billing.server";
-import { canWithdraw, isEntitledStatus } from "@/lib/plans";
+import { getStripe, readBillingConfig } from "@/lib/billing.server";
+import { isEntitledStatus } from "@/lib/plans";
 import { readSeoConfig } from "@/lib/seo";
 import { redirect } from "next/navigation";
 
@@ -78,39 +73,4 @@ export async function openBillingPortal() {
         return_url: `${readSeoConfig().origin}/abonnement`,
     });
     redirect(portal.url);
-}
-
-/** The online right of withdrawal: a full refund during the legal period. */
-export async function withdrawFromContract(formData: FormData) {
-    const member = await requireMember();
-    const name = String(formData.get("name") ?? "")
-        .trim()
-        .slice(0, 120);
-    const billing = await db.billing_subscriptions.findUnique({
-        where: { user_id: member.id },
-    });
-    if (
-        !name ||
-        !billing?.stripe_subscription_id ||
-        !isEntitledStatus(billing.status) ||
-        !canWithdraw(billing.started_at)
-    ) {
-        redirect("/abonnement/retractation");
-    }
-
-    let failed = false;
-    try {
-        await refundAndCancel(billing.stripe_subscription_id);
-        await logAuditEvent({
-            userId: member.id,
-            action: "billing.withdrawn",
-            targetType: "subscription",
-            targetId: billing.stripe_subscription_id,
-            metadata: { name },
-        });
-    } catch (error) {
-        console.error("[billing] withdrawal failed", error);
-        failed = true;
-    }
-    redirect(`/abonnement/retractation${failed ? "?erreur=1" : ""}`);
 }

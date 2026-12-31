@@ -3,13 +3,7 @@ import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { readBillingConfig, syncCheckoutSession } from "@/lib/billing.server";
 import { db } from "@/lib/db";
-import {
-    canWithdraw,
-    isEntitledStatus,
-    PLANS,
-    PREMIUM_PRICE_LABEL,
-    WITHDRAWAL_DAYS,
-} from "@/lib/plans";
+import { isEntitledStatus, PLANS, PREMIUM_PRICE_LABEL } from "@/lib/plans";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -142,8 +136,9 @@ export default async function SubscriptionPage({
                                         className="font-semibold underline underline-offset-4"
                                     >
                                         conditions de vente
-                                    </Link>
-                                    .
+                                    </Link>{" "}
+                                    et je demande à profiter de Premium tout de
+                                    suite.
                                 </span>
                             </label>
                             <Button
@@ -166,18 +161,6 @@ export default async function SubscriptionPage({
                         {billing.cancel_at_period_end
                             ? `Résilié. Tu gardes Premium jusqu'au ${date.format(billing.current_period_end)}.`
                             : `Prochain paiement le ${date.format(billing.current_period_end)}.`}
-                    </p>
-                )}
-                {subscribed && canWithdraw(billing?.started_at ?? null) && (
-                    <p className="mt-4 text-sm">
-                        Tu as changé d&apos;avis ? Tu as {WITHDRAWAL_DAYS} jours
-                        pour être remboursé.{" "}
-                        <Link
-                            href="/abonnement/retractation"
-                            className="font-semibold underline underline-offset-4"
-                        >
-                            Renoncer au contrat ici
-                        </Link>
                     </p>
                 )}
                 {!subscribed && !isPremium && available && (
