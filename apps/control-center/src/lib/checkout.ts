@@ -300,6 +300,7 @@ export function isCheckoutUrl(raw: unknown, domain: string): raw is string {
 // flag is kept so a validation link cannot come back as a real purchase.
 export function checkoutReturnPath(raw?: unknown) {
     if (typeof raw !== "string") return "/dashboard";
+    if (raw === "/abonnement") return raw;
     const match = raw.match(
         /^\/checkout\/([1-9]\d*)\/([1-9]\d*)(?:\?validate=1)?$/,
     );

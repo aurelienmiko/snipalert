@@ -1,5 +1,7 @@
 import { auth } from "@/auth";
 import { absoluteMarketingUrl, buildMarketingMetadata } from "@/lib/seo";
+import { readBillingConfig } from "@/lib/billing.server";
+import { PLANS, PREMIUM_PRICE_LABEL } from "@/lib/plans";
 import { MarginCalculator } from "@/components/marketing/margin-calculator";
 import { Check, Plus, Smartphone, TriangleAlert } from "lucide-react";
 import Link from "next/link";
@@ -141,6 +143,36 @@ const questions = [
     {
         question: "SnipAlert est-il lié à Vinted ?",
         answer: "Non. C'est un service indépendant, ni affilié à Vinted ni approuvé par Vinted, dont les conditions d'utilisation limitent les outils automatisés.",
+    },
+];
+
+const plans = [
+    {
+        name: "Free",
+        price: "0 €",
+        copy: "Pour essayer, sans carte bancaire.",
+        items: [
+            "1 alerte active",
+            "Vérification toutes les 5 minutes",
+            "Notifications sur téléphone et ordinateur",
+            "Messages sur Telegram et Discord",
+        ],
+        action: "Commencer gratuitement",
+        href: "/login",
+    },
+    {
+        name: "Premium",
+        price: PREMIUM_PRICE_LABEL,
+        copy: "Pour revendre et arriver avant les autres.",
+        items: [
+            `${PLANS.premium.alerts} alertes actives`,
+            "Vérification toutes les 30 secondes",
+            "Prix du marché et signaux d'arnaque",
+            "Suivi des baisses de prix",
+            "Achats, ventes et marges",
+        ],
+        action: "Choisir Premium",
+        href: "/login?returnTo=/abonnement",
     },
 ];
 
@@ -552,6 +584,67 @@ export default async function Home() {
                 </h2>
                 <MarginCalculator />
             </section>
+
+            {readBillingConfig() && (
+                <section
+                    id="tarifs"
+                    className="mx-auto max-w-6xl scroll-mt-16 px-4 pb-20 sm:px-6 sm:pb-28"
+                >
+                    <h2 className={sectionTitle}>
+                        Commence gratuitement. Passe en Premium quand tu veux
+                        aller plus vite.
+                    </h2>
+                    <div className="mt-10 grid gap-5 md:grid-cols-2">
+                        {plans.map((plan) => {
+                            const premium = plan.name === "Premium";
+                            return (
+                                <div
+                                    key={plan.name}
+                                    className={`flex flex-col rounded-3xl p-7 sm:p-10 ${premium ? "bg-[#14161f] text-white" : "bg-muted"}`}
+                                >
+                                    <h3 className="font-brand text-2xl font-extrabold">
+                                        {plan.name}
+                                    </h3>
+                                    <p className="font-brand mt-4 text-5xl font-extrabold tracking-[-0.04em] sm:text-6xl">
+                                        {plan.price}
+                                        <span className="text-lg font-medium tracking-normal opacity-75">
+                                            {" "}
+                                            par mois
+                                        </span>
+                                    </p>
+                                    <p className="mt-3 text-lg opacity-80">
+                                        {plan.copy}
+                                    </p>
+                                    <ul className="mt-7 mb-9 space-y-3 text-[17px] leading-snug">
+                                        {plan.items.map((item) => (
+                                            <li
+                                                key={item}
+                                                className="flex gap-2.5"
+                                            >
+                                                <Check
+                                                    aria-hidden="true"
+                                                    className="mt-0.5 size-5 shrink-0 text-[#ff6a2b]"
+                                                />
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <Link
+                                        href={plan.href}
+                                        className={`mt-auto inline-flex min-h-14 items-center justify-center rounded-full px-7 text-lg font-bold transition-colors ${premium ? "bg-[#ff6a2b] text-[#14161f] hover:bg-[#ff8552]" : "bg-foreground text-background hover:bg-foreground/85"}`}
+                                    >
+                                        {plan.action}
+                                    </Link>
+                                </div>
+                            );
+                        })}
+                    </div>
+                    <p className="text-muted-foreground mt-5">
+                        Premium se renouvelle chaque mois et se résilie en ligne
+                        à tout moment.
+                    </p>
+                </section>
+            )}
 
             <section className="bg-muted">
                 <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">

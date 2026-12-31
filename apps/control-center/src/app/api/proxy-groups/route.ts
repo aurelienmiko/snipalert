@@ -1,4 +1,4 @@
-import { guardApiFeature } from "@/lib/features.server";
+import { getFeatureAccessForUser } from "@/lib/features.server";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
@@ -11,11 +11,12 @@ export async function GET() {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const featureDenied = await guardApiFeature(
-        session.user.id,
+    // The alert forms load their settings here, so a member whose plan has no
+    // proxy groups gets an empty list instead of an error.
+    const access = await getFeatureAccessForUser(
         "proxy_groups",
+        session.user.id,
     );
-    if (featureDenied) return featureDenied;
 
     const [groups, user, freeProxy, freeProxyUsage] = await Promise.all([
         db.proxy_groups.findMany({
@@ -37,7 +38,7 @@ export async function GET() {
 
     return NextResponse.json({
         role: user?.role ?? "free",
-        groups: groups.map((g) => ({
+        groups: (access.allowed ? groups : []).map((g) => ({
             id: g.id,
             name: g.name,
             proxyCount: g.proxies.split("\n").filter((l) => l.trim()).length,

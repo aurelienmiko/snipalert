@@ -662,35 +662,43 @@ export default function EditMonitorPage() {
                                 </div>
                             </ActiveFilterField>
 
-                            <div className="space-y-2">
-                                <Label
-                                    htmlFor="query_delay_ms"
-                                    className="text-[13px]"
-                                >
-                                    Query Delay
-                                </Label>
-                                <Input
-                                    type="number"
+                            {userRole === "admin" ? (
+                                <div className="space-y-2">
+                                    <Label
+                                        htmlFor="query_delay_ms"
+                                        className="text-[13px]"
+                                    >
+                                        Query Delay
+                                    </Label>
+                                    <Input
+                                        type="number"
+                                        name="query_delay_ms"
+                                        id="query_delay_ms"
+                                        min={MIN_QUERY_DELAY_MS}
+                                        max={MAX_QUERY_DELAY_MS}
+                                        step={100}
+                                        defaultValue={
+                                            monitor.query_delay_ms ??
+                                            DEFAULT_QUERY_DELAY_MS
+                                        }
+                                        onInput={handleQueryDelayInput}
+                                        onBlur={handleQueryDelayBlur}
+                                        required
+                                    />
+                                    <p className="text-muted-foreground text-[12px]">
+                                        Time between Vinted catalog checks in
+                                        milliseconds. Between Min.{" "}
+                                        {MIN_QUERY_DELAY_MS} ms. - Max.{" "}
+                                        {MAX_QUERY_DELAY_MS} ms.
+                                    </p>
+                                </div>
+                            ) : (
+                                <input
+                                    type="hidden"
                                     name="query_delay_ms"
-                                    id="query_delay_ms"
-                                    min={MIN_QUERY_DELAY_MS}
-                                    max={MAX_QUERY_DELAY_MS}
-                                    step={100}
-                                    defaultValue={
-                                        monitor.query_delay_ms ??
-                                        DEFAULT_QUERY_DELAY_MS
-                                    }
-                                    onInput={handleQueryDelayInput}
-                                    onBlur={handleQueryDelayBlur}
-                                    required
+                                    value={DEFAULT_QUERY_DELAY_MS}
                                 />
-                                <p className="text-muted-foreground text-[12px]">
-                                    Time between Vinted catalog checks in
-                                    milliseconds. Between Min.{" "}
-                                    {MIN_QUERY_DELAY_MS} ms. - Max.{" "}
-                                    {MAX_QUERY_DELAY_MS} ms.
-                                </p>
-                            </div>
+                            )}
 
                             <div className="space-y-2">
                                 <Label className="text-[13px]">
@@ -1135,111 +1143,90 @@ export default function EditMonitorPage() {
                             />
                         </FormSection>
 
-                        <FormSection
-                            id="monitor-proxy-source"
-                            title="Proxy Source"
-                            description="Select the connection pool used for Vinted checks."
-                            icon={Network}
-                            summary={selectedProxySummary}
-                        >
-                            <div className="space-y-2">
-                                <Label className="text-[13px]">
-                                    Proxy Source
-                                </Label>
-                                {loading ? (
-                                    <div className="bg-muted h-10 animate-pulse rounded-md" />
-                                ) : (
-                                    <>
-                                        {ownProxyUsage && (
-                                            <OwnProxyUsageSummary
-                                                usage={ownProxyUsage}
+                        {userRole === "admin" ? (
+                            <FormSection
+                                id="monitor-proxy-source"
+                                title="Proxy Source"
+                                description="Select the connection pool used for Vinted checks."
+                                icon={Network}
+                                summary={selectedProxySummary}
+                            >
+                                <div className="space-y-2">
+                                    <Label className="text-[13px]">
+                                        Proxy Source
+                                    </Label>
+                                    {loading ? (
+                                        <div className="bg-muted h-10 animate-pulse rounded-md" />
+                                    ) : (
+                                        <>
+                                            {ownProxyUsage && (
+                                                <OwnProxyUsageSummary
+                                                    usage={ownProxyUsage}
+                                                />
+                                            )}
+                                            <RegionPoolStatus
+                                                freeProxy={freeProxy}
+                                                selectedRegion={selectedRegion}
+                                                onSelectRegion={
+                                                    setSelectedRegion
+                                                }
                                             />
-                                        )}
-                                        <RegionPoolStatus
-                                            freeProxy={freeProxy}
-                                            selectedRegion={selectedRegion}
-                                            onSelectRegion={setSelectedRegion}
-                                        />
-                                        <select
-                                            name="proxy_group_id"
-                                            value={selectedProxyGroup}
-                                            onChange={(e) =>
-                                                setSelectedProxyGroup(
-                                                    e.target.value,
-                                                )
-                                            }
-                                            className="border-input bg-background text-foreground h-10 w-full rounded-md border px-3 text-[13px] focus:ring-2 focus:ring-slate-900 focus:ring-offset-1 focus:outline-none"
-                                            required={userRole === "free"}
-                                        >
-                                            {userRole === "free" && (
-                                                <option value="" disabled>
-                                                    Select a proxy source
-                                                </option>
-                                            )}
-                                            {(isFreeProxyAvailableForRegion ||
-                                                selectedProxyGroup ===
-                                                    "free") && (
-                                                <option
-                                                    value="free"
-                                                    disabled={
-                                                        !isFreeProxyAvailableForRegion
-                                                    }
-                                                >
-                                                    Free Proxy Pool (
-                                                    {
-                                                        selectedRegionFreeProxyCount
-                                                    }{" "}
-                                                    safe
-                                                    {isFreeProxyAvailableForRegion
-                                                        ? isFreeProxyReadyForRegion
-                                                            ? ""
-                                                            : ", recovering"
-                                                        : ", disabled"}
+                                            <select
+                                                name="proxy_group_id"
+                                                value={selectedProxyGroup}
+                                                onChange={(e) =>
+                                                    setSelectedProxyGroup(
+                                                        e.target.value,
                                                     )
-                                                </option>
-                                            )}
-                                            {(userRole === "premium" ||
-                                                userRole === "admin") && (
-                                                <option value="server">
-                                                    Server Proxies (Premium)
-                                                </option>
-                                            )}
-                                            {proxyGroups.length === 0 &&
-                                                userRole === "free" &&
-                                                !isFreeProxyAvailableForRegion && (
-                                                    <option value="" disabled>
-                                                        No proxy groups — create
-                                                        one first
+                                                }
+                                                className="border-input bg-background text-foreground h-10 w-full rounded-md border px-3 text-[13px] focus:ring-2 focus:ring-slate-900 focus:ring-offset-1 focus:outline-none"
+                                            >
+                                                {(isFreeProxyAvailableForRegion ||
+                                                    selectedProxyGroup ===
+                                                        "free") && (
+                                                    <option
+                                                        value="free"
+                                                        disabled={
+                                                            !isFreeProxyAvailableForRegion
+                                                        }
+                                                    >
+                                                        Free Proxy Pool (
+                                                        {
+                                                            selectedRegionFreeProxyCount
+                                                        }{" "}
+                                                        safe
+                                                        {isFreeProxyAvailableForRegion
+                                                            ? isFreeProxyReadyForRegion
+                                                                ? ""
+                                                                : ", recovering"
+                                                            : ", disabled"}
+                                                        )
                                                     </option>
                                                 )}
-                                            {proxyGroups.map((g) => (
-                                                <option
-                                                    key={g.id}
-                                                    value={g.id.toString()}
-                                                >
-                                                    {g.name} ({g.proxyCount}{" "}
-                                                    proxies)
+                                                <option value="server">
+                                                    Server Proxies
                                                 </option>
-                                            ))}
-                                        </select>
-                                        {userRole === "free" &&
-                                            proxyGroups.length === 0 &&
-                                            !isFreeProxyAvailableForRegion && (
-                                                <p className="text-[12px] text-amber-600">
-                                                    You need to{" "}
-                                                    <Link
-                                                        href="/proxies"
-                                                        className="font-medium underline"
+                                                {proxyGroups.map((g) => (
+                                                    <option
+                                                        key={g.id}
+                                                        value={g.id.toString()}
                                                     >
-                                                        create a proxy group
-                                                    </Link>{" "}
-                                                    before using a monitor.
-                                                </p>
-                                            )}
-                                    </>
-                                )}
-                            </div>
-                        </FormSection>
+                                                        {g.name} ({g.proxyCount}{" "}
+                                                        proxies)
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </>
+                                    )}
+                                </div>
+                            </FormSection>
+                        ) : (
+                            <input
+                                type="hidden"
+                                name="proxy_group_id"
+                                value="server"
+                            />
+                        )}
 
                         <FormSection
                             id="monitor-preview"
@@ -1326,6 +1313,7 @@ export default function EditMonitorPage() {
                                     type="submit"
                                     className="w-full gap-1.5 sm:w-auto"
                                     disabled={
+                                        userRole === "admin" &&
                                         selectedProxyGroup === "free" &&
                                         !isFreeProxyAvailableForRegion
                                     }

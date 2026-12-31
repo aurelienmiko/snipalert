@@ -1,5 +1,6 @@
 "use server";
 
+import { applyPlanDelay } from "@/lib/plans";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { rememberDiscordWebhook } from "@/lib/discord-webhooks.server";
@@ -561,8 +562,14 @@ export async function bulkUpdateMonitors(input: BulkMonitorUpdateInput) {
         Boolean(input.notifications);
     if (!hasChanges) throw new Error("Choose at least one change");
 
+    const member = await db.user.findUnique({
+        where: { id: userId },
+        select: { role: true },
+    });
     const updateData = {
-        ...(queryDelayMs !== null ? { query_delay_ms: queryDelayMs } : {}),
+        ...(queryDelayMs !== null
+            ? { query_delay_ms: applyPlanDelay(member?.role, queryDelayMs) }
+            : {}),
         ...(quietHours
             ? {
                   quiet_hours_enabled: quietHours.enabled,

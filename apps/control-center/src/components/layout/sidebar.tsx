@@ -11,6 +11,7 @@ import {
     LogOut,
     Globe,
     Shield,
+    CreditCard,
     User,
     BookOpen,
     X,
@@ -94,6 +95,7 @@ const primaryNavItems: NavItem[] = [
 
 const accountNavItems: NavItem[] = [
     { href: "/account", label: "Compte", icon: User },
+    { href: "/abonnement", label: "Abonnement", icon: CreditCard },
     {
         href: "/your-listings",
         label: "Mes annonces",

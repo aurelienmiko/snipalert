@@ -1,6 +1,7 @@
 import { BrandName, LogoMark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { readBillingConfig } from "@/lib/billing.server";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
@@ -24,6 +25,14 @@ export function MarketingHeader() {
                     >
                         Fonctionnalités
                     </Link>
+                    {readBillingConfig() && (
+                        <Link
+                            href="/#tarifs"
+                            className="hover:text-primary text-[15px] font-semibold transition-colors"
+                        >
+                            Tarifs
+                        </Link>
+                    )}
                     <ThemeToggle compact />
                     <Button asChild className="font-semibold">
                         <Link href="/login">Connexion</Link>

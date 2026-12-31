@@ -86,10 +86,26 @@ model User {
   finance_expenses             finance_expenses[]
   finance_settings             finance_settings?
   finance_sync_dismissals      finance_sync_dismissals[]
+  billing_subscription         billing_subscriptions?
 
   @@index([name])
   @@index([createdAt])
   @@index([last_dashboard_seen_at])
+}
+
+/// Stripe subscription of a member. The role follows it, see lib/billing.server.ts.
+model billing_subscriptions {
+  user_id                String    @id
+  user                   User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  stripe_customer_id     String    @unique @db.VarChar(255)
+  stripe_subscription_id String?   @unique @db.VarChar(255)
+  status                 String    @default("none") @db.VarChar(30)
+  current_period_end     DateTime? @db.Timestamp(6)
+  cancel_at_period_end   Boolean   @default(false)
+  granted_premium        Boolean   @default(false)
+  fetched_at             DateTime? @db.Timestamp(6)
+  created_at             DateTime  @default(now()) @db.Timestamp(6)
+  updated_at             DateTime  @updatedAt @db.Timestamp(6)
 }
 
 model github_reward_accounts {

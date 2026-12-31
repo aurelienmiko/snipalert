@@ -13,6 +13,7 @@ import {
     DEFAULT_QUERY_DELAY_MS,
     normalizeQueryDelayMs,
 } from "@/lib/monitor-delay";
+import { applyPlanDelay } from "@/lib/plans";
 import { normalizeQuietHours } from "@/lib/monitor-schedule";
 import {
     getMonitorActivationState,
@@ -124,6 +125,15 @@ async function isFreeProxyPoolAvailable(region: string) {
     );
 }
 
+/** Raises a requested interval to the fastest one the member's plan allows. */
+async function planQueryDelay(userId: string, requestedMs: number) {
+    const user = await db.user.findUnique({
+        where: { id: userId },
+        select: { role: true },
+    });
+    return applyPlanDelay(user?.role, requestedMs);
+}
+
 async function resolveMonitorProxySelection(
     userId: string,
     rawValue: string,
@@ -131,10 +141,6 @@ async function resolveMonitorProxySelection(
     allowExistingFreeRegion = false,
 ) {
     const proxyGroupRaw = rawValue?.trim() ?? "";
-    const user = await db.user.findUnique({
-        where: { id: userId },
-        select: { role: true },
-    });
 
     if (proxyGroupRaw === "free") {
         const access = await getFeatureAccessForUser("free_proxy_pool", userId);
@@ -151,9 +157,6 @@ async function resolveMonitorProxySelection(
     }
 
     if (proxyGroupRaw === "server") {
-        if (user?.role !== "premium" && user?.role !== "admin") {
-            throw new Error("Server proxies require a premium account");
-        }
         return { proxyGroupId: null, proxySource: "server" };
     }
 
@@ -171,10 +174,6 @@ async function resolveMonitorProxySelection(
         });
         if (!group) throw new Error("Invalid proxy group");
         return { proxyGroupId: pgId, proxySource: "group" };
-    }
-
-    if (user?.role === "free") {
-        throw new Error("You must select a proxy group or free proxy pool");
     }
 
     return { proxyGroupId: null, proxySource: "server" };
@@ -207,8 +206,11 @@ export async function createMonitor(
     const antiKeywords = normalizeMonitorAntiKeywords(
         formData.get("anti_keywords"),
     );
-    const queryDelayMs = normalizeQueryDelayMs(formData.get("query_delay_ms"));
-    const quietHours = normalizeQuietHours(formData, queryDelayMs);
+    const requestedDelayMs = normalizeQueryDelayMs(
+        formData.get("query_delay_ms"),
+    );
+    const quietHours = normalizeQuietHours(formData, requestedDelayMs);
+    const queryDelayMs = await planQueryDelay(userId, requestedDelayMs);
     const priceMin = formData.get("price_min")
         ? Number(formData.get("price_min"))
         : null;
@@ -826,8 +828,11 @@ export async function updateMonitor(id: number, formData: FormData) {
     const antiKeywords = normalizeMonitorAntiKeywords(
         formData.get("anti_keywords"),
     );
-    const queryDelayMs = normalizeQueryDelayMs(formData.get("query_delay_ms"));
-    const quietHours = normalizeQuietHours(formData, queryDelayMs);
+    const requestedDelayMs = normalizeQueryDelayMs(
+        formData.get("query_delay_ms"),
+    );
+    const quietHours = normalizeQuietHours(formData, requestedDelayMs);
+    const queryDelayMs = await planQueryDelay(userId, requestedDelayMs);
     const priceMin = formData.get("price_min")
         ? Number(formData.get("price_min"))
         : null;
@@ -1032,8 +1037,11 @@ export async function updateMonitorAndReturn(
     const antiKeywords = normalizeMonitorAntiKeywords(
         formData.get("anti_keywords"),
     );
-    const queryDelayMs = normalizeQueryDelayMs(formData.get("query_delay_ms"));
-    const quietHours = normalizeQuietHours(formData, queryDelayMs);
+    const requestedDelayMs = normalizeQueryDelayMs(
+        formData.get("query_delay_ms"),
+    );
+    const quietHours = normalizeQuietHours(formData, requestedDelayMs);
+    const queryDelayMs = await planQueryDelay(userId, requestedDelayMs);
     const priceMin = formData.get("price_min")
         ? Number(formData.get("price_min"))
         : null;
