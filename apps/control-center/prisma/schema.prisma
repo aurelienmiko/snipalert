@@ -100,6 +100,7 @@ model billing_subscriptions {
   stripe_customer_id     String    @unique @db.VarChar(255)
   stripe_subscription_id String?   @unique @db.VarChar(255)
   status                 String    @default("none") @db.VarChar(30)
+  started_at             DateTime? @db.Timestamp(6)
   current_period_end     DateTime? @db.Timestamp(6)
   cancel_at_period_end   Boolean   @default(false)
   granted_premium        Boolean   @default(false)

@@ -3,9 +3,16 @@ import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { readBillingConfig, syncCheckoutSession } from "@/lib/billing.server";
 import { db } from "@/lib/db";
-import { isEntitledStatus, PLANS, PREMIUM_PRICE_LABEL } from "@/lib/plans";
+import {
+    canWithdraw,
+    isEntitledStatus,
+    PLANS,
+    PREMIUM_PRICE_LABEL,
+    WITHDRAWAL_DAYS,
+} from "@/lib/plans";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = { title: "Abonnement | SnipAlert" };
@@ -108,7 +115,7 @@ export default async function SubscriptionPage({
                     {subscribed ? (
                         <form action={openBillingPortal}>
                             <Button type="submit" size="lg" variant="outline">
-                                Gérer ou résilier mon abonnement
+                                Résilier ou gérer mon contrat
                             </Button>
                         </form>
                     ) : isPremium ? (
@@ -116,7 +123,29 @@ export default async function SubscriptionPage({
                             Ton accès est offert, tu n&apos;as rien à payer.
                         </p>
                     ) : available ? (
-                        <form action={startPremiumCheckout}>
+                        <form
+                            action={startPremiumCheckout}
+                            className="space-y-5"
+                        >
+                            <label className="flex items-start gap-3">
+                                <input
+                                    type="checkbox"
+                                    name="terms"
+                                    required
+                                    className="mt-1 size-5 shrink-0 accent-[#ff6a2b]"
+                                />
+                                <span>
+                                    J&apos;accepte les{" "}
+                                    <Link
+                                        href="/conditions-de-vente"
+                                        target="_blank"
+                                        className="font-semibold underline underline-offset-4"
+                                    >
+                                        conditions de vente
+                                    </Link>
+                                    .
+                                </span>
+                            </label>
                             <Button
                                 type="submit"
                                 size="lg"
@@ -137,6 +166,18 @@ export default async function SubscriptionPage({
                         {billing.cancel_at_period_end
                             ? `Résilié. Tu gardes Premium jusqu'au ${date.format(billing.current_period_end)}.`
                             : `Prochain paiement le ${date.format(billing.current_period_end)}.`}
+                    </p>
+                )}
+                {subscribed && canWithdraw(billing?.started_at ?? null) && (
+                    <p className="mt-4 text-sm">
+                        Tu as changé d&apos;avis ? Tu as {WITHDRAWAL_DAYS} jours
+                        pour être remboursé.{" "}
+                        <Link
+                            href="/abonnement/retractation"
+                            className="font-semibold underline underline-offset-4"
+                        >
+                            Renoncer au contrat ici
+                        </Link>
                     </p>
                 )}
                 {!subscribed && !isPremium && available && (

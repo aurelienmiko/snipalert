@@ -80,6 +80,7 @@ export async function syncSubscription(subscriptionId: string) {
                 stripe_customer_id: stripeCustomerId,
                 stripe_subscription_id: subscription.id,
                 status: subscription.status,
+                started_at: new Date(subscription.start_date * 1000),
                 current_period_end: periodEnd
                     ? new Date(periodEnd * 1000)
                     : null,
@@ -141,6 +142,42 @@ export async function syncSubscription(subscriptionId: string) {
         },
         { allowBanned: true },
     );
+}
+
+/** Refunds everything paid for a subscription and ends it at once. */
+export async function refundAndCancel(subscriptionId: string) {
+    const stripe = getStripe();
+    // Refund first: if a step fails, the member can simply try again.
+    for await (const invoice of stripe.invoices.list({
+        subscription: subscriptionId,
+        status: "paid",
+    })) {
+        for await (const { payment } of stripe.invoicePayments.list({
+            invoice: invoice.id,
+            status: "paid",
+        })) {
+            const intent =
+                typeof payment.payment_intent === "string"
+                    ? payment.payment_intent
+                    : payment.payment_intent?.id;
+            if (!intent) continue;
+            try {
+                await stripe.refunds.create({
+                    payment_intent: intent,
+                    reason: "requested_by_customer",
+                });
+            } catch (error) {
+                if (
+                    !(error instanceof Stripe.errors.StripeError) ||
+                    error.code !== "charge_already_refunded"
+                ) {
+                    throw error;
+                }
+            }
+        }
+    }
+    await stripe.subscriptions.cancel(subscriptionId);
+    await syncSubscription(subscriptionId);
 }
 
 /** Applies a finished checkout at once, without waiting for the webhook. */

@@ -43,11 +43,14 @@ function world(role: string, options: { billing?: Billing; active?: number }) {
         role,
         billing: options.billing ?? null,
         paused: [] as number[],
+        calls: [] as string[],
+        refundError: null as Error | null,
         subscription: {
             id: "sub_1",
             status: "active",
             customer: "cus_1",
             metadata: { userId: "member" } as Record<string, string>,
+            start_date: 1_790_000_000,
             cancel_at: null,
             cancel_at_period_end: false,
             items: { data: [{ current_period_end: 1_800_000_000 }] },
@@ -80,8 +83,28 @@ function world(role: string, options: { billing?: Billing; active?: number }) {
         },
         audit_events: { create: async () => undefined },
     };
+    class StripeError extends Error {
+        code = "";
+    }
     class FakeStripe {
-        subscriptions = { retrieve: async () => state.subscription };
+        static errors = { StripeError };
+        subscriptions = {
+            retrieve: async () => state.subscription,
+            cancel: async (id: string) => {
+                state.calls.push(`cancel ${id}`);
+                state.subscription.status = "canceled";
+            },
+        };
+        invoices = { list: () => [{ id: "in_1" }] };
+        invoicePayments = {
+            list: () => [{ payment: { payment_intent: "pi_1" } }],
+        };
+        refunds = {
+            create: async (input: { payment_intent: string }) => {
+                if (state.refundError) throw state.refundError;
+                state.calls.push(`refund ${input.payment_intent}`);
+            },
+        };
     }
     const lib = load(
         "../../src/lib/billing.server.ts",
@@ -109,6 +132,8 @@ function world(role: string, options: { billing?: Billing; active?: number }) {
     );
     return {
         state,
+        StripeError,
+        withdraw: lib.refundAndCancel as (id: string) => Promise<void>,
         sync: lib.syncSubscription as (id: string) => Promise<unknown>,
     };
 }
@@ -169,6 +194,37 @@ test("an old subscription or a stale read cannot remove a paid plan", async () =
     stale.state.subscription.status = "canceled";
     await stale.sync("sub_1");
     assert.equal(stale.state.role, "premium");
+});
+
+test("a withdrawal refunds first, then ends the subscription", async () => {
+    const { state, sync, withdraw } = world("free", { active: 2 });
+    await sync("sub_1");
+    await withdraw("sub_1");
+    assert.deepEqual(state.calls, ["refund pi_1", "cancel sub_1"]);
+    assert.equal(state.role, "free");
+});
+
+test("a failed refund keeps the subscription, a repeated one finishes", async () => {
+    const { state, sync, withdraw, StripeError } = world("free", {});
+    await sync("sub_1");
+    state.refundError = new Error("network");
+    await assert.rejects(withdraw("sub_1"));
+    assert.equal(state.role, "premium");
+    assert.deepEqual(state.calls, []);
+
+    state.refundError = Object.assign(new StripeError("done"), {
+        code: "charge_already_refunded",
+    });
+    await withdraw("sub_1");
+    assert.equal(state.role, "free");
+});
+
+test("the refund right covers at least fourteen full days", () => {
+    const start = new Date("2027-01-01T10:00:00Z");
+    const on = (day: string) => plans.canWithdraw(start, new Date(day));
+    assert.equal(on("2027-01-15T23:00:00Z"), true);
+    assert.equal(on("2027-01-20T10:00:00Z"), false);
+    assert.equal(plans.canWithdraw(null), false);
 });
 
 test("plan intervals raise fast requests and leave admins alone", () => {

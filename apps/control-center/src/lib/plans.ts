@@ -21,6 +21,20 @@ export function applyPlanDelay(
     return Math.max(requestedMs, minimumDelayForRole(role));
 }
 
+/**
+ * Days a new subscription can be undone for a full refund. The legal period is
+ * 14 days, not counting the first one, and it moves past a weekend or holiday.
+ */
+export const WITHDRAWAL_DAYS = 14;
+const WITHDRAWAL_WINDOW_MS = 18 * 24 * 60 * 60 * 1000;
+
+export function canWithdraw(startedAt: Date | null, now = new Date()) {
+    return (
+        startedAt !== null &&
+        now.getTime() - startedAt.getTime() < WITHDRAWAL_WINDOW_MS
+    );
+}
+
 /** Stripe keeps retrying a failed card while a subscription is past due. */
 const ENTITLED_STATUSES = new Set(["active", "trialing", "past_due"]);
 

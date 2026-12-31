@@ -115,12 +115,26 @@ export function MarketingFooter() {
                         Service indépendant, non affilié à Vinted. Vinted est
                         une marque de son propriétaire.
                     </p>
-                    <Link
-                        href="/mentions-legales"
-                        className="mt-3 inline-block py-1.5 text-[15px] underline underline-offset-4 hover:text-white"
-                    >
-                        Mentions légales
-                    </Link>
+                    <ul className="mt-4 flex flex-wrap gap-x-6 text-[15px]">
+                        {[
+                            ["Mentions légales", "/mentions-legales"],
+                            ["Conditions de vente", "/conditions-de-vente"],
+                            ["Confidentialité", "/confidentialite"],
+                            [
+                                "Résilier ou renoncer au contrat",
+                                "/login?returnTo=/abonnement",
+                            ],
+                        ].map(([label, href]) => (
+                            <li key={href}>
+                                <Link
+                                    href={href}
+                                    className="inline-block py-1.5 underline underline-offset-4 hover:text-white"
+                                >
+                                    {label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
                 <nav aria-label="Guides">
                     <ul className="grid gap-x-8 gap-y-1 text-[15px] sm:grid-cols-2">
