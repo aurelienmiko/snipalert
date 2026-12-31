@@ -115,6 +115,12 @@ export function MarketingFooter() {
                         Service indépendant, non affilié à Vinted. Vinted est
                         une marque de son propriétaire.
                     </p>
+                    <Link
+                        href="/mentions-legales"
+                        className="mt-3 inline-block py-1.5 text-[15px] underline underline-offset-4 hover:text-white"
+                    >
+                        Mentions légales
+                    </Link>
                 </div>
                 <nav aria-label="Guides">
                     <ul className="grid gap-x-8 gap-y-1 text-[15px] sm:grid-cols-2">
