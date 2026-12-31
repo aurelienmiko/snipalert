@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { REGIONS } from "@/lib/regions";
 import { cn } from "@/lib/utils";
 import { Activity, ChevronDown, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 export type FreeProxyRegionHealth = {
     region: string;
@@ -90,11 +90,14 @@ export function FormSection({
                     {Icon && (
                         <span
                             className={cn(
-                                "bg-muted mt-0.5 flex shrink-0 items-center justify-center rounded-lg group-open:bg-emerald-500/10",
+                                "mt-0.5 flex shrink-0 items-center justify-center rounded-lg",
+                                isOpen
+                                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                                    : "bg-muted text-muted-foreground",
                                 compact ? "hidden size-7 sm:flex" : "size-8",
                             )}
                         >
-                            <Icon className="text-muted-foreground h-4 w-4 group-open:text-emerald-700 dark:group-open:text-emerald-400" />
+                            <Icon className="h-4 w-4" />
                         </span>
                     )}
                     <span className="min-w-0">
@@ -106,7 +109,9 @@ export function FormSection({
                                 className={cn(
                                     "text-muted-foreground mt-0.5 text-xs",
                                     compact
-                                        ? "hidden group-open:block sm:block"
+                                        ? isOpen
+                                            ? "block"
+                                            : "hidden sm:block"
                                         : "block",
                                 )}
                             >
@@ -121,7 +126,12 @@ export function FormSection({
                             {summary}
                         </span>
                     )}
-                    <ChevronDown className="text-muted-foreground h-4 w-4 transition-transform group-open:rotate-180" />
+                    <ChevronDown
+                        className={cn(
+                            "text-muted-foreground h-4 w-4 transition-transform",
+                            isOpen && "rotate-180",
+                        )}
+                    />
                 </span>
             </summary>
             <div
@@ -331,144 +341,5 @@ export function RegionPoolStatus({
                 </div>
             )}
         </div>
-    );
-}
-
-const setupSections = [
-    ["monitor-basics", "L'essentiel"],
-    ["monitor-filters", "Filtres"],
-    ["monitor-quiet-hours", "Heures calmes"],
-    ["monitor-notifications", "Notifications"],
-    ["monitor-proxy-source", "Source des proxies"],
-    ["monitor-preview", "Aperçu"],
-] as const;
-
-export function MonitorSectionNav({ showProxies }: { showProxies: boolean }) {
-    const sections = setupSections.filter(
-        ([id]) => showProxies || id !== "monitor-proxy-source",
-    );
-    const nav = useRef<HTMLElement>(null);
-    const [active, setActive] = useState<string>(setupSections[0][0]);
-
-    useEffect(() => {
-        const bar = nav.current;
-        if (!bar) return;
-        const sections = setupSections.flatMap(([id]) => {
-            const section = document.getElementById(id);
-            return section instanceof HTMLDetailsElement ? [section] : [];
-        });
-        if (!sections.length) return;
-        let frame = 0;
-        let focused: HTMLElement | undefined;
-        let focusY = 0;
-        const update = () => {
-            frame = 0;
-            const y = window.scrollY;
-            if (focused && Math.abs(y - focusY) < 1) {
-                setActive(focused.id);
-                return;
-            }
-            focused = undefined;
-
-            const maxScroll =
-                document.documentElement.scrollHeight - window.innerHeight;
-            const top = bar.getBoundingClientRect().bottom;
-            const readingLine = top + (window.innerHeight - top) * 0.25;
-
-            // Reserve scroll space for each final heading that cannot reach the
-            // reading line. A collapsed preview leaves Proxy Source active.
-            let boundary = maxScroll;
-            for (let i = sections.length - 1; i > 0; i--) {
-                const section = sections[i];
-                if (section.id === "monitor-preview" && !section.open) continue;
-                const rect = section.getBoundingClientRect();
-                const span = Math.min(
-                    160,
-                    Math.max(80, rect.height / 3),
-                    maxScroll / sections.length,
-                );
-                boundary = Math.min(
-                    boundary - span,
-                    y + rect.top - readingLine,
-                );
-                if (y > 0 && y >= boundary && rect.top < window.innerHeight) {
-                    setActive(section.id);
-                    return;
-                }
-            }
-            setActive(sections[0].id);
-        };
-        const schedule = () => {
-            if (!frame) frame = requestAnimationFrame(update);
-        };
-        // An explicit choice wins until the page actually scrolls again.
-        const handleFocus = (event: FocusEvent) => {
-            const target = event.target;
-            if (!(target instanceof Node)) return;
-            focused = sections.find((section) => section.contains(target));
-            focusY = window.scrollY;
-            schedule();
-        };
-        const observer = new ResizeObserver(schedule);
-        sections.forEach((section) => observer.observe(section));
-        window.addEventListener("scroll", schedule, { passive: true });
-        window.addEventListener("resize", schedule);
-        document.addEventListener("focusin", handleFocus);
-        return () => {
-            cancelAnimationFrame(frame);
-            observer.disconnect();
-            window.removeEventListener("scroll", schedule);
-            window.removeEventListener("resize", schedule);
-            document.removeEventListener("focusin", handleFocus);
-        };
-    }, [showProxies]);
-
-    useEffect(() => {
-        const bar = nav.current;
-        const link = bar?.querySelector<HTMLElement>(
-            '[aria-current="location"]',
-        );
-        if (bar && link && bar.scrollWidth > bar.clientWidth)
-            bar.scrollLeft =
-                link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
-    }, [active]);
-
-    return (
-        <nav
-            ref={nav}
-            aria-label="Étapes de l'alerte"
-            className="bg-card/95 surface sticky top-14 z-20 flex [scrollbar-width:thin] gap-1 overflow-x-auto overscroll-x-contain rounded-xl border p-1 backdrop-blur-xl"
-        >
-            {sections.map(([id, title], index) => (
-                <a
-                    key={id}
-                    href={`#${id}`}
-                    aria-current={active === id ? "location" : undefined}
-                    className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring aria-[current=location]:bg-sidebar-accent aria-[current=location]:text-sidebar-accent-foreground group inline-flex min-h-10 shrink-0 grow items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset aria-[current=location]:font-semibold sm:text-[13px]"
-                    onClick={(event) => {
-                        event.preventDefault();
-                        const section = document.getElementById(id);
-                        if (!(section instanceof HTMLDetailsElement)) return;
-                        section.open = true;
-                        section.scrollIntoView({
-                            block: "start",
-                            behavior: "instant",
-                        });
-                        section
-                            .querySelector("summary")
-                            ?.focus({ preventScroll: true });
-                        setActive(id);
-                    }}
-                >
-                    <span
-                        aria-hidden="true"
-                        className="bg-muted grid size-5 place-items-center rounded-full text-[11px] tabular-nums group-aria-[current=location]:bg-emerald-700 group-aria-[current=location]:text-white"
-                    >
-                        {index + 1}
-                    </span>
-                    {title}
-                </a>
-            ))}
-        </nav>
     );
 }

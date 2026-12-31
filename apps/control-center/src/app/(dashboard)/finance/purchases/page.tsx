@@ -11,5 +11,10 @@ export default async function PurchasesPage() {
     if (!session?.user?.id) redirect("/login");
     const settings = await getFinanceSettings(session.user.id);
     const purchases = await loadPurchases(session.user.id, settings.timeZone);
-    return <PurchasesClient purchases={purchases} todayKey={todayKeyFor(settings)} />;
+    return (
+        <PurchasesClient
+            purchases={purchases}
+            todayKey={todayKeyFor(settings)}
+        />
+    );
 }

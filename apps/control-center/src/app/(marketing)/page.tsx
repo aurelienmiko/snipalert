@@ -3,56 +3,89 @@ import { absoluteMarketingUrl, buildMarketingMetadata } from "@/lib/seo";
 import { readBillingConfig } from "@/lib/billing.server";
 import { PLANS, PREMIUM_PRICE_LABEL } from "@/lib/plans";
 import { MarginCalculator } from "@/components/marketing/margin-calculator";
-import { Check, Plus, Smartphone, TriangleAlert } from "lucide-react";
+import { PhoneNotifications } from "@/components/marketing/phone-notifications";
+import {
+    Bell,
+    BellRing,
+    Check,
+    Footprints,
+    Gamepad2,
+    Globe,
+    Plus,
+    Search,
+    Shirt,
+    SlidersHorizontal,
+    Star,
+    TrendingDown,
+    TriangleAlert,
+    Wallet,
+} from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export function generateMetadata() {
     return buildMarketingMetadata({
-        title: "SnipAlert, repère les annonces Vinted sous-cotées avant les autres",
+        title: "SnipAlert, les bonnes affaires Vinted avant tout le monde",
         description:
-            "Surveille Vinted jour et nuit, compare les prix au marché et reçois une alerte sur ton téléphone. iPhone, consoles, sneakers et plus.",
+            "Reçois une notification dès qu'une annonce Vinted correspond à ta recherche. Vêtements, sneakers, sacs, jeux, téléphones et plus.",
         path: "/",
     });
 }
 
 const alerts = [
-    { name: "iPhone 13", limit: "moins de 250 €" },
+    { name: "Veste Carhartt", limit: "taille L, moins de 60 €" },
+    { name: "Dunk Low 42", limit: "moins de 80 €" },
     { name: "Switch OLED", limit: "moins de 170 €" },
-    { name: "AirPods Pro", limit: "moins de 90 €" },
 ];
 
 const listings = [
     {
-        title: "iPhone 13, 128 Go, minuit",
+        title: "Veste Carhartt Detroit, taille L",
         condition: "Très bon état",
-        price: "180 €",
+        price: "45 €",
         time: "à l'instant",
-        badge: "32 % sous le marché",
+        badge: "30 % sous le marché",
         tone: "bg-emerald-600/12 text-emerald-800 dark:text-emerald-300",
+        icon: Shirt,
+        tile: "bg-[#f1dcc0] text-[#7a4b1c]",
     },
     {
-        title: "iPhone 13, 128 Go, bleu",
+        title: "Nike Dunk Low, pointure 42",
         condition: "Bon état",
-        price: "235 €",
+        price: "62 €",
         time: "il y a 2 min",
-        badge: "Similaires : 220 à 290 €",
+        badge: "Similaires : 55 à 80 €",
         tone: "bg-muted text-muted-foreground",
+        icon: Footprints,
+        tile: "bg-[#d3e4f7] text-[#28558c]",
     },
     {
-        title: "iPhone 13, 256 Go, rose",
+        title: "Switch OLED blanche",
         condition: "Neuf avec étiquette",
-        price: "60 €",
+        price: "40 €",
         time: "il y a 6 min",
         badge: "À vérifier",
         tone: "bg-amber-500/18 text-amber-900 dark:text-amber-300",
+        icon: Gamepad2,
+        tile: "bg-[#d2ecdf] text-[#22664d]",
     },
+];
+
+const categories = [
+    "Vêtements",
+    "Sneakers",
+    "Sacs et accessoires",
+    "Enfants",
+    "Jeux vidéo",
+    "Téléphones",
+    "Livres",
+    "Maison",
 ];
 
 const steps = [
     {
         title: "Dis ce que tu cherches",
-        copy: "Un modèle, un prix maximum, un état. Tu peux même coller le lien d'une recherche Vinted.",
+        copy: "Une marque, ta taille, un prix maximum. Tu peux même coller le lien d'une recherche Vinted.",
     },
     {
         title: "Laisse tourner",
@@ -68,50 +101,51 @@ const comparison = [
     ["Quand ça cherche", "Quand tu y penses", "Jour et nuit"],
     ["Prix du marché", "À comparer toi-même", "Estimé pour toi"],
     ["Annonces douteuses", "À repérer toi-même", "Signalées"],
-    ["Coques et pièces détachées", "Mélangées aux résultats", "Exclues"],
     ["Tes marges", "Dans un tableur", "Calculées pour toi"],
 ] as const;
 
-const included = [
+const classics = [
     {
-        title: "Alertes",
-        items: [
-            "Notifications sur téléphone et ordinateur",
-            "Messages sur Telegram et Discord",
-            "Photo, prix, état et lien direct",
-            "Alertes sonores sur le tableau de bord",
-            "Pause automatique la nuit, si tu veux",
-        ],
+        icon: BellRing,
+        title: "Des alertes partout",
+        copy: "Sur ton téléphone, ton ordinateur, Telegram ou Discord, avec le prix, l'état et le lien direct.",
+        tone: "bg-[#ff6a2b] text-[#14161f]",
     },
     {
-        title: "Recherche",
-        items: [
-            "Mots-clés à inclure et à exclure",
-            "Marque, catégorie, taille, couleur, état",
-            "Prix minimum et maximum",
-            "Import d'une recherche Vinted par son lien",
-            "20 pays européens, Royaume-Uni et États-Unis",
-        ],
+        icon: SlidersHorizontal,
+        title: "Tous les filtres",
+        copy: "Marque, taille, couleur, état, catégorie, prix. Et les mots que tu ne veux pas voir.",
     },
     {
-        title: "Tri",
-        items: [
-            "Flux en direct de toutes tes recherches",
-            "Recherche dans les annonces trouvées",
-            "Note et nombre d'avis minimum du vendeur",
-            "Vendeurs à masquer",
-            "Suivi des baisses de prix",
-        ],
+        icon: Search,
+        title: "Ta recherche en un lien",
+        copy: "Copie le lien de ta recherche Vinted : les filtres se remplissent tout seuls.",
     },
     {
-        title: "Revente",
-        items: [
-            "Achats, stock et ventes au même endroit",
-            "Bénéfice et marge par article",
-            "Lots divisés article par article",
-            "Objectif du mois",
-            "Import et export en CSV",
-        ],
+        icon: Star,
+        title: "Des vendeurs fiables",
+        copy: "Choisis une note minimum et masque les vendeurs que tu ne veux plus voir.",
+    },
+    {
+        icon: TrendingDown,
+        title: "Les baisses de prix",
+        copy: "Un article trop cher ? Mets-le en suivi, tu es prévenu quand il baisse.",
+    },
+    {
+        icon: Globe,
+        title: "Pas seulement la France",
+        copy: "Vinted France, mais aussi Belgique, Italie, Espagne, Allemagne et 17 autres pays.",
+    },
+    {
+        icon: Bell,
+        title: "Tranquille la nuit",
+        copy: "Coupe les notifications aux heures où tu dors. Elles reprennent toutes seules.",
+    },
+    {
+        icon: Wallet,
+        title: "Tes ventes au clair",
+        copy: "Achats, stock, ventes et bénéfice de chaque article, au même endroit.",
+        tone: "bg-[#14161f] text-white",
     },
 ];
 
@@ -137,8 +171,8 @@ const questions = [
         answer: "Oui, et aussi sur ordinateur. Tu ajoutes SnipAlert à ton écran d'accueil en une minute, sans passer par l'App Store.",
     },
     {
-        question: "C'est réservé à l'électronique ?",
-        answer: "Non. Téléphones, consoles, sneakers, vêtements, livres : tu peux surveiller tout ce qui se vend sur Vinted.",
+        question: "Je ne suis pas revendeur, ça me sert ?",
+        answer: "Oui. Une robe dans ta taille, un jeu introuvable, une poussette pas chère : tu dis ce que tu cherches et tu es prévenu quand l'annonce sort.",
     },
     {
         question: "SnipAlert est-il lié à Vinted ?",
@@ -163,7 +197,7 @@ const plans = [
     {
         name: "Premium",
         price: PREMIUM_PRICE_LABEL,
-        copy: "Pour revendre et arriver avant les autres.",
+        copy: "Pour ne rien rater et arriver avant les autres.",
         items: [
             `${PLANS.premium.alerts} alertes actives`,
             "Vérification toutes les 30 secondes",
@@ -225,8 +259,10 @@ function DashboardExample() {
                             key={listing.title}
                             className="flex items-center gap-3 rounded-2xl border p-3 sm:gap-4 sm:p-4"
                         >
-                            <div className="bg-sidebar-accent flex size-14 shrink-0 items-center justify-center rounded-xl max-sm:hidden">
-                                <Smartphone
+                            <div
+                                className={`${listing.tile} flex size-12 shrink-0 items-center justify-center rounded-xl sm:size-14`}
+                            >
+                                <listing.icon
                                     aria-hidden="true"
                                     className="size-7"
                                 />
@@ -262,11 +298,11 @@ function PriceScale() {
     return (
         <div className="bg-card rounded-3xl border p-7 sm:p-9">
             <p className="text-lg font-semibold">
-                iPhone 13, 128 Go, très bon état
+                Nike Dunk Low, pointure 42, très bon état
             </p>
             <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
                 <p className="font-brand text-6xl leading-none font-extrabold tracking-[-0.04em]">
-                    180 €
+                    54 €
                 </p>
                 <p className="rounded-full bg-emerald-600/12 px-4 py-2 font-bold text-emerald-800 dark:text-emerald-300">
                     32 % sous le marché
@@ -281,7 +317,7 @@ function PriceScale() {
                     Cette annonce
                 </p>
                 <p className="text-muted-foreground absolute top-7 left-[70%] -translate-x-1/2 text-[15px] whitespace-nowrap">
-                    Prix médian : 265 €
+                    Prix médian : 80 €
                 </p>
             </div>
             <p className="text-muted-foreground pt-3 text-[15px] leading-relaxed">
@@ -289,25 +325,6 @@ function PriceScale() {
                 même produit et s&apos;affiche quand il y a assez
                 d&apos;annonces semblables.
             </p>
-        </div>
-    );
-}
-
-function Feature({
-    title,
-    children,
-    className = "bg-muted",
-}: {
-    title: string;
-    children: React.ReactNode;
-    className?: string;
-}) {
-    return (
-        <div className={`${className} rounded-3xl p-7 sm:p-8`}>
-            <h3 className="font-brand text-2xl leading-tight font-extrabold tracking-[-0.03em] text-balance">
-                {title}
-            </h3>
-            <p className="mt-3 text-[17px] leading-relaxed">{children}</p>
         </div>
     );
 }
@@ -342,12 +359,12 @@ export default async function Home() {
                 <h1
                     className={`${heading} mx-auto max-w-4xl text-[2.65rem] leading-none sm:text-6xl lg:text-7xl`}
                 >
-                    Repère les annonces Vinted sous-cotées avant les autres.
+                    Les bonnes affaires Vinted, avant tout le monde.
                 </h1>
                 <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
-                    SnipAlert surveille Vinted jour et nuit, compare les prix au
-                    marché et prévient ton téléphone quand une annonce mérite le
-                    détour.
+                    Dis ce que tu cherches. SnipAlert surveille Vinted jour et
+                    nuit et te prévient dès que l&apos;annonce sort, pour toi ou
+                    pour revendre.
                 </p>
                 <Link href="/login" className={`${cta} mt-8`}>
                     Créer mon alerte
@@ -359,10 +376,79 @@ export default async function Home() {
                 <DashboardExample />
             </section>
 
-            <section
-                id="fonctions"
-                className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28"
-            >
+            <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-16">
+                <h2 className="text-center text-lg font-semibold">
+                    Tout ce qui se vend sur Vinted
+                </h2>
+                <ul className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2.5">
+                    {categories.map((category) => (
+                        <li
+                            key={category}
+                            className="bg-card rounded-full border px-4 py-2 text-[15px] font-medium sm:px-5 sm:text-base"
+                        >
+                            {category}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:items-center lg:gap-16">
+                <div>
+                    <h2 className={sectionTitle}>
+                        Ton téléphone sonne. L&apos;annonce vient de sortir.
+                    </h2>
+                    <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
+                        La notification te donne déjà le prix et l&apos;état. Tu
+                        la touches, l&apos;annonce s&apos;ouvre sur Vinted, et
+                        tu décides.
+                    </p>
+                    <ul className="mt-7 flex flex-wrap gap-2.5 text-[15px] font-semibold text-white">
+                        <li className="rounded-full bg-[#1f7a3f] px-4 py-2">
+                            Téléphone et ordinateur
+                        </li>
+                        <li className="rounded-full bg-[#17759f] px-4 py-2">
+                            Telegram
+                        </li>
+                        <li className="rounded-full bg-[#5865f2] px-4 py-2">
+                            Discord
+                        </li>
+                    </ul>
+                </div>
+                <PhoneNotifications />
+            </section>
+
+            <section id="fonctions" className="bg-muted scroll-mt-16">
+                <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+                    <h2 className={sectionTitle}>
+                        Tout ce que tu attends d&apos;un bon outil
+                        d&apos;alertes.
+                    </h2>
+                    <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {classics.map(
+                            ({ icon: Icon, title, copy, tone = "bg-card" }) => (
+                                <div
+                                    key={title}
+                                    className={`${tone} rounded-3xl p-6 sm:p-7`}
+                                >
+                                    <Icon
+                                        aria-hidden="true"
+                                        className="size-8"
+                                        strokeWidth={2.2}
+                                    />
+                                    <h3 className="font-brand mt-5 text-[1.4rem] leading-tight font-extrabold tracking-[-0.03em] text-balance">
+                                        {title}
+                                    </h3>
+                                    <p className="mt-2.5 text-[16px] leading-relaxed">
+                                        {copy}
+                                    </p>
+                                </div>
+                            ),
+                        )}
+                    </div>
+                </div>
+            </section>
+
+            <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
                 <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
                     <div>
                         <h2 className={sectionTitle}>
@@ -387,17 +473,17 @@ export default async function Home() {
                 <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16">
                     <div>
                         <h2 className={sectionTitle}>
-                            Un iPhone à 60 € ? On te dit de te méfier.
+                            Un prix trop beau ? On te dit de te méfier.
                         </h2>
                         <p className="mt-5 text-lg leading-relaxed text-[#d3d6e0]">
-                            Une mauvaise affaire peut effacer la marge de
-                            plusieurs bonnes. SnipAlert affiche «&nbsp;À
-                            vérifier&nbsp;» quand quelque chose cloche.
+                            Une copie ou une arnaque, ça gâche tout. SnipAlert
+                            affiche «&nbsp;À vérifier&nbsp;» quand quelque chose
+                            cloche.
                         </p>
                     </div>
                     <ul className="divide-y divide-white/15 text-lg">
                         {[
-                            "Prix anormalement bas pour ce modèle",
+                            "Prix anormalement bas pour cet article",
                             "Mots qui trahissent une copie dans le titre",
                             "Vendeur tout neuf avec un prix trop beau",
                             "Produit souvent contrefait ou utilisé pour des arnaques",
@@ -494,93 +580,8 @@ export default async function Home() {
             </section>
 
             <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-                <h2 className={sectionTitle}>
-                    Tout ce qu&apos;il faut pour acheter mieux et revendre.
-                </h2>
-                <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    <div className="flex flex-col rounded-3xl bg-[#14161f] p-7 text-white sm:p-8 md:row-span-2">
-                        <h3 className="font-brand text-3xl leading-tight font-extrabold tracking-[-0.03em] text-balance">
-                            L&apos;alerte arrive là où tu es
-                        </h3>
-                        <p className="mt-3 text-[17px] leading-relaxed text-[#d3d6e0]">
-                            Notification sur ton téléphone ou ton ordinateur, ou
-                            message sur Telegram ou Discord. Touche-la,
-                            l&apos;annonce s&apos;ouvre.
-                        </p>
-                        <div className="mt-auto space-y-3 pt-8 text-[15px] leading-snug text-[#14161f]">
-                            <p className="rounded-2xl bg-white px-4 py-3">
-                                <strong className="block">
-                                    180 €, 32 % sous le marché
-                                </strong>
-                                iPhone 13, 128 Go, très bon état
-                            </p>
-                            <p className="rounded-2xl bg-white px-4 py-3">
-                                <strong className="block">
-                                    145 €, nouvelle annonce
-                                </strong>
-                                Switch OLED blanche, bon état
-                            </p>
-                        </div>
-                    </div>
-                    <Feature
-                        title="Zéro coque dans tes résultats"
-                        className="bg-sidebar-accent"
-                    >
-                        Exclus des mots comme «&nbsp;coque&nbsp;» ou
-                        «&nbsp;pièces&nbsp;». Filtre aussi par prix, marque,
-                        état, pays et note du vendeur.
-                    </Feature>
-                    <Feature title="Ton stock et tes marges">
-                        Achats, ventes, frais : tu vois ce que chaque article
-                        t&apos;a vraiment rapporté, et ce qui dort en stock.
-                    </Feature>
-                    <Feature title="Une annonce trop chère ?">
-                        Mets-la en suivi. Tu es prévenu quand le vendeur baisse
-                        son prix.
-                    </Feature>
-                    <Feature
-                        title="Plus loin que la France"
-                        className="bg-[#ff6a2b] text-[#14161f]"
-                    >
-                        Surveille aussi la Belgique, l&apos;Allemagne,
-                        l&apos;Italie ou l&apos;Espagne, chaque marché
-                        séparément.
-                    </Feature>
-                </div>
-            </section>
-
-            <section
-                id="inclus"
-                className="mx-auto max-w-6xl scroll-mt-16 px-4 pb-20 sm:px-6 sm:pb-28"
-            >
-                <h2 className={sectionTitle}>
-                    Et tous les classiques sont là.
-                </h2>
-                <div className="mt-10 grid gap-x-8 gap-y-10 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4">
-                    {included.map((group) => (
-                        <div key={group.title}>
-                            <h3 className="font-brand text-2xl font-extrabold tracking-[-0.03em]">
-                                {group.title}
-                            </h3>
-                            <ul className="mt-4 space-y-3 text-[16px] leading-snug">
-                                {group.items.map((item) => (
-                                    <li key={item} className="flex gap-2.5">
-                                        <Check
-                                            aria-hidden="true"
-                                            className="text-primary mt-0.5 size-5 shrink-0"
-                                        />
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
                 <h2 className={`${sectionTitle} mb-10`}>
-                    Quelques bonnes reventes changent un mois.
+                    Tu revends ? Quelques bonnes affaires changent un mois.
                 </h2>
                 <MarginCalculator />
             </section>

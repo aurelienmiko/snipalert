@@ -48,7 +48,11 @@ function formatTimestamp(value: string) {
 }
 
 export function CheckoutLinksClient() {
-    const { linked, loading: accountLoading, financeEnabled } = useVintedAccount();
+    const {
+        linked,
+        loading: accountLoading,
+        financeEnabled,
+    } = useVintedAccount();
     const [links, setLinks] = useState<CheckoutLinkEntry[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -191,8 +195,13 @@ export function CheckoutLinksClient() {
                                                 <Link
                                                     prefetch={false}
                                                     href={purchaseHref({
-                                                        vintedItemId: String(entry.item_id),
-                                                        sourceUrl: checkoutItemUrl(entry),
+                                                        vintedItemId: String(
+                                                            entry.item_id,
+                                                        ),
+                                                        sourceUrl:
+                                                            checkoutItemUrl(
+                                                                entry,
+                                                            ),
                                                         platform: "vinted",
                                                     })}
                                                 >

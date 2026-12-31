@@ -119,10 +119,7 @@ import {
     DEFAULT_QUIET_HOURS_TIMEZONE,
     minuteOfDayToTime,
 } from "@/lib/monitor-schedule";
-import {
-    FirstMonitorQuickStart,
-    type QuickStartPool,
-} from "@/components/monitors/first-monitor-quick-start";
+import { FirstMonitorQuickStart } from "@/components/monitors/first-monitor-quick-start";
 import { DEMO_MONITOR_DURATION_MS } from "@/lib/demo-monitor";
 import { cn } from "@/lib/utils";
 import { useMonitorMaintenance } from "@/components/maintenance/monitor-maintenance-context";
@@ -225,7 +222,7 @@ function getMonitorNotificationChannels(
         channels.push("Telegram");
     }
     if (hasPushDevices && monitor.push_active) {
-        channels.push("Push");
+        channels.push("Téléphone");
     }
     return channels.join(" + ");
 }
@@ -328,7 +325,7 @@ export function DashboardClient({
     initialDiscordMessageStyle,
     quickStartEligible,
     initialQuickStartOpen,
-    quickStartPool,
+    showProxies,
     initialNow,
     memberBrandLabels,
     freePoolUsage,
@@ -346,7 +343,7 @@ export function DashboardClient({
     initialDiscordMessageStyle: NotificationMessageStyle;
     quickStartEligible: boolean;
     initialQuickStartOpen: boolean;
-    quickStartPool: QuickStartPool | null;
+    showProxies: boolean;
     initialNow: string;
     memberBrandLabels: Record<string, string>;
     freePoolUsage: FreePoolUsageSummary | null;
@@ -1428,7 +1425,6 @@ export function DashboardClient({
                 <FirstMonitorQuickStart
                     open={isQuickStartOpen}
                     onOpenChange={setIsQuickStartOpen}
-                    initialPool={quickStartPool}
                     maintenanceEnabled={maintenanceEnabled}
                 />
             )}
@@ -1532,44 +1528,46 @@ export function DashboardClient({
                         </span>
                         <span>
                             <strong className="text-foreground font-medium">
-                                {totalItems.toLocaleString("en-US")}
+                                {totalItems.toLocaleString("fr-FR")}
                             </strong>{" "}
-                            {totalItems === 1 ? "item" : "items"}
+                            {totalItems === 1 ? "annonce" : "annonces"}
                             <span className="max-sm:sr-only"> trouvées</span>
                         </span>
                     </div>
-                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                        <OwnProxyUsageSummary
-                            appearance="inline"
-                            usage={{
-                                activeCount: ownProxyCount,
-                                activeLimit: ownProxyActiveLimit,
-                            }}
-                        />
-                        {freePoolUsage && (
-                            <Link
-                                href="/account?connection=github"
-                                className={cn(
-                                    "group hover:text-foreground inline-flex flex-wrap items-center gap-1 rounded-sm underline-offset-2 transition-colors hover:underline",
-                                    freePoolUsage.limitReached &&
-                                        "font-medium text-amber-700 dark:text-amber-300",
-                                )}
-                            >
-                                <span>Proxies gratuits :</span>
-                                <ProxyUsageCount
-                                    activeCount={freePoolUsage.activeCount}
-                                    activeLimit={freePoolUsage.limit}
-                                />
-                                {freePoolUsage.tier !== "Unlimited" && (
-                                    <span>· {freePoolUsage.tier}</span>
-                                )}
-                                <ArrowRight
-                                    aria-hidden="true"
-                                    className="size-3 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
-                                />
-                            </Link>
-                        )}
-                    </div>
+                    {showProxies && (
+                        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                            <OwnProxyUsageSummary
+                                appearance="inline"
+                                usage={{
+                                    activeCount: ownProxyCount,
+                                    activeLimit: ownProxyActiveLimit,
+                                }}
+                            />
+                            {freePoolUsage && (
+                                <Link
+                                    href="/account?connection=github"
+                                    className={cn(
+                                        "group hover:text-foreground inline-flex flex-wrap items-center gap-1 rounded-sm underline-offset-2 transition-colors hover:underline",
+                                        freePoolUsage.limitReached &&
+                                            "font-medium text-amber-700 dark:text-amber-300",
+                                    )}
+                                >
+                                    <span>Proxies gratuits :</span>
+                                    <ProxyUsageCount
+                                        activeCount={freePoolUsage.activeCount}
+                                        activeLimit={freePoolUsage.limit}
+                                    />
+                                    {freePoolUsage.tier !== "Unlimited" && (
+                                        <span>· {freePoolUsage.tier}</span>
+                                    )}
+                                    <ArrowRight
+                                        aria-hidden="true"
+                                        className="size-3 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                                    />
+                                </Link>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -1781,7 +1779,7 @@ export function DashboardClient({
                                         index > 0 ? "mt-3 sm:mt-4" : ""
                                     }`}
                                 >
-                                    {index === 0 ? "Active" : "En pause"}
+                                    {index === 0 ? "Actives" : "En pause"}
                                     <span className="text-muted-foreground font-normal tabular-nums">
                                         {index === 0
                                             ? visibleActiveCount
@@ -2010,29 +2008,36 @@ export function DashboardClient({
                                                 annonces trouvées
                                             </p>
                                         </div>
-                                        <div className="min-w-0">
-                                            <p className="hidden">Proxy</p>
-                                            <p
-                                                className="flex min-w-0 items-center gap-1.5 text-xs"
-                                                title={getMonitorProxyLabel(m)}
-                                            >
-                                                {m.proxy_source === "server" ? (
-                                                    <Zap className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
-                                                ) : (
-                                                    <Globe
-                                                        className={
-                                                            m.proxy_source ===
-                                                            "free"
-                                                                ? "size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
-                                                                : "text-muted-foreground size-3.5 shrink-0"
-                                                        }
-                                                    />
-                                                )}
-                                                <span className="truncate">
-                                                    {getMonitorProxyLabel(m)}
-                                                </span>
-                                            </p>
-                                        </div>
+                                        {showProxies && (
+                                            <div className="min-w-0">
+                                                <p className="hidden">Proxy</p>
+                                                <p
+                                                    className="flex min-w-0 items-center gap-1.5 text-xs"
+                                                    title={getMonitorProxyLabel(
+                                                        m,
+                                                    )}
+                                                >
+                                                    {m.proxy_source ===
+                                                    "server" ? (
+                                                        <Zap className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                                                    ) : (
+                                                        <Globe
+                                                            className={
+                                                                m.proxy_source ===
+                                                                "free"
+                                                                    ? "size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                                                                    : "text-muted-foreground size-3.5 shrink-0"
+                                                            }
+                                                        />
+                                                    )}
+                                                    <span className="truncate">
+                                                        {getMonitorProxyLabel(
+                                                            m,
+                                                        )}
+                                                    </span>
+                                                </p>
+                                            </div>
+                                        )}
                                     </div>
 
                                     <div className="border-border/60 flex items-center justify-between gap-3 border-t px-4 py-3 max-sm:py-2">
@@ -2218,7 +2223,7 @@ export function DashboardClient({
                                                     Voir
                                                     <span className="max-sm:sr-only">
                                                         {" "}
-                                                        alerte
+                                                        les annonces
                                                     </span>
                                                 </span>
                                                 <ArrowRight className="h-3 w-3" />

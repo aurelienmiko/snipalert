@@ -45,7 +45,7 @@ export function MonitorSearchWidget({
                     {(
                         [
                             ["all", "Toutes", totalCount],
-                            ["active", "Active", activeCount],
+                            ["active", "Actives", activeCount],
                             ["paused", "En pause", pausedCount],
                         ] as const
                     ).map(([value, label, count]) => (
@@ -55,7 +55,7 @@ export function MonitorSearchWidget({
                             aria-pressed={scope === value}
                             onClick={() => onScopeChange(value)}
                             className={cn(
-                                "ui-action flex min-h-8 flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 sm:px-3",
+                                "ui-action flex min-h-8 flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200 sm:px-3",
                                 scope === value
                                     ? "bg-primary text-primary-foreground shadow-xs"
                                     : "text-muted-foreground hover:bg-accent hover:text-foreground",

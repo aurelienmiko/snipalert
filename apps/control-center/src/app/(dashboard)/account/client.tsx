@@ -1491,9 +1491,9 @@ export function AccountClient({
                     <DialogHeader>
                         <DialogTitle>Unlink Vinted account?</DialogTitle>
                         <DialogDescription>
-                            This removes the saved Vinted session from SnipAlert.
-                            You can link the account again with the browser
-                            extension or manual tokens.
+                            This removes the saved Vinted session from
+                            SnipAlert. You can link the account again with the
+                            browser extension or manual tokens.
                         </DialogDescription>
                     </DialogHeader>
 

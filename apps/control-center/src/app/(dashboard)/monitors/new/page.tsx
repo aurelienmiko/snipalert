@@ -32,7 +32,6 @@ import {
 import { MonitorPresetPicker } from "@/components/monitors/preset-picker";
 import {
     FormSection,
-    MonitorSectionNav,
     RegionPoolStatus,
     getFreeProxyRegionHealth,
     type FreeProxyOption,
@@ -456,16 +455,18 @@ export default function NewMonitorPage() {
     const isFreeProxyReadyForRegion = Boolean(
         freeProxy.enabled && selectedRegionFreeProxyHealth?.healthy,
     );
-    const activeFilterCount = [
+    const advancedCount = [
+        titleOnly,
         selectedAllowedCountries.length > 0,
+        sellerQualityEnabled,
+    ].filter(Boolean).length;
+    const activeFilterCount = [
         selectedCategories.length > 0,
-        Boolean(priceMin || priceMax),
         selectedBrands.length > 0,
         selectedColors.length > 0,
         selectedStatuses.length > 0,
         activeVideoGamePlatformIds.length > 0,
         selectedSizes.length > 0,
-        sellerQualityEnabled,
     ].filter(Boolean).length;
     const selectedCurrencyCode = getRegionCurrencyCode(selectedRegion);
     const priceFilterSummary = formatPriceFilterSummary(
@@ -553,8 +554,6 @@ export default function NewMonitorPage() {
                 </div>
             </div>
 
-            <MonitorSectionNav showProxies={userRole === "admin"} />
-
             {settingsLoadFailed && (
                 <div
                     role="alert"
@@ -592,8 +591,14 @@ export default function NewMonitorPage() {
                         aria-busy={isCreating}
                         onInvalidCapture={(event) => {
                             const field = event.target as HTMLInputElement;
-                            const section = field.closest("details");
-                            if (section) section.open = true;
+                            for (
+                                let section = field.closest("details");
+                                section;
+                                section =
+                                    section.parentElement?.closest("details") ??
+                                    null
+                            )
+                                section.open = true;
                         }}
                     >
                         <input
@@ -683,7 +688,7 @@ export default function NewMonitorPage() {
                                 <Input
                                     name="name"
                                     id="name"
-                                    placeholder="ex. iPhone 13 128 Go"
+                                    placeholder="ex. Veste Carhartt L"
                                     value={name}
                                     onChange={(event) =>
                                         setName(event.target.value)
@@ -700,8 +705,8 @@ export default function NewMonitorPage() {
                                 active={queryAlternativeCount > 0}
                                 summary={formatFilterCount(
                                     queryAlternativeCount,
-                                    "search",
-                                    "searches",
+                                    "recherche",
+                                    "recherches",
                                 )}
                                 testId="query-filter-field"
                             >
@@ -718,7 +723,7 @@ export default function NewMonitorPage() {
                                     <Input
                                         name="query"
                                         id="query"
-                                        placeholder="ex. ps1, playstation 1, ps one"
+                                        placeholder="ex. veste carhartt, carhartt detroit"
                                         value={query}
                                         maxLength={MAX_MONITOR_QUERY_LENGTH}
                                         onChange={(event) =>
@@ -730,231 +735,12 @@ export default function NewMonitorPage() {
                                         virgules. SnipAlert les vérifie à tour
                                         de rôle
                                         {queryAlternativeCount > 1
-                                            ? ` (${queryAlternativeCount} searches)`
+                                            ? ` (${queryAlternativeCount} recherches)`
                                             : ""}
                                         .
                                     </p>
                                 </div>
                             </ActiveFilterField>
-
-                            <ActiveFilterField
-                                active={titleOnly}
-                                summary="Titres seulement"
-                                testId="title-only-filter-field"
-                            >
-                                <div className="space-y-2">
-                                    <input
-                                        type="hidden"
-                                        name="title_only"
-                                        value={titleOnly ? "true" : "false"}
-                                    />
-                                    <div className="border-border/80 bg-muted/30 flex items-center justify-between gap-4 rounded-lg border p-3">
-                                        <div className="space-y-0.5">
-                                            <Label
-                                                htmlFor="title-only-switch"
-                                                className="text-[13px]"
-                                            >
-                                                Chercher dans le titre seulement
-                                            </Label>
-                                            <p className="text-muted-foreground text-[12px]">
-                                                Ignore les annonces où tes
-                                                mots-clés n&apos;apparaissent
-                                                que dans la description.
-                                            </p>
-                                        </div>
-                                        <Switch
-                                            id="title-only-switch"
-                                            checked={titleOnly}
-                                            onCheckedChange={setTitleOnly}
-                                        />
-                                    </div>
-                                </div>
-                            </ActiveFilterField>
-
-                            <ActiveFilterField
-                                active={antiKeywordCount > 0}
-                                summary={formatFilterCount(
-                                    antiKeywordCount,
-                                    "mot exclu",
-                                )}
-                                testId="anti-keywords-filter-field"
-                            >
-                                <div className="space-y-2">
-                                    <Label
-                                        htmlFor="anti_keywords"
-                                        className="text-[13px]"
-                                    >
-                                        Mots à exclure{" "}
-                                        <span className="text-muted-foreground font-normal">
-                                            (facultatif)
-                                        </span>
-                                    </Label>
-                                    <AntiKeywordInput
-                                        key={antiKeywordResetKey}
-                                        name="anti_keywords"
-                                        defaultValue={
-                                            selectedPreset
-                                                ? getMonitorPreset(
-                                                      selectedPreset,
-                                                  )?.antiKeywords.join(",")
-                                                : undefined
-                                        }
-                                        onCountChange={setAntiKeywordCount}
-                                    />
-                                    <p className="text-muted-foreground text-[12px]">
-                                        Les annonces qui contiennent un de ces
-                                        mots dans le titre ou la description
-                                        sont ignorées.
-                                    </p>
-                                </div>
-                            </ActiveFilterField>
-
-                            {userRole === "admin" ? (
-                                <div className="space-y-2">
-                                    <Label
-                                        htmlFor="query_delay_ms"
-                                        className="text-[13px]"
-                                    >
-                                        Délai entre deux vérifications
-                                    </Label>
-                                    <Input
-                                        type="number"
-                                        name="query_delay_ms"
-                                        id="query_delay_ms"
-                                        min={MIN_QUERY_DELAY_MS}
-                                        max={MAX_QUERY_DELAY_MS}
-                                        step={100}
-                                        defaultValue={DEFAULT_QUERY_DELAY_MS}
-                                        onInput={handleQueryDelayInput}
-                                        onBlur={handleQueryDelayBlur}
-                                        required
-                                    />
-                                    <p className="text-muted-foreground text-[12px]">
-                                        En millisecondes. Minimum{" "}
-                                        {MIN_QUERY_DELAY_MS} ms, maximum{" "}
-                                        {MAX_QUERY_DELAY_MS} ms.
-                                    </p>
-                                </div>
-                            ) : (
-                                <input
-                                    type="hidden"
-                                    name="query_delay_ms"
-                                    value={DEFAULT_QUERY_DELAY_MS}
-                                />
-                            )}
-
-                            <div className="space-y-2">
-                                <Label className="text-[13px]">Pays</Label>
-                                <RegionPicker
-                                    selected={selectedRegion}
-                                    onChange={handleRegionChange}
-                                />
-                                <input
-                                    type="hidden"
-                                    name="region"
-                                    value={selectedRegion}
-                                />
-                                <p className="text-muted-foreground text-[12px]">
-                                    Le site Vinted à surveiller.
-                                </p>
-                            </div>
-                        </FormSection>
-
-                        <FormSection
-                            compact
-                            id="monitor-filters"
-                            title="Filtres"
-                            description="Pour ne recevoir que les annonces qui t'intéressent."
-                            defaultOpen={false}
-                            icon={SlidersHorizontal}
-                            summary={
-                                activeFilterCount > 0
-                                    ? `${activeFilterCount} active`
-                                    : "Facultatif"
-                            }
-                        >
-                            <ActiveFilterField
-                                active={selectedAllowedCountries.length > 0}
-                                summary={formatFilterCount(
-                                    selectedAllowedCountries.length,
-                                    "country",
-                                    "countries",
-                                )}
-                                testId="location-filter-field"
-                            >
-                                <div className="space-y-2">
-                                    <Label className="text-[13px]">
-                                        Pays de l&apos;article{" "}
-                                        <span className="text-muted-foreground font-normal">
-                                            (facultatif)
-                                        </span>
-                                    </Label>
-                                    <CountryFilterPicker
-                                        selected={selectedAllowedCountries}
-                                        onChange={setSelectedAllowedCountries}
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="allowed_countries"
-                                        value={selectedAllowedCountries.join(
-                                            ",",
-                                        )}
-                                    />
-                                    <p className="text-muted-foreground text-[12px]">
-                                        Tu ne reçois que les articles situés
-                                        dans ces pays. Laisse vide pour tous les
-                                        accepter.
-                                    </p>
-                                </div>
-                            </ActiveFilterField>
-
-                            <ActiveFilterField
-                                active={selectedCategories.length > 0}
-                                summary={formatFilterCount(
-                                    selectedCategories.length,
-                                    "category",
-                                    "categories",
-                                )}
-                                testId="category-filter-field"
-                            >
-                                <div className="space-y-2">
-                                    <Label className="text-[13px]">
-                                        Catégorie{" "}
-                                        <span className="text-muted-foreground font-normal">
-                                            (facultatif)
-                                        </span>
-                                    </Label>
-                                    <CategoryPicker
-                                        region={selectedRegion}
-                                        selected={selectedCategories}
-                                        onChange={handleCategoryChange}
-                                        onSelectionMetaChange={
-                                            handleCategorySelectionMetaChange
-                                        }
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="catalog_ids"
-                                        value={selectedCategories.join(",")}
-                                    />
-                                    <p className="text-muted-foreground text-[12px]">
-                                        Limite les résultats à certaines
-                                        catégories. Choisis uniquement Jeux
-                                        vidéo et consoles pour débloquer le
-                                        filtre Plateforme.
-                                    </p>
-                                </div>
-                            </ActiveFilterField>
-
-                            <SellerQualityFilter
-                                idPrefix="new-monitor"
-                                enabled={sellerQualityEnabled}
-                                rating={minSellerRating}
-                                ratingCount={minSellerRatingCount}
-                                onEnabledChange={setSellerQualityEnabled}
-                                onRatingChange={setMinSellerRating}
-                                onRatingCountChange={setMinSellerRatingCount}
-                            />
 
                             <ActiveFilterField
                                 active={Boolean(priceFilterSummary)}
@@ -1020,10 +806,116 @@ export default function NewMonitorPage() {
                             </ActiveFilterField>
 
                             <ActiveFilterField
+                                active={antiKeywordCount > 0}
+                                summary={formatFilterCount(
+                                    antiKeywordCount,
+                                    "mot exclu",
+                                    "mots exclus",
+                                )}
+                                testId="anti-keywords-filter-field"
+                            >
+                                <div className="space-y-2">
+                                    <Label
+                                        htmlFor="anti_keywords"
+                                        className="text-[13px]"
+                                    >
+                                        Mots à exclure{" "}
+                                        <span className="text-muted-foreground font-normal">
+                                            (facultatif)
+                                        </span>
+                                    </Label>
+                                    <AntiKeywordInput
+                                        key={antiKeywordResetKey}
+                                        name="anti_keywords"
+                                        defaultValue={
+                                            selectedPreset
+                                                ? getMonitorPreset(
+                                                      selectedPreset,
+                                                  )?.antiKeywords.join(",")
+                                                : undefined
+                                        }
+                                        onCountChange={setAntiKeywordCount}
+                                    />
+                                    <p className="text-muted-foreground text-[12px]">
+                                        Les annonces qui contiennent un de ces
+                                        mots dans le titre ou la description
+                                        sont ignorées.
+                                    </p>
+                                </div>
+                            </ActiveFilterField>
+
+                            <div className="space-y-2">
+                                <Label className="text-[13px]">Pays</Label>
+                                <RegionPicker
+                                    selected={selectedRegion}
+                                    onChange={handleRegionChange}
+                                />
+                                <input
+                                    type="hidden"
+                                    name="region"
+                                    value={selectedRegion}
+                                />
+                                <p className="text-muted-foreground text-[12px]">
+                                    Le site Vinted à surveiller.
+                                </p>
+                            </div>
+                        </FormSection>
+
+                        <FormSection
+                            compact
+                            id="monitor-filters"
+                            title="Filtres"
+                            description="Pour ne recevoir que les annonces qui t'intéressent."
+                            defaultOpen={false}
+                            icon={SlidersHorizontal}
+                            summary={
+                                activeFilterCount > 0
+                                    ? `${activeFilterCount} ${activeFilterCount === 1 ? "actif" : "actifs"}`
+                                    : "Facultatif"
+                            }
+                        >
+                            <ActiveFilterField
+                                active={selectedCategories.length > 0}
+                                summary={formatFilterCount(
+                                    selectedCategories.length,
+                                    "catégorie",
+                                )}
+                                testId="category-filter-field"
+                            >
+                                <div className="space-y-2">
+                                    <Label className="text-[13px]">
+                                        Catégorie{" "}
+                                        <span className="text-muted-foreground font-normal">
+                                            (facultatif)
+                                        </span>
+                                    </Label>
+                                    <CategoryPicker
+                                        region={selectedRegion}
+                                        selected={selectedCategories}
+                                        onChange={handleCategoryChange}
+                                        onSelectionMetaChange={
+                                            handleCategorySelectionMetaChange
+                                        }
+                                    />
+                                    <input
+                                        type="hidden"
+                                        name="catalog_ids"
+                                        value={selectedCategories.join(",")}
+                                    />
+                                    <p className="text-muted-foreground text-[12px]">
+                                        Limite les résultats à certaines
+                                        catégories. Choisis uniquement Jeux
+                                        vidéo et consoles pour débloquer le
+                                        filtre Plateforme.
+                                    </p>
+                                </div>
+                            </ActiveFilterField>
+
+                            <ActiveFilterField
                                 active={selectedBrands.length > 0}
                                 summary={formatFilterCount(
                                     selectedBrands.length,
-                                    "brand",
+                                    "marque",
                                 )}
                                 testId="brand-filter-field"
                             >
@@ -1057,7 +949,7 @@ export default function NewMonitorPage() {
                                 active={selectedColors.length > 0}
                                 summary={formatFilterCount(
                                     selectedColors.length,
-                                    "color",
+                                    "couleur",
                                 )}
                                 testId="color-filter-field"
                             >
@@ -1089,7 +981,7 @@ export default function NewMonitorPage() {
                                     active={selectedPlatforms.length > 0}
                                     summary={formatFilterCount(
                                         selectedPlatforms.length,
-                                        "platform",
+                                        "plateforme",
                                     )}
                                     testId="platform-filter-field"
                                 >
@@ -1123,7 +1015,7 @@ export default function NewMonitorPage() {
                                 active={selectedStatuses.length > 0}
                                 summary={formatFilterCount(
                                     selectedStatuses.length,
-                                    "condition",
+                                    "état",
                                 )}
                                 testId="condition-filter-field"
                             >
@@ -1158,7 +1050,7 @@ export default function NewMonitorPage() {
                                 active={selectedSizes.length > 0}
                                 summary={formatFilterCount(
                                     selectedSizes.length,
-                                    "size",
+                                    "taille",
                                 )}
                                 testId="size-filter-field"
                             >
@@ -1187,8 +1079,6 @@ export default function NewMonitorPage() {
                                 </div>
                             </ActiveFilterField>
                         </FormSection>
-
-                        <QuietHoursSection compact />
 
                         <FormSection
                             compact
@@ -1276,163 +1166,296 @@ export default function NewMonitorPage() {
                             <DealAlertField />
                         </FormSection>
 
-                        {userRole === "admin" ? (
-                            <FormSection
-                                compact
-                                id="monitor-proxy-source"
-                                title="Source des proxies"
-                                description="Les connexions utilisées pour vérifier Vinted."
-                                icon={Network}
-                                summary={selectedProxySummary}
-                            >
-                                <div className="space-y-2">
-                                    <Label
-                                        htmlFor="proxy_group_id"
-                                        className="text-[13px]"
-                                    >
-                                        Source des proxies
-                                    </Label>
-                                    {loading ? (
-                                        <div className="bg-muted h-10 animate-pulse rounded-md" />
-                                    ) : (
-                                        <>
-                                            {ownProxyUsage && (
-                                                <OwnProxyUsageSummary
-                                                    usage={ownProxyUsage}
-                                                />
-                                            )}
-                                            <RegionPoolStatus
-                                                compact
-                                                freeProxy={freeProxy}
-                                                selectedRegion={selectedRegion}
-                                                onSelectRegion={
-                                                    setSelectedRegion
-                                                }
-                                            />
-                                            <select
-                                                id="proxy_group_id"
-                                                name="proxy_group_id"
-                                                value={selectedProxyGroup}
-                                                onChange={(e) =>
-                                                    setSelectedProxyGroup(
-                                                        e.target.value,
-                                                    )
-                                                }
-                                                className="border-input bg-background text-foreground focus-visible:ring-ring h-8 w-full min-w-0 rounded-md border px-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
-                                            >
-                                                {(isFreeProxyAvailableForRegion ||
-                                                    selectedProxyGroup ===
-                                                        "free") && (
-                                                    <option
-                                                        value="free"
-                                                        disabled={
-                                                            !isFreeProxyAvailableForRegion
-                                                        }
-                                                    >
-                                                        Proxies gratuits (
-                                                        {
-                                                            selectedRegionFreeProxyCount
-                                                        }{" "}
-                                                        fiables
-                                                        {isFreeProxyAvailableForRegion
-                                                            ? isFreeProxyReadyForRegion
-                                                                ? ""
-                                                                : ", recovering"
-                                                            : ", disabled"}
-                                                        )
-                                                    </option>
-                                                )}
-                                                <option value="server">
-                                                    Proxies du serveur
-                                                </option>
-                                                {proxyGroups.map((g) => (
-                                                    <option
-                                                        key={g.id}
-                                                        value={g.id.toString()}
-                                                    >
-                                                        {g.name} ({g.proxyCount}{" "}
-                                                        proxies)
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            <p className="text-muted-foreground text-[12px]">
-                                                Utilise les proxies du serveur
-                                                ou ton propre groupe.
-                                            </p>
-                                        </>
-                                    )}
-                                </div>
-                            </FormSection>
-                        ) : (
-                            <input
-                                type="hidden"
-                                name="proxy_group_id"
-                                value="server"
-                            />
-                        )}
-
                         <FormSection
                             compact
-                            id="monitor-preview"
-                            title="Aperçu"
-                            description="La recherche Vinted qui correspond à tes réglages."
+                            id="monitor-advanced"
+                            title="Options avancées"
+                            description="Tu peux créer ton alerte sans y toucher."
                             defaultOpen={false}
-                            icon={Eye}
-                            summary="Lien Vinted"
+                            icon={Settings2}
+                            summary={
+                                advancedCount > 0
+                                    ? `${advancedCount} ${advancedCount === 1 ? "active" : "actives"}`
+                                    : "Facultatif"
+                            }
                         >
-                            <div className="space-y-2">
-                                <Label className="text-[13px]">
-                                    Lien de la recherche
-                                </Label>
-                                <div className="border-border/70 bg-muted/20 rounded-xl border p-3">
-                                    <div className="flex items-center justify-between gap-3">
-                                        <p className="text-muted-foreground text-[12px]">
-                                            {queryAlternativeCount > 1
-                                                ? `Première de tes ${queryAlternativeCount} recherches.`
-                                                : "C'est exactement la recherche que SnipAlert surveille."}
-                                        </p>
-                                        <a
-                                            href={previewUrl}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="border-input bg-background text-foreground hover:bg-muted inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-[12px] font-medium transition-colors"
-                                        >
-                                            Ouvrir
-                                            <ExternalLink className="h-3.5 w-3.5" />
-                                        </a>
-                                    </div>
-                                    <div className="relative mt-3">
-                                        <div className="border-border/70 bg-background overflow-x-auto rounded-lg border px-3 py-3 pr-12">
-                                            <code className="text-foreground/90 block text-[11px] break-all whitespace-pre-wrap">
-                                                {previewUrl}
-                                            </code>
+                            <ActiveFilterField
+                                active={titleOnly}
+                                summary="Titres seulement"
+                                testId="title-only-filter-field"
+                            >
+                                <div className="space-y-2">
+                                    <input
+                                        type="hidden"
+                                        name="title_only"
+                                        value={titleOnly ? "true" : "false"}
+                                    />
+                                    <div className="border-border/80 bg-muted/30 flex items-center justify-between gap-4 rounded-lg border p-3">
+                                        <div className="space-y-0.5">
+                                            <Label
+                                                htmlFor="title-only-switch"
+                                                className="text-[13px]"
+                                            >
+                                                Chercher dans le titre seulement
+                                            </Label>
+                                            <p className="text-muted-foreground text-[12px]">
+                                                Ignore les annonces où tes
+                                                mots-clés n&apos;apparaissent
+                                                que dans la description.
+                                            </p>
                                         </div>
-                                        <button
-                                            type="button"
-                                            onClick={handleCopyPreviewUrl}
-                                            className="border-border/70 bg-background text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md border transition-colors"
-                                            aria-label="Copier le lien de la recherche"
-                                            title="Copier le lien"
-                                        >
-                                            <Copy className="h-3.5 w-3.5" />
-                                        </button>
+                                        <Switch
+                                            id="title-only-switch"
+                                            checked={titleOnly}
+                                            onCheckedChange={setTitleOnly}
+                                        />
                                     </div>
-                                    {selectedCategoryLabels.length > 0 && (
-                                        <div className="mt-3 flex flex-wrap gap-1.5">
-                                            {selectedCategoryLabels.map(
-                                                (label) => (
-                                                    <span
-                                                        key={label}
-                                                        className="border-border/70 bg-background text-muted-foreground inline-flex items-center rounded-full border px-2 py-1 text-[11px]"
-                                                    >
-                                                        {label}
-                                                    </span>
-                                                ),
-                                            )}
-                                        </div>
-                                    )}
                                 </div>
-                            </div>
+                            </ActiveFilterField>
+
+                            <ActiveFilterField
+                                active={selectedAllowedCountries.length > 0}
+                                summary={formatFilterCount(
+                                    selectedAllowedCountries.length,
+                                    "pays",
+                                    "pays",
+                                )}
+                                testId="location-filter-field"
+                            >
+                                <div className="space-y-2">
+                                    <Label className="text-[13px]">
+                                        Pays de l&apos;article{" "}
+                                        <span className="text-muted-foreground font-normal">
+                                            (facultatif)
+                                        </span>
+                                    </Label>
+                                    <CountryFilterPicker
+                                        selected={selectedAllowedCountries}
+                                        onChange={setSelectedAllowedCountries}
+                                    />
+                                    <input
+                                        type="hidden"
+                                        name="allowed_countries"
+                                        value={selectedAllowedCountries.join(
+                                            ",",
+                                        )}
+                                    />
+                                    <p className="text-muted-foreground text-[12px]">
+                                        Tu ne reçois que les articles situés
+                                        dans ces pays. Laisse vide pour tous les
+                                        accepter.
+                                    </p>
+                                </div>
+                            </ActiveFilterField>
+
+                            <SellerQualityFilter
+                                idPrefix="new-monitor"
+                                enabled={sellerQualityEnabled}
+                                rating={minSellerRating}
+                                ratingCount={minSellerRatingCount}
+                                onEnabledChange={setSellerQualityEnabled}
+                                onRatingChange={setMinSellerRating}
+                                onRatingCountChange={setMinSellerRatingCount}
+                            />
+
+                            {userRole === "admin" ? (
+                                <div className="space-y-2">
+                                    <Label
+                                        htmlFor="query_delay_ms"
+                                        className="text-[13px]"
+                                    >
+                                        Délai entre deux vérifications
+                                    </Label>
+                                    <Input
+                                        type="number"
+                                        name="query_delay_ms"
+                                        id="query_delay_ms"
+                                        min={MIN_QUERY_DELAY_MS}
+                                        max={MAX_QUERY_DELAY_MS}
+                                        step={100}
+                                        defaultValue={DEFAULT_QUERY_DELAY_MS}
+                                        onInput={handleQueryDelayInput}
+                                        onBlur={handleQueryDelayBlur}
+                                        required
+                                    />
+                                    <p className="text-muted-foreground text-[12px]">
+                                        En millisecondes. Minimum{" "}
+                                        {MIN_QUERY_DELAY_MS} ms, maximum{" "}
+                                        {MAX_QUERY_DELAY_MS} ms.
+                                    </p>
+                                </div>
+                            ) : (
+                                <input
+                                    type="hidden"
+                                    name="query_delay_ms"
+                                    value={DEFAULT_QUERY_DELAY_MS}
+                                />
+                            )}
+
+                            <QuietHoursSection compact />
+
+                            {userRole === "admin" ? (
+                                <FormSection
+                                    compact
+                                    id="monitor-proxy-source"
+                                    title="Source des proxies"
+                                    description="Les connexions utilisées pour vérifier Vinted."
+                                    icon={Network}
+                                    summary={selectedProxySummary}
+                                >
+                                    <div className="space-y-2">
+                                        <Label
+                                            htmlFor="proxy_group_id"
+                                            className="text-[13px]"
+                                        >
+                                            Source des proxies
+                                        </Label>
+                                        {loading ? (
+                                            <div className="bg-muted h-10 animate-pulse rounded-md" />
+                                        ) : (
+                                            <>
+                                                {ownProxyUsage && (
+                                                    <OwnProxyUsageSummary
+                                                        usage={ownProxyUsage}
+                                                    />
+                                                )}
+                                                <RegionPoolStatus
+                                                    compact
+                                                    freeProxy={freeProxy}
+                                                    selectedRegion={
+                                                        selectedRegion
+                                                    }
+                                                    onSelectRegion={
+                                                        setSelectedRegion
+                                                    }
+                                                />
+                                                <select
+                                                    id="proxy_group_id"
+                                                    name="proxy_group_id"
+                                                    value={selectedProxyGroup}
+                                                    onChange={(e) =>
+                                                        setSelectedProxyGroup(
+                                                            e.target.value,
+                                                        )
+                                                    }
+                                                    className="border-input bg-background text-foreground focus-visible:ring-ring h-8 w-full min-w-0 rounded-md border px-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+                                                >
+                                                    {(isFreeProxyAvailableForRegion ||
+                                                        selectedProxyGroup ===
+                                                            "free") && (
+                                                        <option
+                                                            value="free"
+                                                            disabled={
+                                                                !isFreeProxyAvailableForRegion
+                                                            }
+                                                        >
+                                                            Proxies gratuits (
+                                                            {
+                                                                selectedRegionFreeProxyCount
+                                                            }{" "}
+                                                            fiables
+                                                            {isFreeProxyAvailableForRegion
+                                                                ? isFreeProxyReadyForRegion
+                                                                    ? ""
+                                                                    : ", recovering"
+                                                                : ", disabled"}
+                                                            )
+                                                        </option>
+                                                    )}
+                                                    <option value="server">
+                                                        Proxies du serveur
+                                                    </option>
+                                                    {proxyGroups.map((g) => (
+                                                        <option
+                                                            key={g.id}
+                                                            value={g.id.toString()}
+                                                        >
+                                                            {g.name} (
+                                                            {g.proxyCount}{" "}
+                                                            proxies)
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                <p className="text-muted-foreground text-[12px]">
+                                                    Utilise les proxies du
+                                                    serveur ou ton propre
+                                                    groupe.
+                                                </p>
+                                            </>
+                                        )}
+                                    </div>
+                                </FormSection>
+                            ) : (
+                                <input
+                                    type="hidden"
+                                    name="proxy_group_id"
+                                    value="server"
+                                />
+                            )}
+
+                            <FormSection
+                                compact
+                                id="monitor-preview"
+                                title="Aperçu"
+                                description="La recherche Vinted qui correspond à tes réglages."
+                                defaultOpen={false}
+                                icon={Eye}
+                                summary="Lien Vinted"
+                            >
+                                <div className="space-y-2">
+                                    <Label className="text-[13px]">
+                                        Lien de la recherche
+                                    </Label>
+                                    <div className="border-border/70 bg-muted/20 rounded-xl border p-3">
+                                        <div className="flex items-center justify-between gap-3">
+                                            <p className="text-muted-foreground text-[12px]">
+                                                {queryAlternativeCount > 1
+                                                    ? `Première de tes ${queryAlternativeCount} recherches.`
+                                                    : "C'est exactement la recherche que SnipAlert surveille."}
+                                            </p>
+                                            <a
+                                                href={previewUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="border-input bg-background text-foreground hover:bg-muted inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-[12px] font-medium transition-colors"
+                                            >
+                                                Ouvrir
+                                                <ExternalLink className="h-3.5 w-3.5" />
+                                            </a>
+                                        </div>
+                                        <div className="relative mt-3">
+                                            <div className="border-border/70 bg-background overflow-x-auto rounded-lg border px-3 py-3 pr-12">
+                                                <code className="text-foreground/90 block text-[11px] break-all whitespace-pre-wrap">
+                                                    {previewUrl}
+                                                </code>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={handleCopyPreviewUrl}
+                                                className="border-border/70 bg-background text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md border transition-colors"
+                                                aria-label="Copier le lien de la recherche"
+                                                title="Copier le lien"
+                                            >
+                                                <Copy className="h-3.5 w-3.5" />
+                                            </button>
+                                        </div>
+                                        {selectedCategoryLabels.length > 0 && (
+                                            <div className="mt-3 flex flex-wrap gap-1.5">
+                                                {selectedCategoryLabels.map(
+                                                    (label) => (
+                                                        <span
+                                                            key={label}
+                                                            className="border-border/70 bg-background text-muted-foreground inline-flex items-center rounded-full border px-2 py-1 text-[11px]"
+                                                        >
+                                                            {label}
+                                                        </span>
+                                                    ),
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </FormSection>
                         </FormSection>
 
                         <div className="space-y-3 border-t pt-4">
@@ -1470,7 +1493,7 @@ export default function NewMonitorPage() {
                                         className="size-3.5"
                                     />
                                 )}{" "}
-                                {isCreating ? "Création…" : "Créer une alerte"}
+                                {isCreating ? "Création…" : "Créer l'alerte"}
                             </Button>
                         </div>
                     </form>

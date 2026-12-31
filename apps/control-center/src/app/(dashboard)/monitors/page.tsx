@@ -10,7 +10,6 @@ import {
     type Monitor,
 } from "../dashboard/client";
 import { getBannedSellerIds, visibleSellerWhere } from "@/lib/seller-bans";
-import { getFreeProxyPoolHealth } from "@/lib/free-proxy-health";
 import { getFeatureAccessForUser } from "@/lib/features.server";
 import { isMarketSignalsAvailable } from "@/lib/market-signals.server";
 import { normalizeMonitorOnboardingStatus } from "@/lib/monitor-presets";
@@ -177,25 +176,6 @@ export default async function MonitorsPage() {
     const quickStartEligible =
         monitors.length === 0 &&
         (onboardingStatus === "pending" || onboardingStatus === "dismissed");
-    const freeProxyHealth =
-        quickStartEligible && freePoolAccess.allowed
-            ? await getFreeProxyPoolHealth()
-            : null;
-    const quickStartPool = freeProxyHealth
-        ? {
-              enabled: freeProxyHealth.enabled,
-              minActivePerRegion: freeProxyHealth.minActivePerRegion,
-              regions: Object.fromEntries(
-                  Object.entries(freeProxyHealth.regions).map(
-                      ([code, health]) => [
-                          code,
-                          { healthy: health.healthy, mature: health.mature },
-                      ],
-                  ),
-              ),
-          }
-        : null;
-
     const promptRecord = githubRewards.prompt
         ? await db.member_reward_prompts.findUnique({
               where: {
@@ -279,9 +259,9 @@ export default async function MonitorsPage() {
                     role="status"
                     className="border-border/60 rounded-lg border p-4 text-sm"
                 >
-                    Paused because the own proxy monitor limit was reached:{" "}
-                    {ownPaused.map((monitor) => monitor.name).join(", ")}. The
-                    oldest monitors were kept active.
+                    Alertes mises en pause, car tu as atteint ta limite :{" "}
+                    {ownPaused.map((monitor) => monitor.name).join(", ")}. Les
+                    plus anciennes restent actives.
                 </p>
             )}
             <GithubRewardStatusCard
@@ -318,7 +298,7 @@ export default async function MonitorsPage() {
                 initialQuickStartOpen={
                     quickStartEligible && onboardingStatus === "pending"
                 }
-                quickStartPool={quickStartPool}
+                showProxies={session.user.role === "admin"}
                 initialNow={new Date().toISOString()}
                 memberBrandLabels={memberBrandLabels}
                 freePoolUsage={freePoolUsage}

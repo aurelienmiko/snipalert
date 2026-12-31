@@ -1,7 +1,10 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { OpenPurchaseFromUrl } from "@/components/finance/finance-provider";
-import { InventoryClient, type ListingStats } from "@/components/finance/inventory-client";
+import {
+    InventoryClient,
+    type ListingStats,
+} from "@/components/finance/inventory-client";
 import { getFinanceSettings, todayKeyFor } from "@/lib/finance/finance.server";
 import { decodePrefill } from "@/lib/finance/prefill";
 import { loadItems, loadWardrobeSnapshot } from "@/lib/finance/queries.server";
@@ -35,7 +38,12 @@ export default async function InventoryPage({
 
     return (
         <>
-            {prefill ? <OpenPurchaseFromUrl prefill={prefill} cleanHref="/finance/inventory" /> : null}
+            {prefill ? (
+                <OpenPurchaseFromUrl
+                    prefill={prefill}
+                    cleanHref="/finance/inventory"
+                />
+            ) : null}
             <InventoryClient
                 items={items}
                 listingStats={listingStats}

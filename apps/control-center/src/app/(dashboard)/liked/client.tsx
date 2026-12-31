@@ -51,60 +51,65 @@ export function LikedClient() {
     const [pagination, setPagination] = useState<PaginationData | null>(null);
     const [page, setPage] = useState(1);
 
-    const fetchFavorites = useCallback(async (pageNum: number) => {
-        setLoading(true);
-        try {
-            const res = await fetch(`/api/items/favorites?page=${pageNum}`);
-            if (!res.ok) {
-                throw new Error(`Failed to fetch favorites: ${res.status}`);
+    const fetchFavorites = useCallback(
+        async (pageNum: number) => {
+            setLoading(true);
+            try {
+                const res = await fetch(`/api/items/favorites?page=${pageNum}`);
+                if (!res.ok) {
+                    throw new Error(`Failed to fetch favorites: ${res.status}`);
+                }
+                const data = await res.json();
+
+                const vItems = (data.items || []) as VintedFavItem[];
+
+                if (vItems.length > 0) {
+                    syncLikes(vItems.map((i) => Number(i.id)));
+                }
+
+                const mapped: ItemData[] = vItems.map(
+                    (item: VintedFavItem) => ({
+                        id: String(item.id),
+                        monitor_id: 0,
+                        title: item.title,
+                        brand: item.brand_title,
+                        price: `${item.price.amount} ${item.price.currency_code}`,
+                        total_price: item.total_item_price
+                            ? `${item.total_item_price.amount} ${item.total_item_price.currency_code}`
+                            : null,
+                        size: item.size_title,
+                        condition: item.status,
+                        url: item.url,
+                        image_url: item.photo?.url,
+                        extra_images: item.photos
+                            ? item.photos.slice(1).map((p) => p.url)
+                            : [],
+                        found_at: new Date().toISOString(),
+                        seller_id: String(item.user.id),
+                        seller_login: item.user.login,
+                        seller_profile_url: buildSellerProfileUrl(item),
+                        location: item.location || null,
+                        rating: item.rating || null,
+                    }),
+                );
+
+                setItems(mapped);
+                if (data.pagination) {
+                    setPagination({
+                        current_page: data.pagination.current_page,
+                        total_pages: data.pagination.total_pages,
+                        total_entries: data.pagination.total_entries,
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                toast.error("Failed to load liked items");
+            } finally {
+                setLoading(false);
             }
-            const data = await res.json();
-
-            const vItems = (data.items || []) as VintedFavItem[];
-
-            if (vItems.length > 0) {
-                syncLikes(vItems.map((i) => Number(i.id)));
-            }
-
-            const mapped: ItemData[] = vItems.map((item: VintedFavItem) => ({
-                id: String(item.id),
-                monitor_id: 0,
-                title: item.title,
-                brand: item.brand_title,
-                price: `${item.price.amount} ${item.price.currency_code}`,
-                total_price: item.total_item_price
-                    ? `${item.total_item_price.amount} ${item.total_item_price.currency_code}`
-                    : null,
-                size: item.size_title,
-                condition: item.status,
-                url: item.url,
-                image_url: item.photo?.url,
-                extra_images: item.photos
-                    ? item.photos.slice(1).map((p) => p.url)
-                    : [],
-                found_at: new Date().toISOString(),
-                seller_id: String(item.user.id),
-                seller_login: item.user.login,
-                seller_profile_url: buildSellerProfileUrl(item),
-                location: item.location || null,
-                rating: item.rating || null,
-            }));
-
-            setItems(mapped);
-            if (data.pagination) {
-                setPagination({
-                    current_page: data.pagination.current_page,
-                    total_pages: data.pagination.total_pages,
-                    total_entries: data.pagination.total_entries,
-                });
-            }
-        } catch (err) {
-            console.error(err);
-            toast.error("Failed to load liked items");
-        } finally {
-            setLoading(false);
-        }
-    }, [syncLikes]);
+        },
+        [syncLikes],
+    );
 
     useEffect(() => {
         if (linked) {

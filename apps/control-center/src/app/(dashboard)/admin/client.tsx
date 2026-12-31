@@ -4583,8 +4583,8 @@ export function AdminClient({
                                     <p className="text-muted-foreground mt-1 max-w-2xl text-xs leading-5">
                                         Pause abandoned monitors and optionally
                                         Price Watches without affecting members
-                                        who keep SnipAlert open and active. Admin
-                                        accounts are always excluded.
+                                        who keep SnipAlert open and active.
+                                        Admin accounts are always excluded.
                                     </p>
                                 </div>
                             </div>
@@ -8073,7 +8073,9 @@ export function AdminClient({
                                                 id="free-proxy-admission-delay"
                                                 type="number"
                                                 min={0}
-                                                max={MAX_FREE_PROXY_ADMISSION_DELAY_MS}
+                                                max={
+                                                    MAX_FREE_PROXY_ADMISSION_DELAY_MS
+                                                }
                                                 value={
                                                     freeProxySettings.maxAdmissionDelayMs
                                                 }
@@ -8169,20 +8171,20 @@ export function AdminClient({
                                         const status = region.initializing
                                             ? "Waiting"
                                             : region.recoveryMode
-                                                ? "Recovery"
-                                                : region.stalled
-                                                  ? "Stalled"
-                                                  : freeProxySettings.enabled &&
-                                                      freeProxyState.degradationReason ===
-                                                          "host_egress_limited"
-                                                    ? "Egress limited"
-                                                    : usable === 0 && used
-                                                      ? "Outage"
-                                                      : usable < readyTarget
-                                                        ? "Building"
-                                                        : used
-                                                          ? "Ready"
-                                                          : "Standby";
+                                              ? "Recovery"
+                                              : region.stalled
+                                                ? "Stalled"
+                                                : freeProxySettings.enabled &&
+                                                    freeProxyState.degradationReason ===
+                                                        "host_egress_limited"
+                                                  ? "Egress limited"
+                                                  : usable === 0 && used
+                                                    ? "Outage"
+                                                    : usable < readyTarget
+                                                      ? "Building"
+                                                      : used
+                                                        ? "Ready"
+                                                        : "Standby";
                                         return (
                                             <button
                                                 key={region.region}

@@ -44,10 +44,10 @@ export function ActiveFilterField({
             data-testid={testId}
             data-state={active ? "active" : "inactive"}
             className={cn(
-                "rounded-xl border p-3 transition-[border-color,background-color,box-shadow] duration-200 sm:p-4",
+                "rounded-xl transition-[border-color,background-color] duration-200",
                 active
-                    ? "border-violet-400/35 bg-violet-500/[0.045] shadow-[0_8px_24px_-20px_rgba(124,58,237,0.9)] dark:border-violet-400/30 dark:bg-violet-400/[0.055]"
-                    : "hover:border-border/50 hover:bg-muted/10 border-transparent bg-transparent shadow-none",
+                    ? "border-primary/40 bg-primary/5 border p-3 sm:p-4"
+                    : "",
             )}
         >
             <div
@@ -60,7 +60,7 @@ export function ActiveFilterField({
                 aria-hidden={!active}
             >
                 <div className="overflow-hidden">
-                    <div className="flex min-h-7 items-center justify-between gap-3 rounded-lg border border-violet-400/20 bg-violet-500/[0.045] px-2.5 py-1 text-[11px] font-semibold text-violet-600 shadow-sm dark:text-violet-300">
+                    <div className="border-primary/30 bg-primary/10 text-primary dark:text-primary flex min-h-7 items-center justify-between gap-3 rounded-lg border px-2.5 py-1 text-[11px] font-semibold shadow-sm">
                         <span className="inline-flex items-center gap-1.5">
                             <CheckCircle2 className="size-3.5" /> Active
                         </span>

@@ -60,8 +60,8 @@ export default async function ChangelogPage() {
                     What&apos;s new
                 </h1>
                 <p className="text-muted-foreground mt-1 text-sm">
-                    New features and fixes in SnipAlert, newest first. You are on
-                    v{version}.
+                    New features and fixes in SnipAlert, newest first. You are
+                    on v{version}.
                 </p>
             </header>
 

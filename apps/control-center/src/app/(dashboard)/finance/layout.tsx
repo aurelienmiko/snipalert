@@ -11,7 +11,11 @@ export const metadata: Metadata = {
     description: "Track purchases, inventory, sales and profit.",
 };
 
-export default async function FinanceLayout({ children }: { children: React.ReactNode }) {
+export default async function FinanceLayout({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
     return (
         <FeaturePageGate feature="finance">
             <FinanceShell>{children}</FinanceShell>

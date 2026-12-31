@@ -435,24 +435,12 @@ export async function createPresetMonitor(input: {
         throw new Error("Not logged in!");
     }
     const userId = session.user.id;
-    const freePoolAccess = await getFeatureAccessForUser(
-        "free_proxy_pool",
-        userId,
-    );
-    if (!freePoolAccess.allowed) {
-        return {
-            ok: false,
-            code: "POOL_UNAVAILABLE",
-            message: "The Free Proxy Pool is not available for your role.",
-        };
-    }
-
     const preset = getMonitorPreset(input.presetKey);
     if (!preset) {
         return {
             ok: false,
             code: "INVALID_PRESET",
-            message: "Choose a valid monitor preset.",
+            message: "Choisis une recherche.",
         };
     }
 
@@ -461,7 +449,7 @@ export async function createPresetMonitor(input: {
         return {
             ok: false,
             code: "INVALID_REGION",
-            message: "Choose a valid Vinted region.",
+            message: "Choisis un pays.",
         };
     }
 
@@ -477,24 +465,14 @@ export async function createPresetMonitor(input: {
         };
     }
 
-    const freeProxy = await getFreeProxyPoolHealth();
-    if (!freeProxy.enabled || !freeProxy.regions[region]) {
-        return {
-            ok: false,
-            code: "POOL_UNAVAILABLE",
-            message:
-                "The Free Proxy Pool is not enabled for this region. Set up the monitor manually.",
-        };
-    }
-
-    const demoExpiresAt = getNextDemoMonitorExpiry();
+    const queryDelayMs = await planQueryDelay(userId, DEFAULT_QUERY_DELAY_MS);
 
     try {
         const { monitor, activationState, initialStatus, maintenanceBlocked } =
             await withMonitorActivationLock(userId, async (tx) => {
                 const activationState = await getMonitorActivationState(
                     userId,
-                    "free",
+                    "server",
                     tx,
                 );
                 if (activationState.maintenanceEnabled) {
@@ -550,7 +528,7 @@ export async function createPresetMonitor(input: {
                         name: preset.name,
                         query: preset.query,
                         anti_keywords: preset.antiKeywords.join(",") || null,
-                        query_delay_ms: DEFAULT_QUERY_DELAY_MS,
+                        query_delay_ms: queryDelayMs,
                         price_min: preset.priceMin,
                         price_max: preset.priceMax,
                         size_id: normalizedSizeIds.value,
@@ -567,9 +545,8 @@ export async function createPresetMonitor(input: {
                         webhook_active: false,
                         telegram_active: false,
                         proxy_group_id: null,
-                        proxy_source: "free",
+                        proxy_source: "server",
                         status: initialStatus,
-                        demo_expires_at: demoExpiresAt,
                     },
                 });
                 return {
@@ -592,7 +569,7 @@ export async function createPresetMonitor(input: {
                 ok: false,
                 code: "NOT_ELIGIBLE",
                 message:
-                    "Quick start is only available before your first monitor. You can still use presets in Create Monitor.",
+                    "Tu as déjà une alerte. Utilise « Nouvelle alerte » pour en ajouter une.",
             };
         }
 
@@ -605,9 +582,8 @@ export async function createPresetMonitor(input: {
                 presetKey: preset.key,
                 region,
                 source: "onboarding",
-                proxySource: "free",
+                proxySource: "server",
                 started: initialStatus === "active",
-                demoExpiresAt: demoExpiresAt.toISOString(),
             },
         });
 
@@ -617,12 +593,7 @@ export async function createPresetMonitor(input: {
             redirectTo: `/monitors/${monitor.id}`,
             started: initialStatus === "active",
             activeLimit: activationState.activeLimit,
-            pauseReason:
-                initialStatus === "active"
-                    ? null
-                    : activationState.freeProxyLimitReached
-                      ? "free-proxy-limit"
-                      : "active-limit",
+            pauseReason: initialStatus === "active" ? null : "active-limit",
             rewardNotice: null,
         };
     } catch (error) {
@@ -630,7 +601,7 @@ export async function createPresetMonitor(input: {
         return {
             ok: false,
             code: "CREATE_FAILED",
-            message: "The monitor could not be created. Please try again.",
+            message: "L'alerte n'a pas pu être créée. Réessaie.",
         };
     }
 }

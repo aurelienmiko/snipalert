@@ -277,12 +277,14 @@ export default async function MonitorPage({
                                     })}
                                 </span>
                             )}
-                            <span>
-                                {monitor.proxy_source === "free"
-                                    ? "Proxies gratuits"
-                                    : (monitor.proxy_group?.name ??
-                                      "Proxies du serveur")}
-                            </span>
+                            {session.user.role === "admin" && (
+                                <span>
+                                    {monitor.proxy_source === "free"
+                                        ? "Proxies gratuits"
+                                        : (monitor.proxy_group?.name ??
+                                          "Proxies du serveur")}
+                                </span>
+                            )}
                         </div>
 
                         {(monitor.catalog_ids ||

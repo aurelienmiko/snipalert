@@ -146,7 +146,9 @@ function formatPrice(value: string | null, currency: string | null) {
 function formatTime(value: string | null) {
     if (!value) return "Not checked yet";
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "Not checked yet" : date.toLocaleString();
+    return Number.isNaN(date.getTime())
+        ? "Not checked yet"
+        : date.toLocaleString();
 }
 
 function formatInterval(seconds: number) {
@@ -194,7 +196,9 @@ function watchStatus(watch: PriceWatchView) {
 function regionFromItemUrl(rawUrl: string) {
     try {
         const hostname = new URL(rawUrl).hostname.replace(/^www\./, "");
-        return REGIONS.find((region) => region.domain === hostname)?.code ?? null;
+        return (
+            REGIONS.find((region) => region.domain === hostname)?.code ?? null
+        );
     } catch {
         return null;
     }
@@ -250,15 +254,19 @@ function SettingsFields({
                         }}
                     >
                         <option value="shared">Vintrack Shared</option>
-                        {groupsWithAvailability.map(({ group, unavailableReason }) => (
-                            <option
-                                key={group.id}
-                                value={group.id}
-                                disabled={unavailableReason !== null}
-                            >
-                                {group.name} · {unavailableReason ?? `${group.working} working`}
-                            </option>
-                        ))}
+                        {groupsWithAvailability.map(
+                            ({ group, unavailableReason }) => (
+                                <option
+                                    key={group.id}
+                                    value={group.id}
+                                    disabled={unavailableReason !== null}
+                                >
+                                    {group.name} ·{" "}
+                                    {unavailableReason ??
+                                        `${group.working} working`}
+                                </option>
+                            ),
+                        )}
                     </select>
                     <p className="text-muted-foreground text-xs">
                         {personal
@@ -286,29 +294,35 @@ function SettingsFields({
                         ))}
                     </select>
                     <p className="text-muted-foreground text-xs">
-                        Shared starts at 2m. Verified personal proxies unlock 30s.
+                        Shared starts at 2m. Verified personal proxies unlock
+                        30s.
                     </p>
                 </div>
             </div>
 
-            {region && proxyGroups.length > 0 && eligibleGroups.length === 0 && (
-                <div className="border-amber-500/25 bg-amber-500/8 rounded-lg border px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
-                    <p>
-                        None of your {proxyGroups.length} proxy groups currently has a
-                        successful {getRegionLabel(region)} check with a working proxy.
-                    </p>
-                    <Link
-                        href="/proxies"
-                        className="mt-1.5 inline-flex font-semibold underline underline-offset-2"
-                    >
-                        Verify a group in Proxy Groups
-                    </Link>
-                </div>
-            )}
+            {region &&
+                proxyGroups.length > 0 &&
+                eligibleGroups.length === 0 && (
+                    <div className="rounded-lg border border-amber-500/25 bg-amber-500/8 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+                        <p>
+                            None of your {proxyGroups.length} proxy groups
+                            currently has a successful {getRegionLabel(region)}{" "}
+                            check with a working proxy.
+                        </p>
+                        <Link
+                            href="/proxies"
+                            className="mt-1.5 inline-flex font-semibold underline underline-offset-2"
+                        >
+                            Verify a group in Proxy Groups
+                        </Link>
+                    </div>
+                )}
 
             <div className="flex items-center justify-between gap-4 rounded-xl border p-3.5">
                 <div>
-                    <Label htmlFor={`${idPrefix}-notifications`}>Notifications</Label>
+                    <Label htmlFor={`${idPrefix}-notifications`}>
+                        Notifications
+                    </Label>
                     <p className="text-muted-foreground mt-1 text-xs">
                         Alert when Vinted lowers the item price.
                     </p>
@@ -358,7 +372,8 @@ function SettingsFields({
                             ...value,
                             discordWebhook: event.target.value,
                             webhookActive:
-                                value.webhookActive || Boolean(event.target.value),
+                                value.webhookActive ||
+                                Boolean(event.target.value),
                         })
                     }
                     placeholder="https://discord.com/api/webhooks/"
@@ -379,7 +394,9 @@ function SettingsFields({
                 </div>
                 <Switch
                     checked={value.telegramActive}
-                    disabled={!value.notificationsEnabled || !hasTelegramConnection}
+                    disabled={
+                        !value.notificationsEnabled || !hasTelegramConnection
+                    }
                     onCheckedChange={(checked) =>
                         onChange({ ...value, telegramActive: checked })
                     }
@@ -441,7 +458,9 @@ export function PriceWatchesClient({
         emptySettings(hasTelegramConnection),
     );
     const [deleting, setDeleting] = useState<PriceWatchView | null>(null);
-    const [historyWatch, setHistoryWatch] = useState<PriceWatchView | null>(null);
+    const [historyWatch, setHistoryWatch] = useState<PriceWatchView | null>(
+        null,
+    );
     const [openMenuId, setOpenMenuId] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
 
@@ -482,7 +501,8 @@ export function PriceWatchesClient({
         0,
     );
     const attentionCount = initialWatches.filter(
-        (watch) => Boolean(watch.target.lastErrorCode) || watch.status === "stopped",
+        (watch) =>
+            Boolean(watch.target.lastErrorCode) || watch.status === "stopped",
     ).length;
     const inactiveCount = initialWatches.filter(
         (watch) => watch.status !== "active",
@@ -494,9 +514,12 @@ export function PriceWatchesClient({
                 !query ||
                 (watch.target.title || "").toLowerCase().includes(query) ||
                 watch.target.itemId.includes(query) ||
-                getRegionLabel(watch.target.region).toLowerCase().includes(query);
+                getRegionLabel(watch.target.region)
+                    .toLowerCase()
+                    .includes(query);
             const needsAttention =
-                Boolean(watch.target.lastErrorCode) || watch.status === "stopped";
+                Boolean(watch.target.lastErrorCode) ||
+                watch.status === "stopped";
             return (
                 matchesQuery &&
                 (filter === "all" ||
@@ -533,7 +556,11 @@ export function PriceWatchesClient({
                 toast.error(result.message);
                 return;
             }
-            toast.success(nextStatus === "active" ? "Price Watch resumed." : "Price Watch paused.");
+            toast.success(
+                nextStatus === "active"
+                    ? "Price Watch resumed."
+                    : "Price Watch paused.",
+            );
             router.refresh();
         });
     };
@@ -621,7 +648,9 @@ export function PriceWatchesClient({
                         Track individual Vinted prices with shared or personal
                         proxies.
                     </p>
-                    <GuideHelpLink href="/guide/monitors#price-watches">Price Watch guide</GuideHelpLink>
+                    <GuideHelpLink href="/guide/monitors#price-watches">
+                        Price Watch guide
+                    </GuideHelpLink>
                 </div>
                 <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
                     {inactiveCount > 0 && (
@@ -792,7 +821,7 @@ export function PriceWatchesClient({
                                 className={cn(
                                     "min-w-0 scroll-mt-6 overflow-visible py-0 transition-shadow",
                                     focusedWatchId === watch.id &&
-                                        "ring-primary/50 ring-2 shadow-lg",
+                                        "ring-primary/50 shadow-lg ring-2",
                                 )}
                             >
                                 <CardContent className="@container p-3">
@@ -826,15 +855,21 @@ export function PriceWatchesClient({
                                                 <div className="min-w-0 flex-1">
                                                     <Badge
                                                         variant="outline"
-                                                        className={cn("h-5 px-1.5 text-[10px]", status.className)}
+                                                        className={cn(
+                                                            "h-5 px-1.5 text-[10px]",
+                                                            status.className,
+                                                        )}
                                                     >
                                                         {status.label}
                                                     </Badge>
                                                     <a
-                                                        href={watch.target.canonicalUrl}
+                                                        href={
+                                                            watch.target
+                                                                .canonicalUrl
+                                                        }
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="mt-1.5 block line-clamp-2 text-sm font-semibold leading-5 hover:underline"
+                                                        className="mt-1.5 line-clamp-2 block text-sm leading-5 font-semibold hover:underline"
                                                     >
                                                         {watch.target.title ||
                                                             `Vinted item ${watch.target.itemId}`}
@@ -846,8 +881,16 @@ export function PriceWatchesClient({
                                                     )}
                                                 </div>
                                                 <Popover.Root
-                                                    open={openMenuId === watch.id}
-                                                    onOpenChange={(open) => setOpenMenuId(open ? watch.id : null)}
+                                                    open={
+                                                        openMenuId === watch.id
+                                                    }
+                                                    onOpenChange={(open) =>
+                                                        setOpenMenuId(
+                                                            open
+                                                                ? watch.id
+                                                                : null,
+                                                        )
+                                                    }
                                                 >
                                                     <Popover.Trigger
                                                         type="button"
@@ -860,7 +903,9 @@ export function PriceWatchesClient({
                                                         <Popover.Content
                                                             align="end"
                                                             sideOffset={4}
-                                                            collisionPadding={12}
+                                                            collisionPadding={
+                                                                12
+                                                            }
                                                             aria-label="Manage watch"
                                                             className="dashboard-popover bg-popover z-50 w-48 max-w-[calc(100vw-1.5rem)] rounded-xl border p-1 shadow-xl"
                                                         >
@@ -868,47 +913,70 @@ export function PriceWatchesClient({
                                                                 {
                                                                     label: "Edit watch",
                                                                     icon: Pencil,
-                                                                    run: () => openEdit(watch),
+                                                                    run: () =>
+                                                                        openEdit(
+                                                                            watch,
+                                                                        ),
                                                                 },
                                                                 {
                                                                     label:
-                                                                        watch.status === "active"
+                                                                        watch.status ===
+                                                                        "active"
                                                                             ? "Pause"
                                                                             : "Resume",
                                                                     icon:
-                                                                        watch.status === "active"
+                                                                        watch.status ===
+                                                                        "active"
                                                                             ? Pause
                                                                             : Play,
-                                                                    run: () => runStatusChange(watch),
+                                                                    run: () =>
+                                                                        runStatusChange(
+                                                                            watch,
+                                                                        ),
                                                                 },
                                                                 {
                                                                     label: "Price history",
                                                                     icon: History,
                                                                     run: () => {
-                                                                        setHistoryWatch(watch);
-                                                                        setOpenMenuId(null);
+                                                                        setHistoryWatch(
+                                                                            watch,
+                                                                        );
+                                                                        setOpenMenuId(
+                                                                            null,
+                                                                        );
                                                                     },
                                                                 },
                                                             ].map((action) => (
                                                                 <button
-                                                                    key={action.label}
+                                                                    key={
+                                                                        action.label
+                                                                    }
                                                                     type="button"
-                                                                    onClick={action.run}
+                                                                    onClick={
+                                                                        action.run
+                                                                    }
                                                                     className="hover:bg-muted flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm"
                                                                 >
                                                                     <action.icon className="h-3.5 w-3.5" />
-                                                                    {action.label}
+                                                                    {
+                                                                        action.label
+                                                                    }
                                                                 </button>
                                                             ))}
                                                             <button
                                                                 type="button"
                                                                 onClick={() => {
-                                                                    setDeleting(watch);
-                                                                    setOpenMenuId(null);
+                                                                    setDeleting(
+                                                                        watch,
+                                                                    );
+                                                                    setOpenMenuId(
+                                                                        null,
+                                                                    );
                                                                 }}
                                                                 className="hover:bg-destructive/10 text-destructive flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm"
                                                             >
-                                                                <Trash2 className="h-3.5 w-3.5" /> Delete
+                                                                <Trash2 className="h-3.5 w-3.5" />{" "}
+                                                                Delete
                                                             </button>
                                                         </Popover.Content>
                                                     </Popover.Portal>
@@ -917,15 +985,18 @@ export function PriceWatchesClient({
                                             <div className="mt-2 flex flex-wrap items-end gap-x-2 gap-y-0.5">
                                                 <span className="text-lg font-semibold">
                                                     {formatPrice(
-                                                        watch.target.currentPriceMinor,
-                                                        watch.target.currencyCode,
+                                                        watch.target
+                                                            .currentPriceMinor,
+                                                        watch.target
+                                                            .currencyCode,
                                                     )}
                                                 </span>
                                                 {watch.initialPriceMinor && (
                                                     <span className="text-muted-foreground pb-0.5 text-xs line-through">
                                                         {formatPrice(
                                                             watch.initialPriceMinor,
-                                                            watch.target.currencyCode,
+                                                            watch.target
+                                                                .currencyCode,
                                                         )}
                                                     </span>
                                                 )}
@@ -933,14 +1004,19 @@ export function PriceWatchesClient({
                                             <div className="text-muted-foreground mt-2 flex flex-wrap gap-1.5 text-[10px]">
                                                 <span className="bg-muted rounded px-1.5 py-1">
                                                     <Clock3 className="mr-1 inline h-3 w-3" />
-                                                    {formatInterval(watch.pollIntervalSeconds)}
+                                                    {formatInterval(
+                                                        watch.pollIntervalSeconds,
+                                                    )}
                                                 </span>
                                                 <span className="bg-muted rounded px-1.5 py-1">
                                                     <Server className="mr-1 inline h-3 w-3" />
-                                                    {watch.proxyGroupName ?? "Shared"}
+                                                    {watch.proxyGroupName ??
+                                                        "Shared"}
                                                 </span>
                                                 <span className="bg-muted rounded px-1.5 py-1">
-                                                    {getRegionLabel(watch.target.region)}
+                                                    {getRegionLabel(
+                                                        watch.target.region,
+                                                    )}
                                                 </span>
                                             </div>
                                         </div>
@@ -958,9 +1034,10 @@ export function PriceWatchesClient({
                                                     : "Alerts off"}
                                             </span>
                                             <span className="truncate">
-                                                · {latestDrop
-                                                ? `${formatPrice(latestDrop.previousPriceMinor, latestDrop.currencyCode)} → ${formatPrice(latestDrop.newPriceMinor, latestDrop.currencyCode)}`
-                                                : `Checked ${formatTime(watch.target.lastCheckedAt)}`}
+                                                ·{" "}
+                                                {latestDrop
+                                                    ? `${formatPrice(latestDrop.previousPriceMinor, latestDrop.currencyCode)} → ${formatPrice(latestDrop.newPriceMinor, latestDrop.currencyCode)}`
+                                                    : `Checked ${formatTime(watch.target.lastCheckedAt)}`}
                                             </span>
                                         </span>
                                     </div>
@@ -976,16 +1053,21 @@ export function PriceWatchesClient({
                     <DialogHeader>
                         <DialogTitle>Add Price Watch</DialogTitle>
                         <DialogDescription>
-                            Paste a direct Vinted item URL, then choose speed and delivery.
+                            Paste a direct Vinted item URL, then choose speed
+                            and delivery.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4 py-2">
                         <div className="space-y-2">
-                            <Label htmlFor="price-watch-url">Vinted item URL</Label>
+                            <Label htmlFor="price-watch-url">
+                                Vinted item URL
+                            </Label>
                             <Input
                                 id="price-watch-url"
                                 value={itemUrl}
-                                onChange={(event) => setItemUrl(event.target.value)}
+                                onChange={(event) =>
+                                    setItemUrl(event.target.value)
+                                }
                                 placeholder="https://www.vinted.de/items/"
                                 type="url"
                                 autoComplete="off"
@@ -1008,18 +1090,29 @@ export function PriceWatchesClient({
                         />
                     </div>
                     <DialogFooter>
-                        <Button variant="outline" onClick={() => setAddOpen(false)}>
+                        <Button
+                            variant="outline"
+                            onClick={() => setAddOpen(false)}
+                        >
                             Cancel
                         </Button>
-                        <Button onClick={submitCreate} disabled={isPending || !itemUrl.trim()}>
-                            {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        <Button
+                            onClick={submitCreate}
+                            disabled={isPending || !itemUrl.trim()}
+                        >
+                            {isPending && (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            )}
                             Start watching
                         </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={Boolean(editing)} onOpenChange={(open) => !open && setEditing(null)}>
+            <Dialog
+                open={Boolean(editing)}
+                onOpenChange={(open) => !open && setEditing(null)}
+            >
                 <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
                     <DialogHeader>
                         <DialogTitle>Edit Price Watch</DialogTitle>
@@ -1039,18 +1132,26 @@ export function PriceWatchesClient({
                         />
                     )}
                     <DialogFooter>
-                        <Button variant="outline" onClick={() => setEditing(null)}>
+                        <Button
+                            variant="outline"
+                            onClick={() => setEditing(null)}
+                        >
                             Cancel
                         </Button>
                         <Button onClick={submitEdit} disabled={isPending}>
-                            {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                            {isPending && (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            )}
                             Save changes
                         </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={Boolean(historyWatch)} onOpenChange={(open) => !open && setHistoryWatch(null)}>
+            <Dialog
+                open={Boolean(historyWatch)}
+                onOpenChange={(open) => !open && setHistoryWatch(null)}
+            >
                 <DialogContent className="sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>Recent price drops</DialogTitle>
@@ -1061,12 +1162,24 @@ export function PriceWatchesClient({
                     <div className="space-y-2">
                         {historyWatch?.target.events.length ? (
                             historyWatch.target.events.map((event) => (
-                                <div key={event.id} className="flex items-center justify-between rounded-lg border px-3 py-2.5">
+                                <div
+                                    key={event.id}
+                                    className="flex items-center justify-between rounded-lg border px-3 py-2.5"
+                                >
                                     <span className="text-sm">
                                         <span className="text-muted-foreground line-through">
-                                            {formatPrice(event.previousPriceMinor, event.currencyCode)}
+                                            {formatPrice(
+                                                event.previousPriceMinor,
+                                                event.currencyCode,
+                                            )}
                                         </span>{" "}
-                                        → <strong>{formatPrice(event.newPriceMinor, event.currencyCode)}</strong>
+                                        →{" "}
+                                        <strong>
+                                            {formatPrice(
+                                                event.newPriceMinor,
+                                                event.currencyCode,
+                                            )}
+                                        </strong>
                                     </span>
                                     <span className="text-muted-foreground text-xs">
                                         {formatTime(event.observedAt)}
@@ -1082,19 +1195,30 @@ export function PriceWatchesClient({
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={Boolean(deleting)} onOpenChange={(open) => !open && setDeleting(null)}>
+            <Dialog
+                open={Boolean(deleting)}
+                onOpenChange={(open) => !open && setDeleting(null)}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Delete Price Watch?</DialogTitle>
                         <DialogDescription>
-                            This removes the watch and its notification history from your account.
+                            This removes the watch and its notification history
+                            from your account.
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
-                        <Button variant="outline" onClick={() => setDeleting(null)}>
+                        <Button
+                            variant="outline"
+                            onClick={() => setDeleting(null)}
+                        >
                             Cancel
                         </Button>
-                        <Button variant="destructive" onClick={confirmDelete} disabled={isPending}>
+                        <Button
+                            variant="destructive"
+                            onClick={confirmDelete}
+                            disabled={isPending}
+                        >
                             Delete watch
                         </Button>
                     </DialogFooter>

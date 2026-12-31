@@ -17,7 +17,10 @@ export default async function ExpensesPage() {
     return (
         <ExpensesClient
             expenses={expenses}
-            items={items.map((item) => ({ id: item.id, label: `${item.sku} · ${item.title}` }))}
+            items={items.map((item) => ({
+                id: item.id,
+                label: `${item.sku} · ${item.title}`,
+            }))}
             baseCurrency={settings.baseCurrency}
             todayKey={todayKeyFor(settings)}
         />

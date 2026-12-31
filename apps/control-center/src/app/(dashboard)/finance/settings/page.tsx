@@ -13,5 +13,10 @@ export default async function FinanceSettingsPage() {
         getFinanceSettings(session.user.id),
         getFeatureAccessForUser("your_listings", session.user.id),
     ]);
-    return <SettingsForm settings={settings} wardrobeAvailable={listings.allowed} />;
+    return (
+        <SettingsForm
+            settings={settings}
+            wardrobeAvailable={listings.allowed}
+        />
+    );
 }
