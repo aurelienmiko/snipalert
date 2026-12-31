@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { absoluteMarketingUrl, buildMarketingMetadata } from "@/lib/seo";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 import { readBillingConfig } from "@/lib/billing.server";
 import { PLANS, PREMIUM_PRICE_LABEL } from "@/lib/plans";
 import { MarginCalculator } from "@/components/marketing/margin-calculator";
@@ -25,9 +26,9 @@ import { redirect } from "next/navigation";
 
 export function generateMetadata() {
     return buildMarketingMetadata({
-        title: "SnipAlert, les bonnes affaires Vinted avant tout le monde",
+        title: "Alerte Vinted et bot de surveillance des annonces | SnipAlert",
         description:
-            "Reçois une notification dès qu'une annonce Vinted correspond à ta recherche. Vêtements, sneakers, sacs, jeux, téléphones et plus.",
+            "Crée une alerte Vinted gratuite et trouve les bonnes affaires avant les autres. Notifications sur téléphone, Telegram et Discord, sans connecter ton compte.",
         path: "/",
     });
 }
@@ -150,6 +151,14 @@ const classics = [
 ];
 
 const questions = [
+    {
+        question: "C'est quoi un bot Vinted ?",
+        answer: "C'est un programme qui fait une tâche répétitive à ta place sur Vinted. SnipAlert est un bot d'alerte : il surveille les nouvelles annonces et te prévient. Il n'achète rien et n'envoie aucun message à ta place.",
+    },
+    {
+        question: "L'alerte Vinted est-elle gratuite ?",
+        answer: "Oui. L'offre Free te donne une alerte active, sans carte bancaire. Premium permet d'en avoir 20, vérifiées plus souvent.",
+    },
     {
         question: "Dois-je connecter mon compte Vinted ?",
         answer: "Non. Les alertes fonctionnent sans accès à ton compte, et on ne te demande jamais ton mot de passe Vinted.",
@@ -336,11 +345,29 @@ export default async function Home() {
         redirect("/dashboard");
     }
 
-    const websiteJsonLd = {
+    const structuredData = {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "SnipAlert",
-        url: absoluteMarketingUrl("/"),
+        "@graph": [
+            {
+                "@type": "WebSite",
+                name: "SnipAlert",
+                url: absoluteMarketingUrl("/"),
+                inLanguage: "fr",
+            },
+            {
+                "@type": "SoftwareApplication",
+                name: "SnipAlert",
+                url: absoluteMarketingUrl("/"),
+                applicationCategory: "ShoppingApplication",
+                operatingSystem: "Web, iOS, Android",
+                description:
+                    "Alertes pour les nouvelles annonces Vinted, sur téléphone, Telegram et Discord.",
+                offers: [
+                    { "@type": "Offer", name: "Free", price: "0" },
+                    { "@type": "Offer", name: "Premium", price: "19.90" },
+                ].map((offer) => ({ ...offer, priceCurrency: "EUR" })),
+            },
+        ],
     };
 
     return (
@@ -348,7 +375,7 @@ export default async function Home() {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(websiteJsonLd).replace(
+                    __html: JSON.stringify(structuredData).replace(
                         /</g,
                         "\\u003c",
                     ),
@@ -359,12 +386,12 @@ export default async function Home() {
                 <h1
                     className={`${heading} mx-auto max-w-4xl text-[2.65rem] leading-none sm:text-6xl lg:text-7xl`}
                 >
-                    Les bonnes affaires Vinted, avant tout le monde.
+                    Alertes Vinted : les bonnes affaires avant tout le monde.
                 </h1>
                 <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
-                    Dis ce que tu cherches. SnipAlert surveille Vinted jour et
-                    nuit et te prévient dès que l&apos;annonce sort, pour toi ou
-                    pour revendre.
+                    Dis ce que tu cherches. Notre bot surveille les nouvelles
+                    annonces Vinted jour et nuit et t&apos;envoie une
+                    notification, pour toi ou pour l&apos;achat-revente.
                 </p>
                 <Link href="/login" className={`${cta} mt-8`}>
                     Créer mon alerte
@@ -395,7 +422,7 @@ export default async function Home() {
             <section className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:items-center lg:gap-16">
                 <div>
                     <h2 className={sectionTitle}>
-                        Ton téléphone sonne. L&apos;annonce vient de sortir.
+                        Une notification pour chaque nouvelle annonce Vinted.
                     </h2>
                     <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
                         La notification te donne déjà le prix et l&apos;état. Tu
@@ -420,8 +447,7 @@ export default async function Home() {
             <section id="fonctions" className="bg-muted scroll-mt-16">
                 <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
                     <h2 className={sectionTitle}>
-                        Tout ce que tu attends d&apos;un bon outil
-                        d&apos;alertes.
+                        Tout ce que tu attends d&apos;un bon bot Vinted.
                     </h2>
                     <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {classics.map(
@@ -452,7 +478,7 @@ export default async function Home() {
                 <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
                     <div>
                         <h2 className={sectionTitle}>
-                            Sache tout de suite si le prix est bon.
+                            Sache tout de suite si le prix Vinted est bon.
                         </h2>
                         <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
                             Recevoir cent annonces ne sert à rien si tu dois
@@ -581,7 +607,7 @@ export default async function Home() {
 
             <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
                 <h2 className={`${sectionTitle} mb-10`}>
-                    Tu revends ? Quelques bonnes affaires changent un mois.
+                    Achat-revente sur Vinted : vois ce que tu peux gagner.
                 </h2>
                 <MarginCalculator />
             </section>
@@ -646,6 +672,29 @@ export default async function Home() {
                     </p>
                 </section>
             )}
+
+            <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
+                <h2 className={sectionTitle}>
+                    Bien chercher, acheter et revendre sur Vinted
+                </h2>
+                <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {LANDING_PAGES.map((page) => (
+                        <li key={page.slug}>
+                            <Link
+                                href={`/${page.slug}`}
+                                className="bg-card hover:border-foreground/40 block h-full rounded-3xl border p-6 transition-colors"
+                            >
+                                <span className="font-brand block text-xl leading-tight font-extrabold tracking-[-0.02em]">
+                                    {page.label}
+                                </span>
+                                <span className="text-muted-foreground mt-2 block text-[16px] leading-relaxed">
+                                    {page.description}
+                                </span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </section>
 
             <section className="bg-muted">
                 <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28">

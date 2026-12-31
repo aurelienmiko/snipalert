@@ -1,6 +1,6 @@
 import { BrandName, LogoMark } from "@/components/logo-mark";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 import { readBillingConfig } from "@/lib/billing.server";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -33,7 +33,6 @@ export function MarketingHeader() {
                             Tarifs
                         </Link>
                     )}
-                    <ThemeToggle compact />
                     <Button asChild className="font-semibold">
                         <Link href="/login">Connexion</Link>
                     </Button>
@@ -109,12 +108,28 @@ export function MarketingCta({
 export function MarketingFooter() {
     return (
         <footer className="bg-[#14161f] py-12 text-[#d3d6e0]">
-            <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                <BrandName className="text-2xl text-white" />
-                <p className="max-w-xl text-[15px] leading-relaxed">
-                    Service indépendant, non affilié à Vinted. Vinted est une
-                    marque de son propriétaire.
-                </p>
+            <div className="mx-auto grid max-w-6xl gap-9 px-4 sm:px-6 md:grid-cols-2">
+                <div>
+                    <BrandName className="text-2xl text-white" />
+                    <p className="mt-5 max-w-sm text-[15px] leading-relaxed">
+                        Service indépendant, non affilié à Vinted. Vinted est
+                        une marque de son propriétaire.
+                    </p>
+                </div>
+                <nav aria-label="Guides">
+                    <ul className="grid gap-x-8 gap-y-1 text-[15px] sm:grid-cols-2">
+                        {LANDING_PAGES.map((page) => (
+                            <li key={page.slug}>
+                                <Link
+                                    href={`/${page.slug}`}
+                                    className="inline-block py-1.5 underline-offset-4 hover:text-white hover:underline"
+                                >
+                                    {page.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
             </div>
         </footer>
     );

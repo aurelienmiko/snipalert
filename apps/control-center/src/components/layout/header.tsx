@@ -15,7 +15,6 @@ import {
     RefreshCw,
 } from "lucide-react";
 import { Popover } from "radix-ui";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { useVintedAccount } from "@/components/account-provider";
 import { useMonitorStreamContext } from "@/components/monitors/monitor-stream-context";
 import { cn } from "@/lib/utils";
@@ -528,7 +527,6 @@ export function Header({ onMenuClick, menuOpen = false }: HeaderProps) {
                     )}
                 </button>
                 <NotificationBell />
-                <ThemeToggle compact />
                 <span
                     role="status"
                     aria-label={connectionLabel}

@@ -1,6 +1,5 @@
 import { BrandName, LogoMark } from "@/components/logo-mark";
 import { auth, githubAuthConfigured, signIn } from "@/auth";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Github, KeyRound } from "lucide-react";
 import type { Metadata } from "next";
@@ -56,8 +55,6 @@ export default async function LoginPage({
                     <LogoMark className="size-8 rounded-lg text-sm shadow-none" />
                     <BrandName className="text-xl" />
                 </Link>
-
-                <ThemeToggle compact />
             </header>
 
             <main className="mx-auto flex min-h-[calc(100svh-88px)] max-w-lg items-center px-4 pb-14 sm:px-6">

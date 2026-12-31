@@ -26,12 +26,16 @@ const nextConfig: NextConfig = {
         ],
     },
     async redirects() {
-        // Upstream marketing pages that present the original project.
+        // Addresses of the original project's marketing pages.
         return [
-            "/vinted-alerts",
-            "/vinted-price-tracker",
-            "/self-hosted-vinted-monitor",
-        ].map((source) => ({ source, destination: "/", permanent: false }));
+            ["/vinted-alerts", "/alerte-vinted"],
+            ["/vinted-price-tracker", "/prix-vinted"],
+            ["/self-hosted-vinted-monitor", "/bot-vinted"],
+        ].map(([source, destination]) => ({
+            source,
+            destination,
+            permanent: true,
+        }));
     },
     async headers() {
         return [

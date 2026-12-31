@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { PUBLIC_GUIDE_PATHS } from "@/lib/guides";
+import { LANDING_PATHS } from "@/lib/landing-pages";
 
-export const MARKETING_PAGES = [
-    "/",
-    "/vinted-alerts",
-    "/vinted-price-tracker",
-    "/self-hosted-vinted-monitor",
-    "/guides",
-    ...PUBLIC_GUIDE_PATHS,
-] as const;
+/** Pages offered to search engines. Other public pages stay out of them. */
+export const INDEXED_PATHS = ["/", ...LANDING_PATHS];
 
 const FALLBACK_ORIGIN = "http://localhost:3000";
 
@@ -73,13 +67,14 @@ export async function buildMarketingMetadata({
 }: {
     title: string;
     description: string;
-    path: (typeof MARKETING_PAGES)[number];
+    path: string;
 }): Promise<Metadata> {
     // Public Docker images receive AUTH_URL when the container starts,
     // so metadata must not be frozen during the image build.
     await connection();
 
     const { origin, indexingEnabled } = readSeoConfig();
+    const indexed = indexingEnabled && INDEXED_PATHS.includes(path);
     const canonical = new URL(path, `${origin}/`).toString();
     const socialImage = new URL("/opengraph-image", `${origin}/`).toString();
 
@@ -91,8 +86,8 @@ export async function buildMarketingMetadata({
             canonical,
         },
         robots: {
-            index: indexingEnabled,
-            follow: indexingEnabled,
+            index: indexed,
+            follow: indexed,
         },
         openGraph: {
             type: "website",
@@ -119,7 +114,7 @@ export async function buildMarketingMetadata({
     };
 }
 
-export function absoluteMarketingUrl(path: (typeof MARKETING_PAGES)[number]) {
+export function absoluteMarketingUrl(path: string) {
     const { origin } = readSeoConfig();
     return new URL(path, `${origin}/`).toString();
 }

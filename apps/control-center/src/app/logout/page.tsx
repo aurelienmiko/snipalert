@@ -1,6 +1,5 @@
 import { BrandName, LogoMark } from "@/components/logo-mark";
 import { auth, signOut } from "@/auth";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRightFromLine } from "lucide-react";
 import type { Metadata } from "next";
@@ -36,8 +35,6 @@ export default async function LogoutPage() {
                     <LogoMark className="size-8" />
                     <BrandName className="text-xl" />
                 </Link>
-
-                <ThemeToggle compact />
             </header>
 
             <main className="mx-auto flex min-h-[calc(100vh-88px)] w-full max-w-6xl items-center justify-center px-6 pb-10 sm:px-8">

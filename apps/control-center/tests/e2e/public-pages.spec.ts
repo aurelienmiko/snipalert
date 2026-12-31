@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { MARKETING_PAGES } from "../../src/lib/seo";
+import { INDEXED_PATHS } from "../../src/lib/seo";
 
 const marketingPages = [
     {
@@ -104,12 +104,12 @@ test.describe("public pages", () => {
                 route === "/" ? "/</loc>" : `${route}</loc>`,
             );
         }
-        for (const route of MARKETING_PAGES) {
+        for (const route of INDEXED_PATHS) {
             expect(sitemap).toContain(
                 route === "/" ? "/</loc>" : `${route}</loc>`,
             );
         }
-        expect(sitemap.match(/<url>/g)).toHaveLength(MARKETING_PAGES.length);
+        expect(sitemap.match(/<url>/g)).toHaveLength(INDEXED_PATHS.length);
     });
 
     test("login stays public but explicitly noindex", async ({ page }) => {

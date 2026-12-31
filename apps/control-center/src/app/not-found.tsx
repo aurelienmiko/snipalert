@@ -1,5 +1,4 @@
 import { BrandName, LogoMark } from "@/components/logo-mark";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Home, PackageSearch } from "lucide-react";
 import type { Metadata } from "next";
@@ -23,8 +22,6 @@ export default function NotFound() {
                     <LogoMark className="size-8" />
                     <BrandName className="text-xl" />
                 </Link>
-
-                <ThemeToggle compact />
             </header>
 
             {/* Main */}
