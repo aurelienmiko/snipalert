@@ -16,8 +16,7 @@ import { Label } from "@/components/ui/label";
 import { CategoryPicker } from "@/components/monitors/category-picker";
 import { BrandPicker } from "@/components/monitors/brand-picker";
 import { SizePicker } from "@/components/monitors/size-picker";
-import { RegionPicker } from "@/components/monitors/region-picker";
-import { CountryFilterPicker } from "@/components/monitors/country-filter-picker";
+import { CountryField } from "@/components/monitors/country-field";
 import { ColorPicker } from "@/components/monitors/color-picker";
 import { StatusPicker } from "@/components/monitors/status-picker";
 import { PlatformPicker } from "@/components/monitors/platform-picker";
@@ -121,11 +120,11 @@ export default function NewMonitorPage() {
         string[]
     >([]);
     const [query, setQuery] = useState("");
-    const [titleOnly, setTitleOnly] = useState(false);
+    const [titleOnly, setTitleOnly] = useState(true);
     const [antiKeywordCount, setAntiKeywordCount] = useState(0);
     const [priceMin, setPriceMin] = useState("");
     const [priceMax, setPriceMax] = useState("");
-    const [sellerQualityEnabled, setSellerQualityEnabled] = useState(false);
+    const [sellerQualityEnabled, setSellerQualityEnabled] = useState(true);
     const [minSellerRating, setMinSellerRating] = useState(4.5);
     const [minSellerRatingCount, setMinSellerRatingCount] = useState(5);
     const [proxyGroups, setProxyGroups] = useState<ProxyGroupOption[]>([]);
@@ -155,7 +154,7 @@ export default function NewMonitorPage() {
         setSelectedPreset(preset.key);
         setName(preset.name);
         setQuery(preset.query);
-        setTitleOnly(false);
+        setTitleOnly(true);
         setAntiKeywordCount(preset.antiKeywords.length);
         setAntiKeywordResetKey((current) => current + 1);
         setSelectedBrands([...preset.brandIds]);
@@ -172,7 +171,7 @@ export default function NewMonitorPage() {
         setSelectedAllowedCountries([]);
         setPriceMin(String(preset.priceMin));
         setPriceMax(String(preset.priceMax));
-        setSellerQualityEnabled(false);
+        setSellerQualityEnabled(true);
         setMinSellerRating(4.5);
         setMinSellerRatingCount(5);
     };
@@ -181,7 +180,7 @@ export default function NewMonitorPage() {
         setSelectedPreset(null);
         setName("");
         setQuery("");
-        setTitleOnly(false);
+        setTitleOnly(true);
         setAntiKeywordCount(0);
         setSelectedBrands([]);
         setSelectedCategories([]);
@@ -193,7 +192,7 @@ export default function NewMonitorPage() {
         setSelectedAllowedCountries([]);
         setPriceMin("");
         setPriceMax("");
-        setSellerQualityEnabled(false);
+        setSellerQualityEnabled(true);
         setMinSellerRating(4.5);
         setMinSellerRatingCount(5);
         setAntiKeywordResetKey((current) => current + 1);
@@ -455,7 +454,6 @@ export default function NewMonitorPage() {
         freeProxy.enabled && selectedRegionFreeProxyHealth?.healthy,
     );
     const activeFilterCount = [
-        selectedAllowedCountries.length > 0,
         selectedCategories.length > 0,
         selectedBrands.length > 0,
         selectedColors.length > 0,
@@ -602,24 +600,24 @@ export default function NewMonitorPage() {
                             value={selectedPreset ?? ""}
                         />
                         <details
-                            className="group border-border/60 bg-muted/20 rounded-lg border"
+                            className="group rounded-xl border border-[#ffc4a6] bg-[#fff0e8]"
                             open={presetsOpen}
                             onToggle={(event) =>
                                 setPresetsOpen(event.currentTarget.open)
                             }
                         >
-                            <summary className="hover:bg-muted/40 flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-3 transition-colors sm:px-4 [&::-webkit-details-marker]:hidden">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-3 transition-colors sm:px-4 [&::-webkit-details-marker]:hidden">
                                 <div className="flex min-w-0 items-center gap-2.5">
-                                    <span className="bg-background border-border/70 flex size-7 shrink-0 items-center justify-center rounded-md border">
-                                        <Sparkles className="size-3.5 text-amber-600 dark:text-amber-400" />
+                                    <span className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-md">
+                                        <Sparkles className="size-4" />
                                     </span>
                                     <div className="min-w-0">
                                         <p className="text-xs font-semibold">
-                                            Modèles prêts à l&apos;emploi
+                                            Exemples prêts à l&apos;emploi
                                         </p>
                                         <p className="text-muted-foreground truncate text-[11px]">
-                                            Remplis les filtres en un clic, puis
-                                            ajuste ce que tu veux.
+                                            Touche un exemple pour remplir
+                                            l&apos;alerte.
                                         </p>
                                     </div>
                                 </div>
@@ -635,7 +633,7 @@ export default function NewMonitorPage() {
                                     <ChevronDown className="text-muted-foreground size-4 transition-transform group-open:rotate-180" />
                                 </span>
                             </summary>
-                            <div className="border-border/60 border-t p-3 sm:p-4">
+                            <div className="border-t border-[#ffc4a6] p-3 sm:p-4">
                                 {selectedPreset && (
                                     <div className="mb-2 flex justify-end">
                                         <Button
@@ -672,7 +670,7 @@ export default function NewMonitorPage() {
                             compact
                             id="monitor-basics"
                             title="L'essentiel"
-                            description="Nom, mots-clés et pays Vinted."
+                            description="Nom, mots-clés, prix et pays."
                             icon={Settings2}
                             summary={selectedRegion.toUpperCase()}
                         >
@@ -883,21 +881,12 @@ export default function NewMonitorPage() {
                                 onRatingCountChange={setMinSellerRatingCount}
                             />
 
-                            <div className="space-y-2">
-                                <Label className="text-[13px]">Pays</Label>
-                                <RegionPicker
-                                    selected={selectedRegion}
-                                    onChange={handleRegionChange}
-                                />
-                                <input
-                                    type="hidden"
-                                    name="region"
-                                    value={selectedRegion}
-                                />
-                                <p className="text-muted-foreground text-[12px]">
-                                    Le site Vinted à surveiller.
-                                </p>
-                            </div>
+                            <CountryField
+                                region={selectedRegion}
+                                onRegionChange={handleRegionChange}
+                                origins={selectedAllowedCountries}
+                                onOriginsChange={setSelectedAllowedCountries}
+                            />
                         </FormSection>
 
                         <FormSection
@@ -1115,40 +1104,6 @@ export default function NewMonitorPage() {
                                         name="size_id"
                                         value={selectedSizes.join(",")}
                                     />
-                                </div>
-                            </ActiveFilterField>
-                            <ActiveFilterField
-                                active={selectedAllowedCountries.length > 0}
-                                summary={formatFilterCount(
-                                    selectedAllowedCountries.length,
-                                    "pays",
-                                    "pays",
-                                )}
-                                testId="location-filter-field"
-                            >
-                                <div className="space-y-2">
-                                    <Label className="text-[13px]">
-                                        Pays de l&apos;article{" "}
-                                        <span className="text-muted-foreground font-normal">
-                                            (facultatif)
-                                        </span>
-                                    </Label>
-                                    <CountryFilterPicker
-                                        selected={selectedAllowedCountries}
-                                        onChange={setSelectedAllowedCountries}
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="allowed_countries"
-                                        value={selectedAllowedCountries.join(
-                                            ",",
-                                        )}
-                                    />
-                                    <p className="text-muted-foreground text-[12px]">
-                                        Tu ne reçois que les articles situés
-                                        dans ces pays. Laisse vide pour tous les
-                                        accepter.
-                                    </p>
                                 </div>
                             </ActiveFilterField>
                         </FormSection>

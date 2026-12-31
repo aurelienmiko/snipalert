@@ -527,6 +527,10 @@ export async function createPresetMonitor(input: {
                         userId,
                         name: preset.name,
                         query: preset.query,
+                        // Same defaults as the alert form.
+                        title_only: true,
+                        min_seller_rating: 4.5,
+                        min_seller_rating_count: 5,
                         anti_keywords: preset.antiKeywords.join(",") || null,
                         query_delay_ms: queryDelayMs,
                         price_min: preset.priceMin,

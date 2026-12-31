@@ -11,6 +11,8 @@ const others = REGIONS.filter((region) => !COMMON.includes(region.code)).sort(
     (a, b) => a.label.localeCompare(b.label, "fr"),
 );
 
+export const REGIONS_BY_USE = [...common, ...others];
+
 export function RegionPicker({
     selected,
     onChange,

@@ -20,8 +20,7 @@ import { Label } from "@/components/ui/label";
 import { CategoryPicker } from "@/components/monitors/category-picker";
 import { BrandPicker } from "@/components/monitors/brand-picker";
 import { SizePicker } from "@/components/monitors/size-picker";
-import { RegionPicker } from "@/components/monitors/region-picker";
-import { CountryFilterPicker } from "@/components/monitors/country-filter-picker";
+import { CountryField } from "@/components/monitors/country-field";
 import { ColorPicker } from "@/components/monitors/color-picker";
 import { StatusPicker } from "@/components/monitors/status-picker";
 import { PlatformPicker } from "@/components/monitors/platform-picker";
@@ -396,7 +395,6 @@ export default function EditMonitorPage() {
         freeProxy.enabled && selectedRegionFreeProxyHealth?.healthy,
     );
     const activeFilterCount = [
-        selectedAllowedCountries.length > 0,
         selectedCategories.length > 0,
         selectedBrands.length > 0,
         selectedColors.length > 0,
@@ -530,7 +528,7 @@ export default function EditMonitorPage() {
                         <FormSection
                             id="monitor-basics"
                             title="L'essentiel"
-                            description="Nom, mots-clés et pays Vinted."
+                            description="Nom, mots-clés, prix et pays."
                             icon={Settings2}
                             summary={selectedRegion.toUpperCase()}
                         >
@@ -731,21 +729,12 @@ export default function EditMonitorPage() {
                                 onRatingCountChange={setMinSellerRatingCount}
                             />
 
-                            <div className="space-y-2">
-                                <Label className="text-[13px]">Pays</Label>
-                                <RegionPicker
-                                    selected={selectedRegion}
-                                    onChange={setSelectedRegion}
-                                />
-                                <input
-                                    type="hidden"
-                                    name="region"
-                                    value={selectedRegion}
-                                />
-                                <p className="text-muted-foreground text-[12px]">
-                                    Le site Vinted à surveiller.
-                                </p>
-                            </div>
+                            <CountryField
+                                region={selectedRegion}
+                                onRegionChange={setSelectedRegion}
+                                origins={selectedAllowedCountries}
+                                onOriginsChange={setSelectedAllowedCountries}
+                            />
                         </FormSection>
 
                         <FormSection
@@ -957,40 +946,6 @@ export default function EditMonitorPage() {
                                         name="size_id"
                                         value={selectedSizes.join(",")}
                                     />
-                                </div>
-                            </ActiveFilterField>
-                            <ActiveFilterField
-                                active={selectedAllowedCountries.length > 0}
-                                summary={formatFilterCount(
-                                    selectedAllowedCountries.length,
-                                    "pays",
-                                    "pays",
-                                )}
-                                testId="location-filter-field"
-                            >
-                                <div className="space-y-2">
-                                    <Label className="text-[13px]">
-                                        Pays de l&apos;article{" "}
-                                        <span className="text-muted-foreground font-normal">
-                                            (facultatif)
-                                        </span>
-                                    </Label>
-                                    <CountryFilterPicker
-                                        selected={selectedAllowedCountries}
-                                        onChange={setSelectedAllowedCountries}
-                                    />
-                                    <input
-                                        type="hidden"
-                                        name="allowed_countries"
-                                        value={selectedAllowedCountries.join(
-                                            ",",
-                                        )}
-                                    />
-                                    <p className="text-muted-foreground text-[12px]">
-                                        Tu ne reçois que les articles situés
-                                        dans ces pays. Laisse vide pour tous les
-                                        accepter.
-                                    </p>
                                 </div>
                             </ActiveFilterField>
                         </FormSection>

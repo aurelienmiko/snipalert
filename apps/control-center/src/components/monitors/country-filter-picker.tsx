@@ -1,6 +1,6 @@
 "use client";
 
-import { REGIONS } from "@/lib/regions";
+import { REGIONS_BY_USE } from "@/components/monitors/region-picker";
 
 interface CountryFilterPickerProps {
     selected: string[];
@@ -21,7 +21,7 @@ export function CountryFilterPicker({
 
     return (
         <div className="flex flex-wrap gap-2">
-            {REGIONS.map((region) => {
+            {REGIONS_BY_USE.map((region) => {
                 const isSelected = selected.includes(region.code);
                 return (
                     <button
